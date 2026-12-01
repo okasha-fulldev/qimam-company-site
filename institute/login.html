@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الدخول وإنشاء حساب: معهد قمم العلوم للغات</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#00638C;text-decoration:none}a:hover{color:#004A69}
+button,input,select{font-family:inherit}
+.lift{transition:transform .25s ease,box-shadow .25s ease}
+.lift:hover{transform:translateY(-4px);box-shadow:0 20px 44px -24px rgba(10,46,64,.45)}
+.zoom img{transition:transform .6s ease}.zoom:hover img{transform:scale(1.05)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes slide{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@supports (animation-timeline: view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+.float{animation:floaty 5s ease-in-out infinite}
+.marquee{display:flex;gap:18px;width:max-content;animation:slide 40s linear infinite}
+.marquee:hover{animation-play-state:paused}
+.pill{border:1.5px solid #D5DCE1;background:#FFFFFF;color:#3E5563;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;cursor:pointer}
+.pill[aria-pressed="true"]{background:#0A2E40;border-color:#0A2E40;color:#FFFFFF}
+.seg{flex:1;border:0;background:transparent;font-size:15px;font-weight:600;color:#3E5563;padding:12px 10px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.seg[aria-pressed="true"]{background:#FFFFFF;color:#00638C;box-shadow:0 6px 16px -8px rgba(10,46,64,.4)}
+.cartbtn{border:0;cursor:pointer;font-size:14px;font-weight:700;padding:11px 14px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#00638C;color:#FFFFFF}
+.cartbtn[aria-pressed="true"]{background:#E6F4FA;color:#00638C}
+@media (prefers-reduced-motion: reduce){.reveal,.float,.marquee{animation:none}}
+</style>
+<style>
+.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#0A2E40}
+.f input,.f select{height:52px;border:1.5px solid #D5DCE1;border-radius:12px;padding:0 14px;font-size:15px;color:#0A2E40;background:#FFFFFF;box-sizing:border-box;width:100%}
+.f small{font-weight:500;color:#5B6B76;font-size:12px}
+.mt{flex:1;border:0;background:transparent;font-size:16px;font-weight:700;color:#5B6B76;padding:13px;border-radius:10px;cursor:pointer}
+.mt[aria-selected="true"]{background:#FFFFFF;color:#0A2E40;box-shadow:0 6px 16px -8px rgba(10,46,64,.4)}
+.otp{width:58px;height:62px;border:1.5px solid #D5DCE1;border-radius:12px;text-align:center;font-size:24px;font-weight:700;color:#0A2E40}
+.primary{width:100%;border:0;cursor:pointer;font-size:17px;font-weight:700;padding:16px;border-radius:12px;background:#00638C;color:#FFFFFF}
+.ghost{border:0;background:none;cursor:pointer;font-size:14px;font-weight:700;color:#00638C;padding:0}
+</style>
+
+<style>#dc-root{display:contents}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div dir="rtl" style="font-family: 'IBM Plex Sans Arabic', sans-serif; color: #0A2E40; background: #FFFFFF; width: 100%; min-height: 1000px; display: grid; grid-template-columns: minmax(0, 1fr) 560px;">
+
+  <section style="padding: 32px 64px 40px; display: flex; flex-direction: column;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <a href="index.html" style="display: flex; align-items: center; gap: 12px; color: #0A2E40;">
+        <img src="assets/img/logo.png" alt="شعار معهد قمم العلوم للغات" width="46" height="46" style="width: 46px; height: 46px; object-fit: contain;">
+        <span style="font-weight: 700; font-size: 17px;">معهد قمم العلوم للغات</span>
+      </a>
+      <a href="index.html" style="font-size: 14px; font-weight: 600; color: #5B6B76;">→ رجوع للموقع</a>
+    </div>
+
+    <div style="width: 100%; max-width: 520px; margin: 40px auto 0;">
+      <div role="tablist" aria-label="الدخول أو إنشاء حساب" style="display: flex; gap: 6px; background: #F4F6F8; border-radius: 14px; padding: 5px;">
+        <button type="button" role="tab" class="mt" dc-a-aria-selected="{{loginOn}}" onClick="{{toLogin}}">تسجيل الدخول</button>
+        <button type="button" role="tab" class="mt" dc-a-aria-selected="{{regOn}}" onClick="{{toReg}}">إنشاء حساب جديد</button>
+      </div>
+
+      <template data-sc="if" value="{{isLogin}}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top: 30px;">
+          <h1 style="margin: 0; font-size: 32px; font-weight: 700;">أهلًا بعودتك</h1>
+          <p style="margin: 6px 0 0; font-size: 16px; color: #5B6B76;">ادخل برقم جوالك وكلمة المرور.</p>
+          <div style="display: grid; gap: 16px; margin-top: 24px;">
+            <label class="f">رقم الجوال
+              <span style="display: flex; gap: 8px;" dir="ltr">
+                <span style="height: 52px; padding: 0 14px; border-radius: 12px; background: #F4F6F8; display: flex; align-items: center; font-weight: 700; font-size: 15px;">+966</span>
+                <input type="tel" inputmode="numeric" placeholder="5XXXXXXXX" style="flex: 1;">
+              </span>
+            </label>
+            <label class="f">كلمة المرور
+              <span style="position: relative; display: block;">
+                <input dc-a-type="{{pwType}}" placeholder="أدخل كلمة المرور" style="padding-left: 70px;">
+                <button type="button" class="ghost" onClick="{{togglePw}}" dc-a-aria-label="{{pwAria}}" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%);">{{pwLabel}}</button>
+              </span>
+            </label>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
+              <label style="display: flex; gap: 8px; align-items: center;"><input type="checkbox" checked style="width: 17px; height: 17px; accent-color: #00638C;">تذكرني</label>
+              <a href="#" style="font-weight: 700;">نسيت كلمة المرور؟</a>
+            </div>
+            <button type="button" class="primary">تسجيل الدخول</button>
+            <p style="margin: 0; text-align: center; font-size: 14px; color: #5B6B76;">ما عندك حساب؟ <button type="button" class="ghost" onClick="{{toReg}}">أنشئ حسابك الآن</button></p>
+          </div>
+        </div>
+      </template>
+
+      <template data-sc="if" value="{{isReg}}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 28px;">
+          <h1 style="margin: 0; font-size: 30px; font-weight: 700;">إنشاء حساب جديد</h1>
+          <p style="margin: 6px 0 0; font-size: 15px; color: #5B6B76;">أنشئ حسابك للوصول إلى البرامج والمحتوى التعليمي.</p>
+          <ol aria-label="خطوات إنشاء الحساب" style="list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+            <template data-sc="for" list="{{rsteps}}" as="s" hint-placeholder-count="3">
+              <li><span dc-a-style="{{s.bar}}"></span><span dc-a-style="{{s.txt}}">{{s.n}}. {{s.t}}</span></li>
+            </template>
+          </ol>
+
+          <template data-sc="if" value="{{r1}}" hint-placeholder-val="{{ true }}">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px;">
+              <label class="f" style="grid-column: 1 / -1;">الاسم كما في الهوية<input type="text" placeholder="أدخل الاسم باللغة العربية"><small>الاسم يظهر في شهادتك، فاكتبه كما في الهوية.</small></label>
+              <label class="f">رقم الهوية / الإقامة<input type="text" inputmode="numeric" dir="ltr" placeholder="1XXXXXXXXX" style="text-align: right;"><small>10 أرقام تبدأ بـ 1 أو 2 أو 4</small></label>
+              <label class="f">تاريخ الميلاد<input type="text" placeholder="يوم / شهر / سنة"></label>
+              <label class="f">البريد الإلكتروني<input type="email" dir="ltr" placeholder="name@example.com" style="text-align: right;"></label>
+              <label class="f">الفرع<select><option>فرع الطلاب</option><option>فرع الطالبات</option><option>عن بُعد</option></select></label>
+            </div>
+            <button type="button" class="primary" onClick="{{next}}" style="margin-top: 22px;">التالي: التحقق من الجوال</button>
+          </template>
+
+          <template data-sc="if" value="{{r2}}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top: 22px;">
+              <label class="f">رقم الجوال
+                <span style="display: flex; gap: 8px;" dir="ltr">
+                  <span style="height: 52px; padding: 0 14px; border-radius: 12px; background: #F4F6F8; display: flex; align-items: center; font-weight: 700; font-size: 15px;">+966</span>
+                  <input type="tel" inputmode="numeric" placeholder="5XXXXXXXX" dc-a-value="{{phoneVal}}" style="flex: 1;">
+                  <button type="button" onClick="{{sendOtp}}" dc-a-style="{{sendStyle}}">{{sendLabel}}</button>
+                </span>
+                <small>رقم الجوال 9 أرقام ويبدأ بـ 5</small>
+              </label>
+              <template data-sc="if" value="{{otpSent}}" hint-placeholder-val="{{ true }}">
+                <div style="margin-top: 20px; background: #F2F9FC; border-radius: 14px; padding: 18px;">
+                  <p role="status" style="margin: 0; font-size: 14px; color: #00638C; font-weight: 600;">تم إرسال رمز التحقق. أدخل الرمز المرسل إلى الجوال لإكمال التحقق.</p>
+                  <div style="display: flex; gap: 10px; justify-content: center; margin-top: 16px;" dir="ltr">
+                    <input class="otp" aria-label="الرقم 1" maxlength="1" value="4"><input class="otp" aria-label="الرقم 2" maxlength="1" value="7"><input class="otp" aria-label="الرقم 3" maxlength="1"><input class="otp" aria-label="الرقم 4" maxlength="1">
+                  </div>
+                  <p style="margin: 14px 0 0; text-align: center; font-size: 13px; color: #5B6B76;">إعادة إرسال الرمز بعد <b dir="ltr">0:[ ]</b></p>
+                </div>
+              </template>
+              <div style="display: flex; gap: 10px; margin-top: 22px;">
+                <button type="button" onClick="{{back}}" style="border: 1.5px solid #D5DCE1; background: #FFFFFF; cursor: pointer; font-size: 16px; font-weight: 700; padding: 15px 22px; border-radius: 12px; color: #0A2E40;">رجوع</button>
+                <button type="button" class="primary" onClick="{{next}}">تحقق من الرمز</button>
+              </div>
+            </div>
+          </template>
+
+          <template data-sc="if" value="{{r3}}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top: 22px; display: grid; gap: 14px;">
+              <p style="margin: 0; font-size: 14px; color: #067647; font-weight: 600; display: flex; gap: 6px; align-items: center;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#067647" stroke-width="2.4"><path d="M5 12l4 4 10-10"></path></svg>تم التحقق من رقم الجوال بنجاح.</p>
+              <label class="f">كلمة المرور<input type="password" value="Qimam2026" placeholder="8 أحرف على الأقل"></label>
+              <ul aria-label="شروط كلمة المرور" style="list-style: none; margin: 0; padding: 14px; background: #F4F6F8; border-radius: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 13px;">
+                <template data-sc="for" list="{{rules}}" as="r" hint-placeholder-count="4">
+                  <li dc-a-style="{{r.style}}"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path dc-a-d="{{r.icon}}"></path></svg>{{r.t}}</li>
+                </template>
+              </ul>
+              <label class="f">تأكيد كلمة المرور<input type="password" placeholder="أعد إدخال كلمة المرور"></label>
+              <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.8; color: #3E5563;"><input type="checkbox" style="width: 18px; height: 18px; margin-top: 4px; accent-color: #00638C;">أوافق على <a href="policies.html#privacy" style="font-weight: 700;">سياسة الخصوصية</a> و<a href="policies.html#guide-01" style="font-weight: 700;">سياسات التعليم الإلكتروني</a>.</label>
+              <div style="display: flex; gap: 10px;">
+                <button type="button" onClick="{{back}}" style="border: 1.5px solid #D5DCE1; background: #FFFFFF; cursor: pointer; font-size: 16px; font-weight: 700; padding: 15px 22px; border-radius: 12px; color: #0A2E40;">رجوع</button>
+                <button type="button" class="primary">تحقق وأنشئ الحساب</button>
+              </div>
+            </div>
+          </template>
+        </div>
+      </template>
+    </div>
+    <p style="margin: auto 0 0; padding-top: 30px; text-align: center; font-size: 13px; color: #8A9AA4;">تحتاج مساعدة؟ <a href="https://wa.me/966508620497" style="font-weight: 700;">تواصل معنا عبر واتساب</a></p>
+  </section>
+
+  <aside aria-hidden="true" style="position: relative; overflow: hidden; background: #0A2E40; color: #FFFFFF;">
+    <img dc-a-src="{{sideImg}}" alt="" width="1024" height="765" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55;">
+    <div style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,46,64,.97) 10%, rgba(10,46,64,.35) 70%);"></div>
+    <svg viewBox="0 0 560 200" preserveAspectRatio="none" style="position: absolute; top: 0; left: 0; width: 100%; height: 160px; opacity: .35; transform: scaleY(-1);"><path d="M0 200 L90 110 L170 150 L270 40 L380 140 L460 80 L560 130 L560 200 Z" fill="#00B5F1"></path></svg>
+    <div style="position: absolute; bottom: 0; right: 0; left: 0; padding: 48px;">
+      <h2 style="margin: 0; font-size: 34px; line-height: 1.45; font-weight: 700;">حساب واحد<br>لكل رحلتك التعليمية</h2>
+      <ul style="list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 14px; font-size: 16px; color: #DCE7ED;">
+        <li style="display: flex; gap: 10px; align-items: center;"><span style="width: 28px; height: 28px; border-radius: 50%; background: #00B5F1; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0A2E40" stroke-width="3"><path d="M5 12l4 4 10-10"></path></svg></span>سجّل في البرامج وادفع إلكترونيًا</li>
+        <li style="display: flex; gap: 10px; align-items: center;"><span style="width: 28px; height: 28px; border-radius: 50%; background: #00B5F1; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0A2E40" stroke-width="3"><path d="M5 12l4 4 10-10"></path></svg></span>احضر الفصول الافتراضية والمحاضرات المسجلة</li>
+        <li style="display: flex; gap: 10px; align-items: center;"><span style="width: 28px; height: 28px; border-radius: 50%; background: #00B5F1; display: flex; align-items: center; justify-content: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0A2E40" stroke-width="3"><path d="M5 12l4 4 10-10"></path></svg></span>تابع تقدّمك واستلم شهاداتك</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'login', rstep: 1, otpSent: false, showPw: false };
+  }
+  renderVals() {
+    const { mode, rstep, otpSent, showPw } = this.state;
+    const isLogin = mode === 'login';
+    const OK = 'M5 12l4 4 10-10', NO = 'M12 8v5M12 16.5v.5';
+    const rules = [
+      { t: 'من 8 إلى 16 حرف', ok: true }, { t: 'حرف إنجليزي كبير', ok: true },
+      { t: 'حرف إنجليزي صغير', ok: true }, { t: 'رقم واحد على الأقل', ok: true }
+    ];
+    return {
+      loginOn: isLogin ? 'true' : 'false', regOn: isLogin ? 'false' : 'true', isLogin, isReg: !isLogin,
+      toLogin: () => this.setState({ mode: 'login' }), toReg: () => this.setState({ mode: 'reg', rstep: 1 }),
+      pwType: showPw ? 'text' : 'password', pwLabel: showPw ? 'إخفاء' : 'إظهار', pwAria: showPw ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور',
+      togglePw: () => this.setState({ showPw: !this.state.showPw }),
+      rsteps: ['بياناتك', 'التحقق من الجوال', 'أمان الحساب'].map((t, i) => ({ n: i + 1, t,
+        bar: 'display: block; height: 5px; border-radius: 3px; background: ' + (i + 1 <= rstep ? '#00B5F1' : '#E3E8EC') + ';',
+        txt: 'display: block; margin-top: 8px; font-size: 13px; font-weight: 700; color: ' + (i + 1 === rstep ? '#0A2E40' : '#8A9AA4') + ';' })),
+      r1: rstep === 1, r2: rstep === 2, r3: rstep === 3,
+      next: () => this.setState({ rstep: Math.min(3, this.state.rstep + 1) }),
+      back: () => this.setState({ rstep: Math.max(1, this.state.rstep - 1) }),
+      otpSent, phoneVal: otpSent ? '5XXXXXXXX' : '',
+      sendOtp: () => this.setState({ otpSent: true }),
+      sendLabel: otpSent ? 'إعادة إرسال' : 'إرسال رمز التحقق',
+      sendStyle: 'border: 0; cursor: pointer; font-size: 14px; font-weight: 700; padding: 0 16px; border-radius: 12px; white-space: nowrap; ' + (otpSent ? 'background: #E6F4FA; color: #00638C;' : 'background: #0A2E40; color: #FFFFFF;'),
+      rules: rules.map(r => ({ t: r.t, icon: r.ok ? OK : NO, style: 'display: flex; gap: 6px; align-items: center; font-weight: 600; color: ' + (r.ok ? '#067647' : '#8A9AA4') + ';' })),
+      sideImg: isLogin ? 'assets/img/hero.webp' : 'assets/img/story-women.jpg'
+    };
+  }
+}
+</script>
+<script src="assets/proto.js"></script>
+</body>
+</html>

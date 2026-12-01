@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مركز الميديا: معهد قمم العلوم للغات</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#00638C;text-decoration:none}a:hover{color:#004A69}
+button,input,select{font-family:inherit}
+.lift{transition:transform .25s ease,box-shadow .25s ease}
+.lift:hover{transform:translateY(-4px);box-shadow:0 20px 44px -24px rgba(10,46,64,.45)}
+.zoom img{transition:transform .6s ease}.zoom:hover img{transform:scale(1.05)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes slide{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@supports (animation-timeline: view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+.float{animation:floaty 5s ease-in-out infinite}
+.marquee{display:flex;gap:18px;width:max-content;animation:slide 40s linear infinite}
+.marquee:hover{animation-play-state:paused}
+.pill{border:1.5px solid #D5DCE1;background:#FFFFFF;color:#3E5563;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;cursor:pointer}
+.pill[aria-pressed="true"]{background:#0A2E40;border-color:#0A2E40;color:#FFFFFF}
+.seg{flex:1;border:0;background:transparent;font-size:15px;font-weight:600;color:#3E5563;padding:12px 10px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.seg[aria-pressed="true"]{background:#FFFFFF;color:#00638C;box-shadow:0 6px 16px -8px rgba(10,46,64,.4)}
+.cartbtn{border:0;cursor:pointer;font-size:14px;font-weight:700;padding:11px 14px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#00638C;color:#FFFFFF}
+.cartbtn[aria-pressed="true"]{background:#E6F4FA;color:#00638C}
+@media (prefers-reduced-motion: reduce){.reveal,.float,.marquee{animation:none}}
+</style>
+<style>
+.chip{border:1.5px solid #D5DCE1;background:#FFFFFF;color:#3E5563;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed="true"]{background:#0A2E40;border-color:#0A2E40;color:#FFFFFF}
+.tile{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:pointer;background:#DCE7ED;text-align:right;font:inherit}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile:hover img{transform:scale(1.05)}
+.tile:focus-visible{outline:3px solid #00B5F1;outline-offset:3px}
+.soc{width:44px;height:44px;border-radius:50%;border:1.5px solid #D5DCE1;display:flex;align-items:center;justify-content:center;color:#0A2E40;background:#FFFFFF}
+</style>
+
+<style>#dc-root{display:contents}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div dir="rtl" style="font-family: 'IBM Plex Sans Arabic', sans-serif; color: #0A2E40; background: #FFFFFF; width: 100%; position: relative;">
+  <!-- Offer bar -->
+  <div style="background: #00B5F1; color: #0A2E40; font-size: 14px; font-weight: 600;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; height: 42px; display: flex; align-items: center; justify-content: center; gap: 14px;">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A2E40" stroke-width="2"><path d="M20.6 13.4L13.4 20.6a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>
+      <span>أقوى العروض وصلت: خصم [ ]٪ على برامج اللغة الإنجليزية حتى [التاريخ]</span>
+      <a href="offers.html" style="color: #0A2E40; text-decoration: underline; font-weight: 700;">تصفّح العروض</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header style="position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid #E3E8EC;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 24px; white-space: nowrap;">
+      <a href="index.html" style="display: flex; align-items: center; gap: 12px; color: #0A2E40;">
+        <img src="assets/img/logo.png" alt="شعار معهد قمم العلوم للغات" width="50" height="50" style="width: 50px; height: 50px; object-fit: contain;">
+        <span style="display: flex; flex-direction: column;">
+          <span style="font-weight: 700; font-size: 18px; line-height: 1.4;">معهد قمم العلوم للغات</span>
+          <span style="font-size: 12px; color: #5B6B76;" dir="ltr">Qimam Al-Ulum Language Institute</span>
+        </span>
+      </a>
+      <nav aria-label="القائمة الرئيسية" style="display: flex; gap: 22px; font-size: 15px; font-weight: 500; align-items: center;">
+        <a href="index.html" style="color: #3E5563;">الرئيسية</a>
+        <a href="programs.html" style="color: #3E5563;">برامجنا التعليمية</a>
+        <a href="offers.html" style="color: #3E5563;">العروض</a>
+        <a href="tamkeen.html" style="color: #3E5563;">مبادرة التمكين</a>
+        <a href="media.html" aria-current="page" style="color: #00638C; font-weight: 700;">مركز الميديا</a>
+        <a href="news.html" style="color: #3E5563;">الأخبار والمدونة</a>
+        <a href="contact.html" style="color: #3E5563;">تواصل معنا</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+        <a href="checkout.html" dc-a-aria-label="{{cartLabel}}" style="position: relative; width: 46px; height: 46px; border-radius: 12px; background: #F4F6F8; display: flex; align-items: center; justify-content: center; color: #0A2E40;">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 4h2l2.4 11.2a2 2 0 002 1.6h7.7a2 2 0 001.9-1.5L21 8H6.2"></path><circle cx="10" cy="20" r="1.4"></circle><circle cx="17" cy="20" r="1.4"></circle></svg>
+          <template data-sc="if" value="{{hasCart}}" hint-placeholder-val="{{ true }}">
+            <span style="position: absolute; top: -6px; left: -6px; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; background: #00B5F1; color: #0A2E40; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF;">{{cartCount}}</span>
+          </template>
+        </a>
+        <a href="login.html" style="font-size: 14px; font-weight: 600; padding: 12px 18px; border: 1.5px solid #D5DCE1; border-radius: 10px; color: #0A2E40;">تسجيل الدخول</a>
+        <a href="login.html" style="font-size: 14px; font-weight: 700; padding: 13px 20px; background: #00638C; color: #FFFFFF; border-radius: 10px;">أنشئ حسابك</a>
+      </div>
+    </div>
+  </header>
+
+  <section style="position: relative; background: #F4F6F8; overflow: hidden;">
+    <div aria-hidden="true" style="position: absolute; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(0,181,241,.16), rgba(0,181,241,0) 70%); top: -200px; left: -100px;"></div>
+    <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 40px 24px 44px; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px;">
+      <div>
+        <nav aria-label="مسار التنقل" style="font-size: 14px; color: #5B6B76; display: flex; gap: 8px;"><a href="index.html" style="color: #5B6B76;">الرئيسية</a><span aria-hidden="true">‹</span><span style="color: #0A2E40; font-weight: 600;">مركز الميديا</span></nav>
+        <h1 style="margin: 14px 0 0; font-size: 44px; font-weight: 700;">مركز الميديا</h1>
+        <p style="margin: 8px 0 0; font-size: 17px; line-height: 1.9; color: #5B6B76; max-width: 620px;">استعرض أحدث الصور ومقاطع الفيديو من فعاليات وأنشطة معهد قمم العلوم للغات.</p>
+      </div>
+      <div style="display: flex; gap: 14px;">
+        <div style="background: #FFFFFF; border: 1px solid #E3E8EC; border-radius: 16px; padding: 16px 22px; display: flex; align-items: center; gap: 14px;">
+          <span style="width: 44px; height: 44px; border-radius: 12px; background: #E6F4FA; color: #00638C; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 17l-5-5-9 8"></path></svg></span>
+          <span><span style="display: block; font-size: 26px; font-weight: 700; line-height: 1.2;">{{imgCount}}</span><span style="font-size: 14px; color: #5B6B76;">صورة</span></span>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #E3E8EC; border-radius: 16px; padding: 16px 22px; display: flex; align-items: center; gap: 14px;">
+          <span style="width: 44px; height: 44px; border-radius: 12px; background: #E6F4FA; color: #00638C; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"></rect><path d="M17 10l5-3v10l-5-3z"></path></svg></span>
+          <span><span style="display: block; font-size: 26px; font-weight: 700; line-height: 1.2;">{{vidCount}}</span><span style="font-size: 14px; color: #5B6B76;">فيديو</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 40px 24px 90px;">
+    <div style="max-width: 1240px; margin: 0 auto; position: relative;">
+
+      <!-- Latest video -->
+      <div style="display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); background: #0A2E40; color: #FFFFFF; border-radius: 22px; overflow: hidden;">
+        <button type="button" class="tile" onClick="{{openFeat}}" dc-a-aria-label="تشغيل الفيديو: {{feat.t}}" style="border-radius: 0; aspect-ratio: 16 / 9; height: auto;">
+          <img dc-a-src="{{feat.img}}" alt="" width="1280" height="720">
+          <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,46,64,.55), rgba(10,46,64,0) 55%);"></span>
+          <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; border-radius: 50%; background: #00B5F1; color: #0A2E40; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 12px rgba(0,181,241,.25);"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"></path></svg></span>
+          <span style="position: absolute; bottom: 16px; right: 16px; background: rgba(10,46,64,.85); color: #FFFFFF; font-size: 13px; font-weight: 700; padding: 5px 10px; border-radius: 8px;">{{feat.len}}</span>
+        </button>
+        <div style="padding: 40px 38px; display: flex; flex-direction: column;">
+          <span style="align-self: flex-start; font-size: 13px; font-weight: 700; color: #0A2E40; background: #00B5F1; padding: 5px 12px; border-radius: 999px;">أحدث فيديو</span>
+          <h2 style="margin: 18px 0 0; font-size: 28px; line-height: 1.5; font-weight: 700;">{{feat.t}}</h2>
+          <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.9; color: #C9D6DE; flex: 1;">{{feat.d}}</p>
+          <div style="display: flex; gap: 12px; align-items: center; margin-top: 24px;">
+            <button type="button" onClick="{{openFeat}}" style="display: inline-flex; align-items: center; gap: 8px; background: #00B5F1; color: #0A2E40; font-weight: 700; font-size: 15px; border: 0; border-radius: 12px; padding: 13px 22px; cursor: pointer;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"></path></svg>شاهد الفيديو</button>
+            <span style="font-size: 14px; color: #A9C1CE;">{{feat.date}} · {{feat.src}}</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 44px;">
+        <h2 style="margin: 0; font-size: 26px; font-weight: 700;">من فعالياتنا وأنشطتنا</h2>
+        <div role="group" aria-label="نوع المحتوى" style="display: flex; gap: 8px;">
+          <template data-sc="for" list="{{filters}}" as="f" hint-placeholder-count="3">
+            <button type="button" class="chip" dc-a-aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}} <span style="font-size: 12px; opacity: .7;">{{f.count}}</span></button>
+          </template>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 190px; grid-auto-flow: dense; gap: 18px; margin-top: 22px;">
+        <template data-sc="for" list="{{items}}" as="m" hint-placeholder-count="10">
+          <div dc-a-style="{{m.cell}}">
+            <button type="button" class="tile" onClick="{{m.open}}" dc-a-aria-label="{{m.aria}}">
+              <img dc-a-src="{{m.img}}" alt="" loading="lazy" width="600" height="600">
+              <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,46,64,.82), rgba(10,46,64,0) 55%);"></span>
+              <template data-sc="if" value="{{m.isVideo}}" hint-placeholder-val="{{ true }}">
+                <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,.92); color: #0A2E40; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"></path></svg></span>
+              </template>
+              <span dc-a-style="{{m.badge}}">{{m.src}}</span>
+              <span style="position: absolute; bottom: 14px; right: 16px; left: 16px; color: #FFFFFF; font-size: 15px; font-weight: 700; line-height: 1.6;">{{m.t}}</span>
+            </button>
+          </div>
+        </template>
+      </div>
+      <template data-sc="if" value="{{empty}}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 22px; padding: 56px; text-align: center; border: 1.5px dashed #D5DCE1; border-radius: 18px; color: #5B6B76;">لا يوجد محتوى في هذا التصنيف</div>
+      </template>
+
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 36px;">
+        <template data-sc="if" value="{{hasMore}}" hint-placeholder-val="{{ true }}">
+          <button type="button" onClick="{{more}}" style="border: 1.5px solid #0A2E40; background: #FFFFFF; color: #0A2E40; font-weight: 700; font-size: 15px; border-radius: 12px; padding: 13px 30px; cursor: pointer;">عرض المزيد</button>
+        </template>
+        <template data-sc="if" value="{{allShown}}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 14px; color: #5B6B76;">تم عرض جميع المحتويات</span>
+        </template>
+      </div>
+
+      <!-- Viewer -->
+      <template data-sc="if" value="{{hasOpen}}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-modal="true" dc-a-aria-label="{{cur.t}}" style="position: absolute; inset: -40px -24px -90px; background: rgba(6,24,34,.9); z-index: 20; display: flex; justify-content: center; align-items: flex-start; padding-top: 60px;">
+          <div dc-a-style="{{viewerBox}}">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; color: #FFFFFF; margin-bottom: 14px;">
+              <span style="display: flex; align-items: center; gap: 10px; min-width: 0;"><span dc-a-style="{{cur.badgeInline}}">{{cur.src}}</span><span style="font-size: 17px; font-weight: 700;">{{cur.t}}</span></span>
+              <button type="button" onClick="{{close}}" aria-label="إغلاق" style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+            </div>
+            <div dc-a-style="{{cur.frame}}">
+              <img dc-a-src="{{cur.img}}" dc-a-alt="{{cur.t}}" width="1280" height="720" style="width: 100%; height: 100%; object-fit: cover;">
+              <template data-sc="if" value="{{cur.isVideo}}" hint-placeholder-val="{{ true }}">
+                <span aria-hidden="true" style="position: absolute; inset: 0; background: rgba(10,46,64,.35); display: flex; align-items: center; justify-content: center;"><span style="width: 84px; height: 84px; border-radius: 50%; background: #FFFFFF; color: #0A2E40; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"></path></svg></span></span>
+                <span style="position: absolute; bottom: 0; right: 0; left: 0; height: 46px; background: rgba(6,24,34,.75); display: flex; align-items: center; gap: 12px; padding: 0 16px; color: #FFFFFF; font-size: 13px;"><span>0:00</span><span style="flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.3);"><span style="display: block; width: 0; height: 100%;"></span></span><span>{{cur.len}}</span></span>
+              </template>
+            </div>
+            <template data-sc="if" value="{{cur.isTiktok}}" hint-placeholder-val="{{ false }}">
+              <a href="https://www.tiktok.com/@qimam_alulom" target="_blank" rel="noopener" style="margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; color: #FFFFFF; font-weight: 700; font-size: 14px; border: 1.5px solid rgba(255,255,255,.4); border-radius: 12px; padding: 10px 18px;">فتح في تيك توك ↗</a>
+            </template>
+            <p style="margin: 14px 0 0; color: #C9D6DE; font-size: 14px; line-height: 1.8;">{{cur.d}}</p>
+          </div>
+        </div>
+      </template>
+    </div>
+  </section>
+
+  <section style="padding: 0 24px 90px;">
+    <div style="max-width: 1240px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E3E8EC; border-radius: 20px; padding: 28px 34px; display: flex; justify-content: space-between; align-items: center; gap: 24px;">
+      <div>
+        <h2 style="margin: 0; font-size: 22px; font-weight: 700;">تابع جديدنا أولاً بأول</h2>
+        <p style="margin: 6px 0 0; font-size: 15px; color: #5B6B76;">مقاطع قصيرة من القاعات والفعاليات على حساباتنا.</p>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <a href="https://www.tiktok.com/@qimam_alulom" target="_blank" rel="noopener" class="soc" aria-label="تيك توك @qimamksa"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.3 1.7 3.8 4 4v3.1c-1.4.1-2.7-.3-4-1.1v6.2c0 3.6-2.6 6-5.9 6-3.2 0-5.7-2.4-5.7-5.6 0-3.4 2.9-5.9 6.5-5.4v3.2c-1.6-.4-3.2.6-3.2 2.2 0 1.3 1 2.3 2.4 2.3 1.5 0 2.6-1 2.6-2.9V3z"></path></svg></a>
+        <a href="https://www.instagram.com/qimamksa" target="_blank" rel="noopener" class="soc" aria-label="انستقرام qimamksa"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg></a>
+        <a href="https://www.youtube.com/@qimam.academy" target="_blank" rel="noopener" class="soc" aria-label="يوتيوب"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2c-.2-1.6-1-2.6-2.6-2.8C17 5 12 5 12 5s-5 0-7.4.4C3 5.6 2.2 6.6 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.6 1 2.6 2.6 2.8C7 19 12 19 12 19s5 0 7.4-.4c1.6-.2 2.4-1.2 2.6-2.8.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8zM10 15V9l5.2 3z"></path></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background: #071F2C; color: #FFFFFF; padding: 60px 24px 26px;">
+    <div style="max-width: 1240px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 36px; border-bottom: 1px solid #1A3A4B;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <img src="assets/img/logo.png" alt="" loading="lazy" width="52" height="52" style="width: 52px; height: 52px; object-fit: contain; background: #FFFFFF; border-radius: 10px; padding: 4px; box-sizing: border-box;">
+            <span style="font-weight: 700; font-size: 18px;">معهد قمم العلوم للغات</span>
+          </div>
+          <p style="margin: 14px 0 0; font-size: 14px; line-height: 1.9; color: #A9C1CE;">إحدى منشآت <a href="../index.html" style="color: #00B5F1; font-weight: 600;">شركة قمم العلوم للتعليم</a>. برامج لغة ومهارات للأفراد في مكة المكرمة وعن بُعد.</p>
+          <div style="display: flex; gap: 10px; margin-top: 18px;">
+            <a href="https://www.instagram.com/qimamksa" aria-label="انستقرام قمم العلوم" class="lift" style="width: 42px; height: 42px; border-radius: 50%; background: #12445C; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="#FFFFFF"></circle></svg></a>
+            <a href="https://www.tiktok.com/@qimam_alulom" aria-label="تيك توك قمم العلوم" class="lift" style="width: 42px; height: 42px; border-radius: 50%; background: #12445C; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M16.6 5.8A4.3 4.3 0 0115.5 3h-3.2v12.4a2.6 2.6 0 11-2.6-2.6c.3 0 .5 0 .8.1V9.6a5.8 5.8 0 00-.8-.1 5.8 5.8 0 105.8 5.8V9a7.4 7.4 0 004.3 1.4V7.2a4.3 4.3 0 01-3.2-1.4z"></path></svg></a>
+            <a href="https://www.youtube.com/@qimam.academy" aria-label="يوتيوب قمم العلوم" class="lift" style="width: 42px; height: 42px; border-radius: 50%; background: #12445C; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M22 8.2a3 3 0 00-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 002 8.2 31 31 0 001.6 12 31 31 0 002 15.8a3 3 0 002.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 002.1-2.1 31 31 0 00.4-3.8 31 31 0 00-.4-3.8zM10 15V9l5.2 3z"></path></svg></a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 15px; font-weight: 700;">التعلّم</div>
+          <ul style="list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; font-size: 14px;">
+            <li><a href="programs.html" style="color: #A9C1CE;">برامجنا التعليمية</a></li>
+            <li><a href="offers.html" style="color: #A9C1CE;">العروض</a></li>
+            <li><a href="tamkeen.html" style="color: #A9C1CE;">مبادرة التمكين</a></li>
+            <li><a href="#" style="color: #A9C1CE;">المنصة التعليمية</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size: 15px; font-weight: 700;">المعهد</div>
+          <ul style="list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; font-size: 14px;">
+            <li><a href="../institute.html" style="color: #A9C1CE;">من نحن</a></li>
+            <li><a href="media.html" style="color: #A9C1CE;">مركز الميديا</a></li>
+            <li><a href="news.html" style="color: #A9C1CE;">الأخبار والمدونة</a></li>
+            <li><a href="verify.html" style="color: #A9C1CE;">تحقّق من شهادة</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size: 15px; font-weight: 700;">المساعدة</div>
+          <ul style="list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; font-size: 14px;">
+            <li><a href="faq.html" style="color: #A9C1CE;">الأسئلة الشائعة</a></li>
+            <li><a href="policies.html#guide-01" style="color: #A9C1CE;">سياسات التعليم الإلكتروني</a></li>
+            <li><a href="policies.html#privacy" style="color: #A9C1CE;">سياسة الخصوصية</a></li>
+            <li><a href="mailto:info@qimam.academy" style="color: #A9C1CE;" dir="ltr">info@qimam.academy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div aria-label="التراخيص" style="margin-top: 28px; padding: 16px 20px; background: #0E3446; border-radius: 12px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap;">
+        <span style="font-weight: 700; font-size: 15px;">التراخيص</span>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 8px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 5px; box-sizing: border-box;"><img src="assets/img/tvtc.png" alt="" loading="lazy" width="38" height="38" style="max-width: 100%; max-height: 38px; object-fit: contain;"></span>
+          <span style="font-size: 13px; line-height: 1.6;"><span style="display: block; font-weight: 600;">المؤسسة العامة للتدريب التقني والمهني</span><span style="color: #A9C1CE;">رقم الترخيص: [ ]</span></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 8px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 5px; box-sizing: border-box;"><img src="assets/img/nelc.png" alt="" loading="lazy" width="38" height="38" style="max-width: 100%; max-height: 38px; object-fit: contain;"></span>
+          <span style="font-size: 13px; line-height: 1.6;"><span style="display: block; font-weight: 600;">المركز الوطني للتعليم الإلكتروني</span><span style="color: #A9C1CE;">رقم الترخيص: [ ]</span></span>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; padding-top: 22px; font-size: 13px; color: #7F97A4;">
+        <span>© 2026 معهد قمم العلوم للغات. جميع الحقوق محفوظة.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/966508620497" aria-label="تواصل معنا عبر واتساب" class="lift" style="position: fixed; bottom: 26px; left: 26px; z-index: 30; display: flex; align-items: center; gap: 8px; background: #25D366; color: #FFFFFF; font-weight: 700; font-size: 15px; padding: 13px 18px; border-radius: 999px; box-shadow: 0 14px 30px -12px rgba(0,0,0,.4);">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"></path></svg>
+    واتساب
+  </a>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'all', open: -1, shown: 10, cart: ['ielts'] };
+  }
+  renderVals() {
+    const SRC = {
+      image: ['صورة', '#FFFFFF', '#0A2E40'],
+      youtube: ['يوتيوب', '#FF0033', '#FFFFFF'],
+      tiktok: ['تيك توك', '#000000', '#FFFFFF'],
+      upload: ['فيديو', '#00B5F1', '#0A2E40']
+    };
+    const ALL = [
+      { type: 'tiktok', t: 'لقطات من يوم التخريج', img: 'assets/img/tamkeen-hero.webp', len: '0:48', span: 'tall' },
+      { type: 'image', t: 'قاعة التدريب في فرع الطلاب', img: 'assets/img/languages.webp', span: 'wide' },
+      { type: 'youtube', t: 'كيف تستعد لاختبار IELTS؟', img: 'assets/img/program-ielts.webp', len: '6:12' },
+      { type: 'image', t: 'ورشة المحادثة للطالبات', img: 'assets/img/story-women.jpg' },
+      { type: 'upload', t: 'جولة في فرع الطالبات', img: 'assets/img/careers-trainers-women.webp', len: '2:05', span: 'wide' },
+      { type: 'image', t: 'حفل تخريج مبادرة التمكين', img: 'assets/img/tamkeen-96.jpg', span: 'tall' },
+      { type: 'tiktok', t: 'تحدي المفردات في دقيقة', img: 'assets/img/hero.webp', len: '0:59', span: 'tall' },
+      { type: 'image', t: 'قاعة الاختبارات', img: 'assets/img/exams.webp' },
+      { type: 'youtube', t: 'لقاء مع مدربي المعهد', img: 'assets/img/management.webp', len: '9:40' },
+      { type: 'image', t: 'التعلّم بالتقنيات الحديثة', img: 'assets/img/elearning.webp', span: 'wide' },
+      { type: 'image', t: '[صورة من فعالية]', img: 'assets/img/languages.webp' },
+      { type: 'upload', t: '[فيديو من نشاط]', img: 'assets/img/story-women.jpg', len: '1:30' }
+    ];
+    ALL.forEach((m, i) => { m.i = i; m.isVideo = m.type !== 'image'; m.d = m.isVideo ? '[وصف قصير للمقطع: المناسبة والتاريخ]' : '[وصف قصير للصورة: المناسبة والتاريخ]'; });
+    const f = this.state.filter;
+    const list = ALL.filter(m => f === 'all' || (f === 'image' ? !m.isVideo : m.isVideo));
+    const visible = list.slice(0, this.state.shown);
+    const badgeAt = (k) => 'position: absolute; top: 12px; right: 12px; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: ' + SRC[k][1] + '; color: ' + SRC[k][2] + ';';
+    const badgeIn = (k) => 'font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: ' + SRC[k][1] + '; color: ' + SRC[k][2] + ';';
+    const cell = (s) => s === 'tall' ? 'grid-row: span 2;' : s === 'wide' ? 'grid-column: span 2;' : '';
+    const nImg = ALL.filter(m => !m.isVideo).length, nVid = ALL.length - nImg;
+    const FEAT = { t: 'تخريج دفعة من مبادرة التمكين اللغوي لخدمة الحجاج', d: 'كلمة الإدارة وتكريم المتدربين ولقطات من التدريب الميداني مع ضيوف الرحمن.', img: 'assets/img/tamkeen-hero.webp', len: '3:24', date: '[تاريخ النشر]', src: 'يوتيوب', type: 'youtube', isVideo: true };
+    const o = this.state.open;
+    const cur = o === 'feat' ? FEAT : (o >= 0 ? ALL[o] : null);
+    const tall = cur && cur.type === 'tiktok';
+    const cart = this.state.cart;
+    return {
+      cartCount: cart.length, hasCart: cart.length > 0, cartLabel: 'السلة: ' + cart.length + ' برامج',
+      imgCount: '[' + nImg + ']', vidCount: '[' + nVid + ']',
+      feat: FEAT,
+      openFeat: () => this.setState({ open: 'feat' }),
+      filters: [['all', 'الكل', ALL.length], ['image', 'الصور', nImg], ['video', 'الفيديوهات', nVid]].map(([k, label, n]) => ({ label: label, count: n, on: f === k ? 'true' : 'false', pick: () => this.setState({ filter: k, shown: 10, open: -1 }) })),
+      items: visible.map(m => ({
+        t: m.t, img: m.img, isVideo: m.isVideo, src: SRC[m.type][0], badge: badgeAt(m.type), cell: cell(m.span),
+        aria: (m.isVideo ? 'تشغيل الفيديو: ' : 'عرض الصورة: ') + m.t,
+        open: () => this.setState({ open: m.i })
+      })),
+      empty: visible.length === 0,
+      hasMore: list.length > this.state.shown,
+      allShown: list.length > 0 && list.length <= this.state.shown,
+      more: () => this.setState({ shown: this.state.shown + 10 }),
+      hasOpen: !!cur,
+      close: () => this.setState({ open: -1 }),
+      viewerBox: tall ? 'width: 380px;' : 'width: 960px;',
+      cur: cur ? {
+        t: cur.t, d: cur.d, img: cur.img, len: cur.len || '', isVideo: cur.isVideo, isTiktok: cur.type === 'tiktok',
+        src: SRC[cur.type][0], badgeInline: badgeIn(cur.type),
+        frame: 'position: relative; border-radius: 16px; overflow: hidden; background: #000000; ' + (tall ? 'aspect-ratio: 9 / 16;' : 'aspect-ratio: 16 / 9;')
+      } : { t: '', d: '', img: '', len: '', isVideo: false, isTiktok: false, src: '', badgeInline: '', frame: '' }
+    };
+  }
+}
+</script>
+<script src="assets/proto.js"></script>
+</body>
+</html>

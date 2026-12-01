@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>السلة والدفع: معهد قمم العلوم للغات</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#00638C;text-decoration:none}a:hover{color:#004A69}
+button,input,select{font-family:inherit}
+.lift{transition:transform .25s ease,box-shadow .25s ease}
+.lift:hover{transform:translateY(-4px);box-shadow:0 20px 44px -24px rgba(10,46,64,.45)}
+.zoom img{transition:transform .6s ease}.zoom:hover img{transform:scale(1.05)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes slide{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@supports (animation-timeline: view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+.float{animation:floaty 5s ease-in-out infinite}
+.marquee{display:flex;gap:18px;width:max-content;animation:slide 40s linear infinite}
+.marquee:hover{animation-play-state:paused}
+.pill{border:1.5px solid #D5DCE1;background:#FFFFFF;color:#3E5563;font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;cursor:pointer}
+.pill[aria-pressed="true"]{background:#0A2E40;border-color:#0A2E40;color:#FFFFFF}
+.seg{flex:1;border:0;background:transparent;font-size:15px;font-weight:600;color:#3E5563;padding:12px 10px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.seg[aria-pressed="true"]{background:#FFFFFF;color:#00638C;box-shadow:0 6px 16px -8px rgba(10,46,64,.4)}
+.cartbtn{border:0;cursor:pointer;font-size:14px;font-weight:700;padding:11px 14px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#00638C;color:#FFFFFF}
+.cartbtn[aria-pressed="true"]{background:#E6F4FA;color:#00638C}
+@media (prefers-reduced-motion: reduce){.reveal,.float,.marquee{animation:none}}
+</style>
+<style>
+.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.f input{height:50px;border:1.5px solid #D5DCE1;border-radius:10px;padding:0 14px;font-size:15px;color:#0A2E40;background:#FFFFFF;box-sizing:border-box}
+.pm{flex:1;border:1.5px solid #D5DCE1;background:#FFFFFF;border-radius:12px;padding:14px;cursor:pointer;font-size:15px;font-weight:700;color:#0A2E40;display:flex;align-items:center;justify-content:center;gap:8px}
+.pm[aria-checked="true"]{border-color:#00638C;background:#F2F9FC;box-shadow:0 0 0 3px #E6F4FA}
+.rm{border:0;background:none;color:#B42318;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:0}
+</style>
+
+<style>#dc-root{display:contents}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div dir="rtl" style="font-family: 'IBM Plex Sans Arabic', sans-serif; color: #0A2E40; background: #F4F6F8; width: 100%; position: relative;">
+  <!-- Offer bar -->
+  <div style="background: #00B5F1; color: #0A2E40; font-size: 14px; font-weight: 600;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; height: 42px; display: flex; align-items: center; justify-content: center; gap: 14px;">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A2E40" stroke-width="2"><path d="M20.6 13.4L13.4 20.6a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>
+      <span>أقوى العروض وصلت: خصم [ ]٪ على برامج اللغة الإنجليزية حتى [التاريخ]</span>
+      <a href="offers.html" style="color: #0A2E40; text-decoration: underline; font-weight: 700;">تصفّح العروض</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header style="position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid #E3E8EC;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 24px; white-space: nowrap;">
+      <a href="index.html" style="display: flex; align-items: center; gap: 12px; color: #0A2E40;">
+        <img src="assets/img/logo.png" alt="شعار معهد قمم العلوم للغات" width="50" height="50" style="width: 50px; height: 50px; object-fit: contain;">
+        <span style="display: flex; flex-direction: column;">
+          <span style="font-weight: 700; font-size: 18px; line-height: 1.4;">معهد قمم العلوم للغات</span>
+          <span style="font-size: 12px; color: #5B6B76;" dir="ltr">Qimam Al-Ulum Language Institute</span>
+        </span>
+      </a>
+      <nav aria-label="القائمة الرئيسية" style="display: flex; gap: 22px; font-size: 15px; font-weight: 500; align-items: center;">
+        <a href="index.html" style="color: #3E5563;">الرئيسية</a>
+        <a href="programs.html" style="color: #3E5563;">برامجنا التعليمية</a>
+        <a href="offers.html" style="color: #3E5563;">العروض</a>
+        <a href="tamkeen.html" style="color: #3E5563;">مبادرة التمكين</a>
+        <a href="media.html" style="color: #3E5563;">مركز الميديا</a>
+        <a href="news.html" style="color: #3E5563;">الأخبار والمدونة</a>
+        <a href="contact.html" style="color: #3E5563;">تواصل معنا</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+        <a href="checkout.html" dc-a-aria-label="{{cartLabel}}" style="position: relative; width: 46px; height: 46px; border-radius: 12px; background: #F4F6F8; display: flex; align-items: center; justify-content: center; color: #0A2E40;">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 4h2l2.4 11.2a2 2 0 002 1.6h7.7a2 2 0 001.9-1.5L21 8H6.2"></path><circle cx="10" cy="20" r="1.4"></circle><circle cx="17" cy="20" r="1.4"></circle></svg>
+          <template data-sc="if" value="{{hasCart}}" hint-placeholder-val="{{ true }}">
+            <span style="position: absolute; top: -6px; left: -6px; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 11px; background: #00B5F1; color: #0A2E40; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF;">{{cartCount}}</span>
+          </template>
+        </a>
+        <a href="login.html" style="font-size: 14px; font-weight: 600; padding: 12px 18px; border: 1.5px solid #D5DCE1; border-radius: 10px; color: #0A2E40;">تسجيل الدخول</a>
+        <a href="login.html" style="font-size: 14px; font-weight: 700; padding: 13px 20px; background: #00638C; color: #FFFFFF; border-radius: 10px;">أنشئ حسابك</a>
+      </div>
+    </div>
+  </header>
+
+  <section style="padding: 36px 24px 90px;">
+    <div style="max-width: 1240px; margin: 0 auto;">
+      <ol aria-label="خطوات الشراء" style="list-style: none; margin: 0 auto; padding: 0; display: flex; align-items: center; justify-content: center; gap: 0; max-width: 680px;">
+        <template data-sc="for" list="{{stepper}}" as="s" hint-placeholder-count="3">
+          <li style="display: flex; align-items: center; gap: 10px; flex: 1;">
+            <span dc-a-style="{{s.dot}}">{{s.n}}</span>
+            <span dc-a-style="{{s.label}}">{{s.t}}</span>
+            <span aria-hidden="true" dc-a-style="{{s.line}}"></span>
+          </li>
+        </template>
+      </ol>
+
+      <template data-sc="if" value="{{isCart}}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 28px; margin-top: 34px; align-items: start;">
+          <div style="background: #FFFFFF; border-radius: 20px; padding: 26px;">
+            <h1 style="margin: 0; font-size: 28px; font-weight: 700;">سلتك <span style="font-size: 16px; color: #5B6B76; font-weight: 500;">({{count}} برامج)</span></h1>
+            <template data-sc="if" value="{{empty}}" hint-placeholder-val="{{ false }}">
+              <div style="text-align: center; padding: 50px 20px; color: #5B6B76;">
+                <div style="font-size: 20px; font-weight: 700; color: #0A2E40;">السلة فارغة</div>
+                <p style="margin: 6px 0 16px;">تصفّح البرامج وأضف اللي يناسبك.</p>
+                <button type="button" onClick="{{restore}}" style="border: 0; cursor: pointer; font-size: 15px; font-weight: 700; padding: 12px 20px; border-radius: 10px; background: #00638C; color: #FFFFFF;">رجّع البرامج (للعرض)</button>
+              </div>
+            </template>
+            <div style="display: grid; gap: 14px; margin-top: 18px;">
+              <template data-sc="for" list="{{items}}" as="p" hint-placeholder-count="2">
+                <div style="display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 18px; align-items: center; border: 1px solid #E3E8EC; border-radius: 16px; padding: 12px;">
+                  <span style="height: 92px; border-radius: 12px; overflow: hidden; display: block;"><img dc-a-src="{{p.img}}" alt="" width="240" height="184" style="width: 100%; height: 100%; object-fit: cover;"></span>
+                  <span>
+                    <span style="font-size: 12px; font-weight: 700; color: #00638C;">{{p.mode}}</span>
+                    <span style="display: block; margin-top: 2px; font-size: 18px; font-weight: 700;">{{p.t}}</span>
+                    <span style="display: block; margin-top: 2px; font-size: 13px; color: #5B6B76;">{{p.batch}}</span>
+                    <button type="button" class="rm" onClick="{{p.remove}}" style="margin-top: 8px;"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>حذف من السلة</button>
+                  </span>
+                  <span style="text-align: left; padding-inline-end: 8px;"><span style="font-size: 20px; font-weight: 700;">[ ]</span> <span style="font-size: 13px; color: #5B6B76;">ر.س</span></span>
+                </div>
+              </template>
+            </div>
+            <a href="programs.html" style="display: inline-block; margin-top: 18px; font-size: 15px; font-weight: 700;">→ أكمل تصفّح البرامج</a>
+          </div>
+          <aside aria-label="ملخص الطلب" style="background: #FFFFFF; border-radius: 20px; padding: 26px; position: sticky; top: 104px;">
+            <h2 style="margin: 0; font-size: 20px; font-weight: 700;">ملخص الطلب</h2>
+            <div style="margin-top: 16px; font-size: 14px; font-weight: 600;">كوبون الخصم</div>
+            <div style="display: flex; gap: 8px; margin-top: 8px;">
+              <input type="text" aria-label="كوبون الخصم" dc-a-value="{{couponText}}" placeholder="أدخل الكوبون" dir="ltr" style="flex: 1; min-width: 0; height: 48px; border: 1.5px solid #D5DCE1; border-radius: 10px; padding: 0 12px; font-size: 15px; text-align: right;">
+              <button type="button" onClick="{{applyCoupon}}" style="border: 0; cursor: pointer; font-size: 15px; font-weight: 700; padding: 0 18px; border-radius: 10px; background: #0A2E40; color: #FFFFFF;">تطبيق</button>
+            </div>
+            <template data-sc="if" value="{{couponOn}}" hint-placeholder-val="{{ false }}">
+              <p role="status" style="margin: 8px 0 0; font-size: 13px; color: #067647; display: flex; gap: 6px; align-items: center;"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#067647" stroke-width="2.4"><path d="M5 12l4 4 10-10"></path></svg>تم تطبيق الكوبون على السلة بنجاح.</p>
+            </template>
+            <dl style="margin: 20px 0 0; display: grid; gap: 12px; font-size: 15px;">
+              <div style="display: flex; justify-content: space-between;"><dt style="color: #5B6B76;">المجموع</dt><dd style="margin: 0; font-weight: 600;">[ ] ر.س</dd></div>
+              <template data-sc="if" value="{{couponOn}}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; justify-content: space-between;"><dt style="color: #067647;">خصم الكوبون (IELTS26)</dt><dd style="margin: 0; font-weight: 600; color: #067647;">−[ ] ر.س</dd></div>
+              </template>
+              <div style="display: flex; justify-content: space-between;"><dt style="color: #5B6B76;">ضريبة القيمة المضافة 15٪</dt><dd style="margin: 0; font-weight: 600;">[ ] ر.س</dd></div>
+              <div style="display: flex; justify-content: space-between; border-top: 1px solid #E3E8EC; padding-top: 12px; font-size: 18px;"><dt style="font-weight: 700;">الإجمالي</dt><dd style="margin: 0; font-weight: 700;">[ ] ر.س</dd></div>
+            </dl>
+            <button type="button" onClick="{{toPay}}" style="width: 100%; margin-top: 20px; border: 0; cursor: pointer; font-size: 17px; font-weight: 700; padding: 16px; border-radius: 12px; background: #00638C; color: #FFFFFF;">متابعة للدفع</button>
+            <p style="margin: 12px 0 0; font-size: 13px; color: #5B6B76; text-align: center;">لازم تسجّل دخولك قبل الدفع، وتقدر تنشئ حساب بدقيقة.</p>
+          </aside>
+        </div>
+      </template>
+
+      <template data-sc="if" value="{{isPay}}" hint-placeholder-val="{{ false }}">
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 28px; margin-top: 34px; align-items: start;">
+          <div style="background: #FFFFFF; border-radius: 20px; padding: 26px;">
+            <h1 style="margin: 0; font-size: 28px; font-weight: 700;">الدفع</h1>
+            <div style="margin-top: 18px; background: #F4F6F8; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; font-size: 14px;">
+              <span style="width: 40px; height: 40px; border-radius: 50%; background: #0A2E40; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700;">[ ]</span>
+              <span style="flex: 1;"><b style="display: block; font-size: 15px;">[اسم المتدرب]</b><span style="color: #5B6B76;" dir="ltr">+966 5X XXX XXXX</span></span>
+              <span style="font-size: 13px; color: #067647; font-weight: 700;">مسجّل الدخول</span>
+            </div>
+            <div style="margin-top: 22px; font-size: 15px; font-weight: 700;">طريقة الدفع</div>
+            <div role="radiogroup" aria-label="طريقة الدفع" style="display: flex; gap: 10px; margin-top: 10px;">
+              <template data-sc="for" list="{{methods}}" as="m" hint-placeholder-count="3">
+                <button type="button" role="radio" class="pm" dc-a-aria-checked="{{m.on}}" onClick="{{m.pick}}">{{m.t}}</button>
+              </template>
+            </div>
+            <template data-sc="if" value="{{isCard}}" hint-placeholder-val="{{ true }}">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px;">
+                <label class="f" style="grid-column: 1 / -1;">الاسم على البطاقة<input type="text" dir="ltr" placeholder="NAME ON CARD" style="text-align: right;"></label>
+                <label class="f" style="grid-column: 1 / -1;">رقم البطاقة<input type="text" dir="ltr" inputmode="numeric" placeholder="0000 0000 0000 0000" style="text-align: right;"></label>
+                <label class="f">تاريخ الانتهاء<input type="text" dir="ltr" placeholder="MM / YY" style="text-align: right;"></label>
+                <label class="f">رمز التحقق CVC<input type="text" dir="ltr" inputmode="numeric" placeholder="123" style="text-align: right;"></label>
+              </div>
+            </template>
+            <template data-sc="if" value="{{isApple}}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top: 20px; background: #000000; color: #FFFFFF; border-radius: 12px; padding: 16px; text-align: center; font-size: 17px; font-weight: 700;">ادفع بـ Apple Pay <span style="font-size: 12px; font-weight: 500; color: #BBBBBB;">[للتأكيد من بوابة الدفع]</span></div>
+            </template>
+            <div style="margin-top: 22px; display: flex; gap: 10px; align-items: center; font-size: 13px; color: #5B6B76; background: #F2F9FC; border-radius: 12px; padding: 12px 14px;">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00638C" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 018 0v3"></path></svg>
+              الدفع يتم عبر بوابة دفع آمنة (ميسّر)، ولا نحفظ بيانات بطاقتك.
+            </div>
+            <button type="button" onClick="{{toCart}}" style="margin-top: 18px; border: 0; background: none; cursor: pointer; font-size: 15px; font-weight: 700; color: #00638C; padding: 0;">→ رجوع للسلة</button>
+          </div>
+          <aside aria-label="ملخص الطلب" style="background: #FFFFFF; border-radius: 20px; padding: 26px; position: sticky; top: 104px;">
+            <h2 style="margin: 0; font-size: 20px; font-weight: 700;">طلبك</h2>
+            <ul style="list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; font-size: 14px;">
+              <template data-sc="for" list="{{items}}" as="p" hint-placeholder-count="2">
+                <li style="display: flex; justify-content: space-between; gap: 10px;"><span>{{p.t}}</span><b>[ ] ر.س</b></li>
+              </template>
+            </ul>
+            <div style="display: flex; justify-content: space-between; border-top: 1px solid #E3E8EC; margin-top: 14px; padding-top: 14px; font-size: 18px; font-weight: 700;"><span>الإجمالي</span><span>[ ] ر.س</span></div>
+            <label style="display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 13px; line-height: 1.8; color: #3E5563;"><input type="checkbox" checked style="width: 18px; height: 18px; margin-top: 3px; accent-color: #00638C;">أوافق على الشروط والأحكام وسياسة الاسترجاع والإلغاء.</label>
+            <button type="button" onClick="{{pay}}" style="width: 100%; margin-top: 16px; border: 0; cursor: pointer; font-size: 17px; font-weight: 700; padding: 16px; border-radius: 12px; background: #00638C; color: #FFFFFF;">ادفع [ ] ر.س</button>
+          </aside>
+        </div>
+      </template>
+
+      <template data-sc="if" value="{{isDone}}" hint-placeholder-val="{{ false }}">
+        <div style="max-width: 720px; margin: 34px auto 0; background: #FFFFFF; border-radius: 24px; padding: 44px; text-align: center;">
+          <span style="width: 88px; height: 88px; margin: 0 auto; border-radius: 50%; background: #E7F6EC; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#067647" stroke-width="2.4"><path d="M5 12l4 4 10-10"></path></svg></span>
+          <h1 style="margin: 20px 0 0; font-size: 32px; font-weight: 700;">تم اكتمال التسجيل</h1>
+          <p style="margin: 8px 0 0; font-size: 17px; line-height: 1.9; color: #5B6B76;">وصلتك رسالة تأكيد على جوالك وبريدك. رقم الطلب: <b style="color: #0A2E40;" dir="ltr">#[ ]</b></p>
+          <div style="margin-top: 26px; display: grid; gap: 10px; text-align: right;">
+            <template data-sc="for" list="{{items}}" as="p" hint-placeholder-count="2">
+              <div style="display: flex; justify-content: space-between; align-items: center; background: #F4F6F8; border-radius: 12px; padding: 14px 16px; font-size: 15px;"><b>{{p.t}}</b><span style="color: #5B6B76; font-size: 13px;">{{p.batch}}</span></div>
+            </template>
+          </div>
+          <div style="margin-top: 26px; display: flex; gap: 10px; justify-content: center;">
+            <a href="#" style="font-size: 16px; font-weight: 700; padding: 14px 24px; border-radius: 10px; background: #00638C; color: #FFFFFF;">ادخل المنصة التعليمية</a>
+            <button type="button" onClick="{{restart}}" style="border: 1.5px solid #D5DCE1; background: #FFFFFF; cursor: pointer; font-size: 16px; font-weight: 700; padding: 14px 24px; border-radius: 10px; color: #0A2E40;">إعادة العرض من البداية</button>
+          </div>
+        </div>
+      </template>
+    </div>
+  </section>
+  <!-- Footer -->
+  <footer style="background: #071F2C; color: #FFFFFF; padding: 60px 24px 26px;">
+    <div style="max-width: 1240px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 36px; border-bottom: 1px solid #1A3A4B;">
+        <div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <img src="assets/img/logo.png" alt="" loading="lazy" width="52" height="52" style="width: 52px; height: 52px; object-fit: contain; background: #FFFFFF; border-radius: 10px; padding: 4px; box-sizing: border-box;">
+            <span style="font-weight: 700; font-size: 18px;">معهد قمم العلوم للغات</span>
+          </div>
+          <p style="margin: 14px 0 0; font-size: 14px; line-height: 1.9; color: #A9C1CE;">إحدى منشآت <a href="../index.html" style="color: #00B5F1; font-weight: 600;">شركة قمم العلوم للتعليم</a>. برامج لغة ومهارات للأفراد في مكة المكرمة وعن بُعد.</p>
+          <div style="display: flex; gap: 10px; margin-top: 18px;">
+            <a href="https://www.instagram.com/qimamksa" aria-label="انستقرام قمم العلوم" class="lift" style="width: 42px; height: 42px; border-radius: 50%; background: #12445C; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="#FFFFFF"></circle></svg></a>
+            <a href="https://www.tiktok.com/@qimam_alulom" aria-label="تيك توك قمم العلوم" class="lift" style="width: 42px; height: 42px; border-radius: 50%; background: #12445C; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M16.6 5.8A4.3 4.3 0 0115.5 3h-3.2v12.4a2.6 2.6 0 11-2.6-2.6c.3 0 .5 0 .8.1V9.6a5.8 5.8 0 00-.8-.1 5.8 5.8 0 105.8 5.8V9a7.4 7.4 0 004.3 1.4V7.2a4.3 4.3 0 01-3.2-1.4z"></path></svg></a>
+            <a href="https://www.youtube.com/@qimam.academy" aria-label="يوتيوب قمم العلوم" class="lift" style="width: 42px; height: 42px; border-radius: 50%; background: #12445C; display: flex; align-items: center; justify-content: center;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M22 8.2a3 3 0 00-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 002 8.2 31 31 0 001.6 12 31 31 0 002 15.8a3 3 0 002.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 002.1-2.1 31 31 0 00.4-3.8 31 31 0 00-.4-3.8zM10 15V9l5.2 3z"></path></svg></a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 15px; font-weight: 700;">التعلّم</div>
+          <ul style="list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; font-size: 14px;">
+            <li><a href="programs.html" style="color: #A9C1CE;">برامجنا التعليمية</a></li>
+            <li><a href="offers.html" style="color: #A9C1CE;">العروض</a></li>
+            <li><a href="tamkeen.html" style="color: #A9C1CE;">مبادرة التمكين</a></li>
+            <li><a href="#" style="color: #A9C1CE;">المنصة التعليمية</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size: 15px; font-weight: 700;">المعهد</div>
+          <ul style="list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; font-size: 14px;">
+            <li><a href="../institute.html" style="color: #A9C1CE;">من نحن</a></li>
+            <li><a href="media.html" style="color: #A9C1CE;">مركز الميديا</a></li>
+            <li><a href="news.html" style="color: #A9C1CE;">الأخبار والمدونة</a></li>
+            <li><a href="verify.html" style="color: #A9C1CE;">تحقّق من شهادة</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size: 15px; font-weight: 700;">المساعدة</div>
+          <ul style="list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; font-size: 14px;">
+            <li><a href="faq.html" style="color: #A9C1CE;">الأسئلة الشائعة</a></li>
+            <li><a href="policies.html#guide-01" style="color: #A9C1CE;">سياسات التعليم الإلكتروني</a></li>
+            <li><a href="policies.html#privacy" style="color: #A9C1CE;">سياسة الخصوصية</a></li>
+            <li><a href="mailto:info@qimam.academy" style="color: #A9C1CE;" dir="ltr">info@qimam.academy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div aria-label="التراخيص" style="margin-top: 28px; padding: 16px 20px; background: #0E3446; border-radius: 12px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap;">
+        <span style="font-weight: 700; font-size: 15px;">التراخيص</span>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 8px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 5px; box-sizing: border-box;"><img src="assets/img/tvtc.png" alt="" loading="lazy" width="38" height="38" style="max-width: 100%; max-height: 38px; object-fit: contain;"></span>
+          <span style="font-size: 13px; line-height: 1.6;"><span style="display: block; font-weight: 600;">المؤسسة العامة للتدريب التقني والمهني</span><span style="color: #A9C1CE;">رقم الترخيص: [ ]</span></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 8px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 5px; box-sizing: border-box;"><img src="assets/img/nelc.png" alt="" loading="lazy" width="38" height="38" style="max-width: 100%; max-height: 38px; object-fit: contain;"></span>
+          <span style="font-size: 13px; line-height: 1.6;"><span style="display: block; font-weight: 600;">المركز الوطني للتعليم الإلكتروني</span><span style="color: #A9C1CE;">رقم الترخيص: [ ]</span></span>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; padding-top: 22px; font-size: 13px; color: #7F97A4;">
+        <span>© 2026 معهد قمم العلوم للغات. جميع الحقوق محفوظة.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/966508620497" aria-label="تواصل معنا عبر واتساب" class="lift" style="position: fixed; bottom: 26px; left: 26px; z-index: 30; display: flex; align-items: center; gap: 8px; background: #25D366; color: #FFFFFF; font-weight: 700; font-size: 15px; padding: 13px 18px; border-radius: 999px; box-shadow: 0 14px 30px -12px rgba(0,0,0,.4);">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"></path></svg>
+    واتساب
+  </a>
+</div>
+</template>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 1, ids: ['ielts', 'conv'], coupon: false, method: 0 };
+  }
+  renderVals() {
+    const { step, ids, coupon, method } = this.state;
+    const ALL = {
+      ielts: { t: 'التحضير للايلتس', mode: 'مدمج', batch: 'الدفعة [ ] · فرع الطلاب · تبدأ [التاريخ]', img: 'assets/img/program-ielts.webp' },
+      conv: { t: 'برنامج الإنجليزية الممتد', mode: 'حضوري', batch: 'الدفعة [ ] · فرع الطلاب · تبدأ [التاريخ]', img: 'assets/img/languages.webp' }
+    };
+    const items = ids.map(id => ({ ...ALL[id], remove: () => this.setState({ ids: this.state.ids.filter(x => x !== id) }) }));
+    const names = ['السلة', 'الدفع', 'التأكيد'];
+    const methods = ['مدى', 'بطاقة ائتمانية', 'Apple Pay'];
+    return {
+      cartCount: ids.length, hasCart: ids.length > 0, cartLabel: 'السلة: ' + ids.length + ' برامج',
+      stepper: names.map((t, i) => {
+        const n = i + 1, done = n < step, cur = n === step;
+        return { n: done ? '✓' : n, t,
+          dot: 'width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; ' + (cur ? 'background: #00638C; color: #FFFFFF;' : done ? 'background: #00B5F1; color: #0A2E40;' : 'background: #FFFFFF; color: #8A9AA4; border: 1.5px solid #D5DCE1;'),
+          label: 'font-size: 15px; font-weight: 700; ' + (cur || done ? 'color: #0A2E40;' : 'color: #8A9AA4;'),
+          line: i < 2 ? 'flex: 1; height: 2px; margin: 0 12px; background: ' + (done ? '#00B5F1' : '#D5DCE1') + ';' : 'display: none;' };
+      }),
+      isCart: step === 1, isPay: step === 2, isDone: step === 3,
+      items, count: ids.length, empty: ids.length === 0,
+      restore: () => this.setState({ ids: ['ielts', 'conv'] }),
+      couponText: coupon ? 'IELTS26' : '', couponOn: coupon,
+      applyCoupon: () => this.setState({ coupon: true }),
+      toPay: () => this.setState({ step: 2 }), toCart: () => this.setState({ step: 1 }), pay: () => this.setState({ step: 3 }),
+      restart: () => this.setState({ step: 1, ids: ['ielts', 'conv'], coupon: false }),
+      methods: methods.map((t, i) => ({ t, on: method === i ? 'true' : 'false', pick: () => this.setState({ method: i }) })),
+      isCard: method < 2, isApple: method === 2
+    };
+  }
+}
+</script>
+<script src="assets/proto.js"></script>
+</body>
+</html>
