@@ -15,7 +15,7 @@
 | programs.html | البرامج التدريبية |
 | program.html | تفاصيل برنامج (IELTS كمثال) |
 | corporate.html | حلول المؤسسات ونموذج طلب العرض |
-| accreditations.html | شركاء النجاح والتراخيص |
+| accreditations.html | شركاء النجاح |
 | guides.html | الأدلة التدريبية |
 | careers.html | الوظائف والتعاون مع المدربين |
 | contact.html | تواصل معنا |

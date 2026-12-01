@@ -66,7 +66,7 @@ select,input,button{font-family:inherit}
         <a href="institute.html" style="color: #DCE7ED;">Qimam Institute</a>
         <a href="programs.html" style="color: #DCE7ED;">Programs</a>
         <a href="corporate.html" style="color: #DCE7ED;">Corporate Solutions</a>
-        <a href="accreditations.html" style="color: #DCE7ED;">Partners &amp; Licenses</a>
+        <a href="accreditations.html" style="color: #DCE7ED;">Success Partners</a>
       </nav>
       <a href="corporate.html#quote" style="font-size: 14px; font-weight: 700; padding: 10px 18px; background: #00B5F1; color: #0A2E40; border-radius: 6px;">Request a Quote</a>
     </div>
@@ -109,7 +109,7 @@ select,input,button{font-family:inherit}
           <a href="institute.html" style="color: #DCE7ED;">Qimam Institute</a>
           <button type="button" onClick="{{toggleMenu}}" dc-a-aria-expanded="{{menuOpen}}" style="background: none; border: 0; padding: 0; font: inherit; color: #DCE7ED; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">Programs <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"></path></svg></button>
           <a href="corporate.html" style="color: #DCE7ED;">Corporate Solutions</a>
-          <a href="accreditations.html" style="color: #DCE7ED;">Partners &amp; Licenses</a>
+          <a href="accreditations.html" style="color: #DCE7ED;">Success Partners</a>
         </nav>
         <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
           <a href="#" style="font-size: 14px; font-weight: 600; padding: 11px 16px; border: 1.5px solid rgba(255,255,255,0.5); border-radius: 6px; color: #FFFFFF;">Platform Login</a>
@@ -309,7 +309,7 @@ select,input,button{font-family:inherit}
       </div>
       <div class="reveal" style="flex: 1 1 460px; min-width: 0; background: #FFFFFF; color: #0A2E40; border-radius: 14px; padding: 32px;">
         <template data-sc="if" value="{{notSent}}" hint-placeholder-val="{{ true }}">
-        <form style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <form style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px;">
         <div style="grid-column: 1 / -1;">
           <div style="font-size: 22px; font-weight: 700;">Request a quote for your organization</div>
           <div style="font-size: 14px; color: #5B6B76; margin-top: 6px;">Our team will contact you to discuss your needs and the proposal.</div>
@@ -322,11 +322,11 @@ select,input,button{font-family:inherit}
             </template>
           </div>
         </fieldset>
-        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600;"><span>Organization name<span style="color: #B3261E;" aria-hidden="true"> *</span></span><input type="text" placeholder="Company or entity name" style="height: 48px; border: 1px solid #D5DCE1; border-radius: 8px; padding: 0 14px; font-size: 15px; background: #F4F6F8;"></label>
-        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600;"><span>{{idLabel}}<span style="color: #B3261E;" aria-hidden="true"> *</span></span><input type="text" inputmode="numeric" dc-a-placeholder="{{idPh}}" dir="ltr" style="height: 48px; border: 1px solid #D5DCE1; border-radius: 8px; padding: 0 14px; font-size: 15px; background: #F4F6F8; text-align: left;"></label>
-        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: 1 / -1;"><span>Contact person or applicant name<span style="color: #B3261E;" aria-hidden="true"> *</span></span><input type="text" placeholder="Mohammed Alotaibi" style="height: 48px; border: 1px solid #D5DCE1; border-radius: 8px; padding: 0 14px; font-size: 15px; background: #F4F6F8;"></label>
-        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600;"><span>Mobile number<span style="color: #B3261E;" aria-hidden="true"> *</span></span><input type="tel" placeholder="05XXXXXXXX" dir="ltr" style="height: 48px; border: 1px solid #D5DCE1; border-radius: 8px; padding: 0 14px; font-size: 15px; background: #F4F6F8; text-align: left;"></label>
-        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600;"><span>Email<span style="font-weight: 400; color: #5B6B76;"> (optional)</span></span><input type="email" placeholder="name@company.com" dir="ltr" style="height: 48px; border: 1px solid #D5DCE1; border-radius: 8px; padding: 0 14px; font-size: 15px; background: #F4F6F8; text-align: left;"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600;"><span>Organization name<span style="color: #B3261E;" aria-hidden="true"> *</span></span><input type="text" placeholder="Company or entity name" style="width: 100%; min-width: 0; box-sizing: border-box; height: 48px; border: 1px solid #D5DCE1; border-radius: 8px; padding: 0 14px; font-size: 15px; background: #F4F6F8;"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600;"><span>{{idLabel}}<span style="color: #B3261E;" aria-hidden="true"> *</span></span><input type="text" inputmode="numeric" dc-a-placeholder="{{idPh}}" dir="ltr" style="width: 100%; min-width: 0; box-sizing: border-box; height: 48px; border: 1px solid #D5DCE1; border-radius: 8px; padding: 0 14px; font-size: 15px; background: #F4F6F8; text-align: left;"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; grid-column: 1 / -1;"><span>Contact person or applicant name<span style="color: #B3261E;" aria-hidden="true"> *</span></span><input type="text" placeholder="Mohammed Alotaibi" style="width: 100%; min-width: 0; box-sizing: border-box; height: 48px; border: 1px solid #D5DCE1; border-radius: 8px; padding: 0 14px; font-size: 15px; background: #F4F6F8;"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600;"><span>Mobile number<span style="color: #B3261E;" aria-hidden="true"> *</span></span><input type="tel" placeholder="05XXXXXXXX" dir="ltr" style="width: 100%; min-width: 0; box-sizing: border-box; height: 48px; border: 1px solid #D5DCE1; border-radius: 8px; padding: 0 14px; font-size: 15px; background: #F4F6F8; text-align: left;"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600;"><span>Email<span style="font-weight: 400; color: #5B6B76;"> (optional)</span></span><input type="email" placeholder="name@company.com" dir="ltr" style="width: 100%; min-width: 0; box-sizing: border-box; height: 48px; border: 1px solid #D5DCE1; border-radius: 8px; padding: 0 14px; font-size: 15px; background: #F4F6F8; text-align: left;"></label>
         <button type="button" onClick="{{send}}" style="grid-column: 1 / -1; height: 52px; border: 0; border-radius: 8px; background: #00638C; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; margin-top: 4px;">Send request</button>
         </form>
         </template>
@@ -365,7 +365,7 @@ select,input,button{font-family:inherit}
 
   <section style="padding: 40px 0 88px; overflow: hidden;">
     <div class="reveal" style="max-width: 1240px; margin: 0 auto 22px; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
-      <h2 style="margin: 0; font-size: 24px; font-weight: 700;">Success partners and licenses</h2>
+      <h2 style="margin: 0; font-size: 24px; font-weight: 700;">Success partners</h2>
       <span style="font-size: 14px; color: #5B6B76;">Hover to pause</span>
     </div>
     <div class="marquee" style="display: flex; gap: 18px; width: max-content;">
@@ -416,7 +416,7 @@ select,input,button{font-family:inherit}
           <div style="font-weight: 700; font-size: 16px; margin-bottom: 14px;">Company</div>
           <ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 14px;">
             <li><a href="about.html" style="color: #A9C1CE;">About us</a></li>
-            <li><a href="accreditations.html" style="color: #A9C1CE;">Success partners and licenses</a></li>
+            <li><a href="accreditations.html" style="color: #A9C1CE;">Success partners</a></li>
             <li><a href="careers.html" style="color: #A9C1CE;">Careers and trainer partnerships</a></li>
           </ul>
         </nav>
@@ -459,7 +459,19 @@ select,input,button{font-family:inherit}
         </div>
       </div>
 
-      <div style="border-top: 1px solid #1F4A60; margin-top: 40px; padding-top: 20px; font-size: 13px; color: #7F9AA8; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+      <div aria-label="Licenses" style="margin-top: 40px; padding: 18px 22px; background: #12445C; border-radius: 12px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap;">
+        <span style="font-weight: 700; font-size: 15px; color: #FFFFFF;">Licenses</span>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 8px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 5px; box-sizing: border-box;"><img src="assets/img/tvtc.png" alt="" loading="lazy" width="42" height="42" style="max-width: 100%; max-height: 42px; object-fit: contain;"></span>
+          <span style="font-size: 13px; line-height: 1.6;"><span style="display: block; font-weight: 600; color: #FFFFFF;">Technical and Vocational Training Corporation</span><span style="color: #A9C1CE;">License no.: [ ]</span></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 8px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 5px; box-sizing: border-box;"><img src="assets/img/nelc.png" alt="" loading="lazy" width="42" height="42" style="max-width: 100%; max-height: 42px; object-fit: contain;"></span>
+          <span style="font-size: 13px; line-height: 1.6;"><span style="display: block; font-weight: 600; color: #FFFFFF;">National eLearning Center</span><span style="color: #A9C1CE;">License no.: [ ]</span></span>
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid #1F4A60; margin-top: 28px; padding-top: 20px; font-size: 13px; color: #7F9AA8; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
         <span>© 2026 Qimam Al-Ulum Education Company. All rights reserved.</span>
         <span style="display: flex; gap: 18px; flex-wrap: wrap;"><span>CR No. [number]</span><a href="#" style="color: #7F9AA8;">Privacy Policy</a><a href="#" style="color: #7F9AA8;">Terms and Conditions</a></span>
       </div>
@@ -496,8 +508,8 @@ class Component extends DCLogic {
       { ar: 'التعليم الإلكتروني والتعلّم الذاتي', en: 'E-Learning and Self-Paced Learning', image: 'A learner at a computer', img: 'assets/img/elearning.webp' }
     ];
     const partners = [
-      { name: 'Technical and Vocational Training Corporation', img: 'assets/img/tvtc.png' },
-      { name: 'National eLearning Center', img: 'assets/img/nelc.png' },
+      { name: '[Client logo]', img: '' },
+      { name: '[Client logo]', img: '' },
       { name: '[Client logo]', img: '' },
       { name: '[Client logo]', img: '' },
       { name: '[Client logo]', img: '' },
