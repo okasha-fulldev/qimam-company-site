@@ -5604,7 +5604,7 @@ function v37Body(role,pid,i,ls,can,mode,f,q){const RA=v35RA(role),P=PCS()[pid],L
   v37PC:(id)=>{S.acs.pp=id;go('a-pcoh');window.scrollTo(0,0)},
   v37PV:(k)=>{S.acs.ppv=k;render()},
   v37CF:(a)=>{const [r,s]=a.split('|');(S.v37cf=S.v37cf||{})[r]=s;render()},
-  xpOpen:(id)=>{const x=X();x.pid=id;x.ptab='coh';x.cv='cards';go('x-prog');window.scrollTo(0,0)},
+  xpOpen:(id)=>{const x=X();x.pid=id;x.ptab='ov';x.cv='cards';go('x-prog');window.scrollTo(0,0)},
   v35Sum:(a)=>{const [i,id]=String(a).split('|');v36Open('sum',i,id)},
   v35Quiz:(a)=>{const [i,id]=String(a).split('|');v36Open('quiz',i,id)},
   v37Add:(a)=>{const [k,i]=a.split('|'),pid=BPID(),RA=!(location.hash||'').startsWith('#t-'),id=v37New(pid,+i,k,RA);V35().open[+i]=true;toast(k==='sum'?'انضاف ملخص في آخر الوحدة. رتّبه بالأسهم':'انضاف اختبار قصير في آخر الوحدة. رتّبه بالأسهم');v36Open(k,i,id)},
