@@ -2282,21 +2282,14 @@ function builder(role){const RA=role==='a'||role==='x',R0=RA?'a':role;
   </div>`;
 
   const inspector=`<aside class="cins" aria-label="إعدادات المحتوى">
-    <div class="seg" style="width:100%">
-      <button style="flex:1" data-act="bdItab" data-arg="les" aria-pressed="${itab==='les'}">الدرس</button>
-      <button style="flex:1" data-act="bdItab" data-arg="unit" aria-pressed="${itab==='unit'}">الوحدة والنسخ</button>
-    </div>
-    ${itab==='les'?`
+    
       ${lessonSets(R0,edit)}
       ${edit&&les.st!=='منشور'&&les.st!=='بانتظار المراجعة'&&missing.length?`<div class="alert warn" style="padding:12px">${I('warn',18,'var(--warn)')}<div><b>قبل ${RA?'النشر':'الإرسال'} أكمل:</b>${missing.map(x=>`<span style="display:block">• ${BMISS[x[0]]}</span>`).join('')}</div></div>`:''}
       ${les.st==='بانتظار المراجعة'?`<div class="alert info" style="padding:12px">${I('clock',18,'var(--blue)')}<div><b>${RA?'ينتظر مراجعتك':'بانتظار مراجعة المشرف'}</b><span>${RA?'اعتمده أو رجّعه من الشريط فوق. وتقدر تعدّل عليه قبل ما تعتمد.':'لا يمكن التعديل حتى يعود.'}</span></div></div>`:''}
-    `:`
-      ${unitSets(R0)||`<div class="muted" style="font-size:13px">إعدادات فتح الوحدة وتوزيعها تظهر للمشرف الأكاديمي.</div>`}
-      ${verCard()||`<div class="card" style="background:var(--bg);box-shadow:none"><b class="h3">سجل النسخ</b><p class="muted" style="margin-top:4px;font-size:12.5px">تُحفظ نسخة تلقائياً عند كل نشر لتتمكن من الرجوع إليها.</p></div>`}
-    `}
+      ${verCard()||`<div class="card" style="background:var(--bg);box-shadow:none"><b class="h3">سجل النسخ</b><p class="muted" style="margin-top:4px;font-size:12.5px">تنحفظ نسخة كل ما ينشر، وتقدر ترجع لها.</p></div>`}
   </aside>`;
 
-  return v35Shell(role)('المحتوى',`${v35Crumb(role)}${topBar}<div class="cstudio">${tree}${canvas}${inspector}</div>
+  return v35Shell(role)('المحتوى',`${v36Top(role,'les',`<button class="btn s sm" data-act="libOpen">${I('read',15)}مكتبة الملفات</button><button class="btn s sm" data-act="bdPreview" ${les.blocks.length?'':'disabled'}>${I('play',15)}معاينة كطالب</button>${edit&&les.st!=='منشور'&&les.st!=='بانتظار المراجعة'?`<button class="btn p sm" data-act="bdSend" data-arg="${role}" ${canSend?'':'disabled'}>${I('check',15,'#fff',2.5)}${sendLabel}</button>`:''}`,les.st)}<div class="cstudio v36s">${canvas}${inspector}</div>
     ${b.preview?`<div class="scrim" data-act="bdPreview"></div><aside class="drawer" role="dialog" aria-label="معاينة"><div class="row"><b class="h2" style="flex:1">معاينة كطالب</b><button class="iconbtn" data-act="bdPreview" aria-label="إغلاق">${I('x',20)}</button></div>
       <div class="dark"><span class="kick">${U[b.u]}</span><b class="en" style="display:block;text-align:right;font-size:20px">${curName}</b><span class="muted">${Math.max(4,les.blocks.length*3)} دقيقة · ${les.blocks.length} أنشطة</span></div>
       ${les.blocks.map((bk,i)=>actView(bk,i,'pv')).join('')}<p class="muted">المعاينة لا تحسب تقدماً للطالب.</p></aside>`:''}`);
@@ -4112,8 +4105,8 @@ const B4=()=>{const b=B();if(!b.seed4){b.seed4=true;
   b.les['mail:1-0']={st:'منشور',blocks:[['video','Polite requests',true,{file:'Line graph intro.mp4',tx:'Use could you and would you to sound polite.'}],['order','Put the email in order',true],['mcq','Pick the polite phrase',true,{q:'Which one is the most polite?',a:['Send me the dates.','Could you please send me the dates?','I want the dates now.'],c:1}],['write','Write your own request',true,{q:'Write a short email asking your manager for a day off.',min:80,rub:'الإيميل الرسمي (مشروع)'}]]};
   b.libx=[];b.edv={};B5();}return b};
 const progKeys=(id)=>Object.keys(B().les).filter(k=>id==='ielts'?!k.includes(':'):k.startsWith(id+':'));
-const finalOf=(id)=>{for(const k of progKeys(id)){const L=B().les[k];const i=L.blocks.findIndex(x=>x[0]==='quiz'&&bdata(x).kind==='الاختبار النهائي');if(i>=0)return k}return null};
-function finalPill(){const k=finalOf(BPID());if(!BP().units.length)return '';return k?pill('الاختبار النهائي في الوحدة '+(+k.split(':').pop().split('-')[0]+1),'ok',false):pill('ما انضاف اختبار نهائي','warn',false)}
+const finalOf=(id)=>{v36Mig();return B().les['FIN:'+id]?'FIN:'+id:null};
+function finalPill(){const k=finalOf(BPID());if(!BP().units.length)return '';return k?pill('فيه اختبار نهائي','ok',false):pill('ما انضاف اختبار نهائي','warn',false)}
 
 /* ---------- editor drawer ---------- */
 function blockEditor(role){
@@ -4129,7 +4122,7 @@ function blockEditor(role){
   if(t==='mcq')f=`<div><b class="h3">السؤال</b><input id="ed_q" class="inp en" value="${d('q')}" style="margin-top:6px;width:100%"></div><div><b class="h3">الخيارات</b><span class="muted" style="font-size:12px"> · اضغط على الدائرة للإجابة الصحيحة</span><div class="col" style="gap:6px;margin-top:6px">${[0,1,2,3].map(i=>`<div class="row" style="gap:8px"><button data-act="edSet" data-arg="c|${i}" aria-label="الإجابة الصحيحة ${i+1}" style="display:flex">${+v.c===i?chk(true):'<span class="chk" style="border-radius:50%"></span>'}</button><input id="ed_a${i}" class="inp en" value="${d('a'+i)}" placeholder="${i<2?'خيار '+(i+1):'خيار '+(i+1)+' (اختياري)'}" style="flex:1"></div>`).join('')}</div></div><div><b class="h3">لو غلط، وش يشوف</b><input id="ed_h" class="inp" value="${d('h')}" placeholder="تلميح قصير" style="margin-top:6px;width:100%"></div>`;
   if(t==='write')f=`<div><b class="h3">المطلوب</b><textarea id="ed_q" class="en" style="margin-top:6px">${d('q')}</textarea></div><div class="row wrapx" style="gap:16px"><div><b class="h3">أقل عدد كلمات</b>${seg('min',[80,150,250])}</div><div><b class="h3">معايير التصحيح</b>${seg('rub',['Writing Task 2','الإيميل الرسمي (مشروع)'])}</div></div>${selfOnly(BPID())?`<div class="alert info">${I('help',18,'var(--blue)')}<div><b>برنامج ذاتي</b><span>يروح لمدرب المتابعة يصححه بهالمعايير خلال 3 أيام.</span></div></div>`:''}`;
   if(t==='speak')f=`<div><b class="h3">المطلوب</b><textarea id="ed_q" class="en" style="margin-top:6px">${d('q')}</textarea></div><div class="row wrapx" style="gap:16px"><div><b class="h3">أطول مدة</b>${seg('dur',['1 د','2 د','3 د'])}</div><div><b class="h3">معايير التصحيح</b>${seg('rub',['Speaking'])}</div></div>`;
-  if(t==='quiz'){const fk=finalOf(BPID()),mine=fk===lesKey();f=`<div><b class="h3">النوع</b>${seg('kind',['اختبار وحدة','الاختبار النهائي'])}${v.kind==='الاختبار النهائي'&&fk&&!mine?`<div class="alert warn" style="margin-top:8px">${I('warn',18,'var(--warn)')}<div><b>فيه اختبار نهائي من قبل</b><span>في الوحدة ${+fk.split(':').pop().split('-')[0]+1}. البرنامج له اختبار نهائي واحد.</span></div></div>`:''}</div>
+  if(t==='quiz'){const fk=finalOf(BPID()),mine=fk===lesKey();f=`<div><b class="h3">النوع</b><div class="muted" style="font-size:12.5px;margin-top:4px">اختبار داخل الدرس. الاختبار النهائي له مكان خاص في آخر الشجرة.</div>${v.kind==='الاختبار النهائي'&&fk&&!mine?`<div class="alert warn" style="margin-top:8px">${I('warn',18,'var(--warn)')}<div><b>فيه اختبار نهائي من قبل</b><span>في الوحدة ${+fk.split(':').pop().split('-')[0]+1}. البرنامج له اختبار نهائي واحد.</span></div></div>`:''}</div>
     <div><b class="h3">الأسئلة</b>${seg('src',['من بنك الأسئلة','أسئلة جديدة'])}${v.src==='من بنك الأسئلة'?`<div style="margin-top:8px"><span class="muted">العدد</span>${seg('n',[5,10,20,40])}<p class="muted" style="font-size:12px;margin-top:4px">تنسحب عشوائي من أسئلة الوحدة المعتمدة، ولكل طالب مجموعة مختلفة.</p></div>`:`<button class="btn s sm" data-go="t-bank" style="margin-top:8px">أضف الأسئلة في البنك أول</button>`}</div>
     <div class="row wrapx" style="gap:16px"><div><b class="h3">الوقت</b>${seg('time',['بدون','10 د','20 د','60 د'])}</div><div><b class="h3">المحاولات</b>${seg('att',[1,2,3])}</div><div><b class="h3">درجة النجاح</b>${seg('pass',[50,60,70])}</div></div>
     <button class="opt" data-act="edSet" data-arg="shuf|${!v.shuf}" aria-pressed="${!!v.shuf}">${v.shuf?chk(true):'<span class="chk"></span>'}<span style="flex:1">اخلط ترتيب الأسئلة والخيارات</span></button>`}
@@ -5228,12 +5221,12 @@ const v35Can=(role,pid,i)=>v35RA(role)||(PCS()[pid].assign||{})[i]===ME;
 const v35Who=()=>(location.hash||'').startsWith('#x-')?'م. عمر':'د. هند';
 const v35Tone=(st)=>st==='منشور'?'ok':st==='رجع بملاحظات'?'warn':st==='بانتظار المراجعة'?'info':'n';
 const v35Lbl=(st,RA)=>st==='بانتظار المراجعة'?(RA?'ينتظر مراجعتك':'بانتظار المراجعة'):st;
-function v35PendP(pid){V35();const P=PCS()[pid],v=S.v35;let n=0;(P.units||[]).forEach((_,i)=>{(P.les[i]||[]).forEach((_,j)=>{if(v35St(pid,i,j)==='بانتظار المراجعة')n++});const q=(v.quiz[pid]||{})[i];if(q&&q.st==='بانتظار المراجعة')n++});return n}
+function v35PendP(pid){V35();const P=PCS()[pid],v=S.v35;let n=0;(P.units||[]).forEach((_,i)=>{(P.les[i]||[]).forEach((_,j)=>{if(v35St(pid,i,j)==='بانتظار المراجعة')n++});const q=(v.quiz[pid]||{})[i];if(q&&q.st==='بانتظار المراجعة')n++;const sm=(v.sum[pid]||{})[i];if(sm&&sm.st==='بانتظار المراجعة')n++});return n}
 function v35Pend(){return Object.keys(PCS()).reduce((a,id)=>a+v35PendP(id),0)}
 function v35Back(){V35();let n=0;Object.keys(PCS()).forEach(pid=>{const P=PCS()[pid];(P.units||[]).forEach((_,i)=>{if((P.assign||{})[i]!==ME)return;(P.les[i]||[]).forEach((_,j)=>{if(v35St(pid,i,j)==='رجع بملاحظات')n++})})});return n}
 function v35GPend(){try{return rqGradeAll().filter(x=>!B5().gst[x.id]).length}catch(e){return 0}}
 function v35Shell(role){return role==='x'?xshell.bind(null,'x-builder'):tshell.bind(null,role==='a'?'a-builder':'t-content')}
-function v35Final(pid){const b=B();for(const k of Object.keys(b.les)){const own=pid==='ielts'?!k.includes(':'):k.startsWith(pid+':');if(!own)continue;const bk=(b.les[k].blocks||[]).find(x=>x[3]&&x[3].kind==='الاختبار النهائي');if(bk){const m=k.replace(pid+':','').split('-');return {t:bk[1],u:+m[0],l:+m[1],st:b.les[k].st}}}return null}
+function v35Final(pid){const F=v36FinObj(pid);return F?{t:F.blocks[0][1],st:F.st,q:(F.qs||[]).length}:null}
 
 /* level 1: programs (like the current "الدورات" list) */
 function v35Progs(role){const ids=Object.keys(PCS()).filter(id=>v35RA(role)||Object.values(PCS()[id].assign||{}).includes(ME)),RA=v35RA(role);
@@ -5252,7 +5245,7 @@ function v35Tree(role){const v=V35(),pid=BPID(),P=PCS()[pid],U=P.units||[],RA=v3
   const tot=U.reduce((a,_,i)=>a+(P.les[i]||[]).length,0),pub=U.reduce((a,_,i)=>a+(P.les[i]||[]).filter((_,j)=>v35St(pid,i,j)==='منشور').length,0),pd=v35PendP(pid),pct=tot?Math.round(pub/tot*100):0;
   const backN=U.reduce((a,_,i)=>a+(P.les[i]||[]).filter((_,j)=>v35St(pid,i,j)==='رجع بملاحظات').length,0);
   const lesOk=(i,j,name)=>{const st=v35St(pid,i,j);if(q&&!name.toLowerCase().includes(q))return false;if(f==='تحتاج مراجعة')return st==='بانتظار المراجعة';if(f==='رجع بملاحظات')return st==='رجع بملاحظات';if(f==='مسودات')return st==='مسودة';if(f==='وحداتي')return (P.assign||{})[i]===ME;return true};
-  const quizOk=(i)=>{const z=(v.quiz[pid]||{})[i];if(f==='تحتاج مراجعة')return !!(z&&z.st==='بانتظار المراجعة');if(f==='وحداتي')return (P.assign||{})[i]===ME;return f==='الكل'&&!q};
+  const quizOk=(i)=>{const z=(v.quiz[pid]||{})[i];if(f==='تحتاج مراجعة')return !!(z&&z.st==='بانتظار المراجعة')||((v.sum[pid]||{})[i]||{}).st==='بانتظار المراجعة';if(f==='وحداتي')return (P.assign||{})[i]===ME;return f==='الكل'&&!q};
   const chips=[['الكل',0],...(RA?[['تحتاج مراجعة',pd]]:[['وحداتي',Object.keys(P.assign||{}).filter(k=>P.assign[k]===ME).length]]),['رجع بملاحظات',backN],['مسودات',null]];
   const kpi=(t,val,sub,tone)=>`<div class="ct-kpi"><span class="muted">${t}</span><b class="num" style="color:var(--${tone||'navy'})">${val}</b>${sub?`<small class="muted">${sub}</small>`:''}</div>`;
   const head=`<section class="card ct-head"><div class="row wrapx" style="gap:6px">${(PMETA(pid)[3]||[]).map(m=>pill(m,'n',false)).join('')}<span class="sp"></span><button class="btn g sm" data-act="v35Home">${I('next',14)}كل البرامج</button></div>
@@ -5275,10 +5268,10 @@ function v35Tree(role){const v=V35(),pid=BPID(),P=PCS()[pid],U=P.units||[],RA=v3
     const step=(cls,ic,t,no,inner)=>`<div class="ct-step ${cls}"><span class="ct-mark"><i></i></span><div style="flex:1;min-width:0"><div class="ct-shd"><b>${I(ic,15)}${t}</b><span class="ct-sno">الخطوة ${no}</span></div>${inner}</div></div>`;
     const empty=(ic,t,act,lbl)=>`<div class="ct-empty">${I(ic,20,'var(--faint)')}<span>${t}</span>${can&&act?`<button class="btn s sm" data-act="${act}" data-arg="${i}">${I('plus',13)}${lbl}</button>`:''}</div>`;
     const s1=ls.length?`<div class="col" style="gap:8px">${ls.map(lrow).join('')}</div>`:empty('read','ما فيه دروس في هذي الوحدة.','v35AddL','أضف أول درس');
-    const s2=sm?`<div class="ct-box sum"><div style="flex:1"><b>${sm.t}</b><div class="muted" style="font-size:12px">النوع: ${sm.ty}</div></div>${pill(sm.st,v35Tone(sm.st),false)}${can?`<button class="btn s sm" data-act="v35Sum" data-arg="${i}">${I('edit',13)}تعديل</button>`:''}</div>`:empty('read','ما انضاف ملخص لهذي الوحدة.','v35Sum','أضف ملخص الوحدة');
+    const s2=sm?`<div class="ct-box sum"><div style="flex:1"><b>${sm.t}</b><div class="muted" style="font-size:12px">النوع: ${sm.ty}</div></div>${pill(v35Lbl(sm.st,RA),v35Tone(sm.st),false)}<button class="btn ${sm.st==='بانتظار المراجعة'&&RA?'p':'s'} sm" data-act="v35Sum" data-arg="${i}">${sm.st==='بانتظار المراجعة'&&RA?'راجع':can?I('edit',13)+'تعديل':'عرض'}</button></div>`:empty('read','ما انضاف ملخص لهذي الوحدة.','v35Sum','أضف ملخص الوحدة');
     const qp=qz&&qz.st==='بانتظار المراجعة';
     const s3=qz?`<div class="ct-box quiz ${qp&&RA?'pend':''}"><div style="flex:1"><b>${qz.t}</b><div class="muted" style="font-size:12px">${qz.q} أسئلة${qz.by&&qp?' · من '+qz.by:''}</div></div>${pill(v35Lbl(qz.st,RA),v35Tone(qz.st),false)}
-      ${qp&&RA?`<button class="btn p sm" data-act="v35QOk" data-arg="${i}">${I('check',13,'#fff',2.5)}اعتمد</button><button class="btn s sm" data-act="v35QRet" data-arg="${i}">رجّع</button>`:can?`<button class="btn s sm" data-act="v35Quiz" data-arg="${i}">تعديل الاختبار والأسئلة</button>`:''}</div>`:empty('task','ما فيه اختبار قصير لهذي الوحدة.','v35Quiz','أضف اختبار قصير');
+      ${qp&&RA?`<button class="btn g sm" data-act="v35Quiz" data-arg="${i}">شوف الأسئلة</button><button class="btn p sm" data-act="v35QOk" data-arg="${i}">${I('check',13,'#fff',2.5)}اعتمد</button><button class="btn s sm" data-act="v35QRet" data-arg="${i}">رجّع</button>`:`<button class="btn s sm" data-act="v35Quiz" data-arg="${i}">${can?'تعديل الاختبار والأسئلة':'عرض'}</button>`}</div>`:empty('task','ما فيه اختبار قصير لهذي الوحدة.','v35Quiz','أضف اختبار قصير');
     const body=open?(v.mode==='compact'?`<div class="ct-body"><div class="col" style="gap:6px">${ls.map(lrow).join('')||'<span class="muted">ما فيه دروس.</span>'}</div></div>`:
       `<div class="ct-body"><span class="ct-track"></span>${step('s1','read','الدروس التعليمية','الأولى',s1)}${c.sum===false?'':step('s2','read','ملخص الوحدة','الثانية',s2)}${c.quiz===false?'':step('s3','task','الاختبار القصير للوحدة','الثالثة',s3)}</div>`):'';
     return `<div class="ct-unit ${can?'':'ro'}" style="--ucol:${c.col||'var(--blue)'}"><div class="ct-uhd">
@@ -5292,7 +5285,7 @@ function v35Tree(role){const v=V35(),pid=BPID(),P=PCS()[pid],U=P.units||[],RA=v3
     </div>${body}</div>`}).join('');
   const fin=v35Final(pid);
   const finCard=`<section class="card ct-final"><div class="row wrapx" style="gap:10px">${ibox('cert','warn50','warn',40)}<div style="flex:1"><b class="h3">الاختبار النهائي للبرنامج</b><div class="muted" style="font-size:12.5px">${fin?fin.t+' · '+fin.st:'ما انضاف اختبار نهائي.'} ${RA?'':'· يكتبه المشرف أو المدير'}</div></div>
-    ${fin?`<button class="btn s sm" data-act="v35Open" data-arg="${fin.u}|${fin.l}">${RA?'تعديل الاختبار النهائي':'عرض'}</button>`:RA?`<button class="btn p sm" data-act="v35Fin">${I('plus',13,'#fff')}إضافة اختبار نهائي</button>`:''}</div></section>`;
+    ${fin?`<button class="btn s sm" data-act="v35Fin">${RA?'تعديل الاختبار النهائي':'عرض'}</button>`:RA?`<button class="btn p sm" data-act="v35Fin">${I('plus',13,'#fff')}إضافة اختبار نهائي</button>`:''}</div></section>`;
   const panel=`<section class="card ct-panel"><div class="row wrapx" style="gap:10px"><div style="flex:1"><b class="h3">شجرة محتوى البرنامج</b><div class="muted" style="font-size:12.5px">البرنامج ← الوحدة ← (الدروس + ملخص الوحدة + اختبار قصير) ← الاختبار النهائي</div></div>
     ${RA?`<button class="btn p sm" data-act="v35AddU">${I('plus',14,'#fff')}إضافة وحدة جديدة</button>`:''}</div>
     <div class="col" style="gap:14px;margin-top:14px">${units||`<div class="ct-empty">${I('search',20,'var(--faint)')}<span>ما فيه نتائج لهذا الفلتر.</span></div>`}</div></section>`;
@@ -5313,7 +5306,7 @@ function v35RevBar(les){const v=V35();return `<div class="ct-rev"><div class="ro
   <button class="btn p" data-act="v35Ap">${I('check',16,'#fff',2.5)}اعتمد وانشر</button><button class="btn s" data-act="v35RetT">رجّع بملاحظات</button></div>
   ${v.ret?`<div class="row" style="gap:8px;margin-top:10px;align-items:flex-end"><div style="flex:1">${npField({id:'v35note',label:'ملاحظتك للمدرب',max:300,area:1,h:60,ph:'وش يحتاج يتعدل؟'})}</div><button class="btn p" data-act="v35Ret">أرسل الملاحظات</button></div>`:''}</div>`}
 function v35Crumb(role){const pid=BPID(),b=B(),P=PCS()[pid];return `<div class="ct-crumb"><button data-act="v35Home">المحتوى</button><span>‹</span><button data-act="v35BackT">${PMETA(pid)[1]}</button><span>‹</span><span class="en">الوحدة ${b.u+1}: ${(P.units||[])[b.u]||''}</span><span>‹</span><b class="en">${(P.les[b.u]||[])[b.l]||'درس جديد'}</b><span class="sp"></span><button class="btn g sm" data-act="v35BackT">${I('next',14)}ارجع للشجرة</button></div>`}
-function v35Page(role){const v=V35();if(v.role!==role){v.role=role;v.view='progs'}if(v.view==='lesson')return builder(role)+blockEditor(v35RA(role)?'a':role)+mediaLib();if(v.view==='tree'&&PCS()[BPID()])return v35Tree(role);return v35Progs(role)}
+function v35Page(role){const v=V35();if(v.role!==role){v.role=role;v.view='progs'}v36Mig();if(v.view==='sum')return v36SumPg(role);if(v.view==='quiz'||v.view==='fin')return v36QuizPg(role,v.view);if(v.view==='lesson')return builder(role)+blockEditor(v35RA(role)?'a':role)+mediaLib();if(v.view==='tree'&&PCS()[BPID()])return v35Tree(role);return v35Progs(role)}
 
 /* reviews next to their source: cohort page + cohort sessions */
 function v35Inj(h,ban){return ban?h.replace('<main class="sbody">','<main class="sbody">'+ban):h}
@@ -5394,6 +5387,150 @@ if(typeof document!=='undefined'&&document.head&&!document.getElementById('v35cs
 .ct-phd,.ct-prow{display:grid;grid-template-columns:36px minmax(0,2fr) 80px 70px 120px minmax(0,1.2fr) 120px;gap:12px;align-items:center;padding:10px 14px}.ct-phd{font-size:12px;color:var(--mute);font-weight:700;border-bottom:1px solid var(--line)}
 .ct-prow{width:100%;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;cursor:pointer;text-align:right}.ct-prow:hover{background:var(--bg)}.ct-ord{width:28px;height:28px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-weight:700}.ct-go{color:var(--blue);font-weight:600;font-size:13px;display:flex;align-items:center;gap:4px;justify-content:flex-end}
 @media(max-width:900px){.ct-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-phd{display:none}.ct-prow{grid-template-columns:36px minmax(0,1fr);}.ct-prow>*:nth-child(n+3){grid-column:2}.ct-track{display:none}}
+</style>`);
+
+
+/* ---------- v36: one editor frame for lesson / unit summary / unit quiz / final exam ---------- */
+const V36K={les:['درس','blue','read'],sum:['ملخص الوحدة','club','read'],quiz:['اختبار قصير','warn','task'],fin:['الاختبار النهائي','warn','cert']};
+const V36=()=>S.v36||(S.v36={bank:false,add:false,qe:null,nty:'اختيار'});
+/* final exam is its own item now, not an activity inside a lesson */
+function v36Mig(){const b=B();if(b.v36m)return;B4();b.v36m=true;
+  Object.keys(PCS()).forEach(pid=>{const pre=pid==='ielts'?'':pid+':';
+    for(const k of Object.keys(b.les)){if(k.startsWith('FIN:'))continue;const own=pid==='ielts'?!k.includes(':'):k.startsWith(pre);if(!own)continue;
+      const L=b.les[k],ix=(L.blocks||[]).findIndex(x=>x[0]==='quiz'&&bdata(x).kind==='الاختبار النهائي');if(ix<0)continue;
+      const bk=L.blocks.splice(ix,1)[0];b.les['FIN:'+pid]={st:L.st||'منشور',blocks:[bk],att:'1',time:'120',pass:'60',cert:true};
+      if(!L.blocks.length){const [u,l]=k.slice(pre.length).split('-').map(Number),arr=PCS()[pid].les[u]||[];if(l===arr.length-1){arr.pop();delete b.les[k]}}
+      break}})}
+function v36FinObj(pid,make){v36Mig();const b=B(),k='FIN:'+pid;if(!b.les[k]&&make)b.les[k]={st:'مسودة',blocks:[['quiz','الاختبار النهائي · '+PSHORT(pid),true,{kind:'الاختبار النهائي'}]],att:'1',time:'120',pass:'60',cert:true};return b.les[k]||null}
+function v36Seed(n,off){const out=[];for(let k=0;k<n;k++){const r=QB[(k+(off||0))%QB.length];out.push(v36FromBank(r))}return out}
+function v36FromBank(r){const ty=r[3]==='اختيار'?'اختيار':r[3]==='إكمال'?'إكمال':r[3]||'اختيار';return {t:r[0],sk:r[1],ty,ch:ty==='اختيار'?['الخيار الأول','الخيار الثاني','الخيار الثالث']:null,a:0}}
+function v36Obj(kind){const v=V35(),pid=BPID(),i=B().u;
+  if(kind==='sum'){const o=(v.sum[pid]=v.sum[pid]||{});return o[i]||(o[i]={t:'ملخص الوحدة '+(i+1),ty:'نص شرح',st:'مسودة'})}
+  if(kind==='quiz'){const o=(v.quiz[pid]=v.quiz[pid]||{}),z=o[i]||(o[i]={t:'اختبار قصير · الوحدة '+(i+1),q:5,st:'مسودة'});if(!z.qs)z.qs=v36Seed(z.q||5,i*2);if(!z.att)Object.assign(z,{att:'2',time:'20',pass:'60'});return z}
+  const F=v36FinObj(pid,true);if(!F.qs)F.qs=v36Seed(12,3);F.t=F.blocks[0][1];return F}
+function v36Can(role,kind){const pid=BPID();return kind==='fin'?v35RA(role):v35Can(role,pid,B().u)}
+function v36Edit(role,kind,o){return v36Can(role,kind)&&(v35RA(role)||o.st!=='بانتظار المراجعة')}
+function v36Seq(pid,i){const v=V35(),c=(v.cfg[pid]||{})[i]||{},P=PCS()[pid],out=(P.les[i]||[]).map((n,j)=>['les',j,n]);
+  if(c.sum!==false&&(v.sum[pid]||{})[i])out.push(['sum',0,'ملخص الوحدة']);if(c.quiz!==false&&(v.quiz[pid]||{})[i])out.push(['quiz',0,'الاختبار القصير']);return out}
+
+/* shared top: crumb, previous/next inside the unit, item bar with its actions */
+function v36Top(role,kind,acts,st){const pid=BPID(),b=B(),P=PCS()[pid],i=b.u,[kl,tone,ic]=V36K[kind];
+  let seq=[],pos=-1;if(kind!=='fin'){seq=v36Seq(pid,i);pos=seq.findIndex(x=>x[0]===kind&&(kind!=='les'||x[1]===b.l))}
+  const pv=pos>0?seq[pos-1]:null,nx=pos>=0&&pos<seq.length-1?seq[pos+1]:null;
+  const nm=kind==='les'?((P.les[i]||[])[b.l]||'درس جديد'):kl;
+  const crumb=`<div class="ct-crumb" style="margin-bottom:8px"><button data-act="v35Home">المحتوى</button><span>‹</span><button data-act="v35BackT">${PMETA(pid)[1]}</button>${kind!=='fin'?`<span>‹</span><span class="en">الوحدة ${i+1}: ${(P.units||[])[i]||''}</span>`:''}<span>‹</span><b class="${kind==='les'?'en':''}">${esc(nm)}</b></div>`;
+  const nav=`<div class="v36nav">${kind!=='fin'&&seq.length?`<button class="btn g sm" data-act="v36Go" data-arg="${pv?pv[0]+'|'+pv[1]:''}" ${pv?'':'disabled'}>${I('next',14)}السابق${pv?`<span class="v36nm en">${esc(pv[2])}</span>`:''}</button>
+      <span class="muted num" style="font-size:12px">${pos+1} من ${seq.length} في الوحدة</span>
+      <button class="btn g sm" data-act="v36Go" data-arg="${nx?nx[0]+'|'+nx[1]:''}" ${nx?'':'disabled'}>${nx?`<span class="v36nm en">${esc(nx[2])}</span>`:''}التالي${I('prev',14)}</button>`:`<span class="muted" style="font-size:12.5px">${kind==='fin'?'يفتح للطالب بعد ما يخلّص كل الوحدات':''}</span>`}
+    <span class="sp"></span><button class="btn s sm" data-act="v35BackT">${I('next',14)}ارجع للشجرة</button></div>`;
+  const bar=`<div class="v36bar"><span class="v36kind" style="--kc:var(--${tone})">${I(ic,14,'#fff')}${kl}</span>${st?pill(v35Lbl(st,v35RA(role)),v35Tone(st),false):''}<span class="sp"></span>${acts||''}</div>`;
+  return `<div class="v36top">${crumb}${nav}${bar}</div>`}
+
+function v36Rev(kind,o){const v=V35();return `<div class="ct-rev" style="margin-bottom:14px"><div class="row wrapx" style="gap:10px">${ibox('check','sky50','blue',38)}<div style="flex:1;min-width:0"><b>ينتظر مراجعتك</b><div class="muted" style="font-size:12.5px">أرسله ${o.by||'المدرب'}. تقدر تعدّل قبل ما تعتمد.</div></div>
+  <button class="btn p" data-act="v36Ap" data-arg="${kind}">${I('check',16,'#fff',2.5)}اعتمد وانشر</button><button class="btn s" data-act="v35RetT">رجّع بملاحظات</button></div>
+  ${v.ret?`<div class="row" style="gap:8px;margin-top:10px;align-items:flex-end"><div style="flex:1">${npField({id:'v35note',label:'ملاحظتك للمدرب',max:300,area:1,h:60,ph:'وش يحتاج يتعدل؟'})}</div><button class="btn p" data-act="v36Ret" data-arg="${kind}">أرسل الملاحظات</button></div>`:''}</div>`}
+function v36Notes(o){return o.note?`<div class="alert warn" style="margin-bottom:14px">${I('msg',20,'var(--warn)')}<div><b>ملاحظات المراجعة</b><span>${esc(o.note)}</span></div></div>`:''}
+function v36SaveBtn(role,kind,o){if(!v36Edit(role,kind,o))return '';const RA=v35RA(role);
+  return RA?`<button class="btn p sm" data-act="v36Save" data-arg="${kind}">${I('check',15,'#fff',2.5)}احفظ وانشر</button>`:`<button class="btn s sm" data-act="v36Draft" data-arg="${kind}">احفظ مسودة</button><button class="btn p sm" data-act="v36Save" data-arg="${kind}">${I('check',15,'#fff',2.5)}أرسل للمراجعة</button>`}
+function v36Side(title,inner,o,role){const RA=v35RA(role);return `<aside class="cins" aria-label="${title}"><b class="h3">${title}</b>${inner}
+  ${o.st==='بانتظار المراجعة'?`<div class="alert info" style="padding:12px">${I('clock',18,'var(--blue)')}<div><b>${RA?'ينتظر مراجعتك':'بانتظار مراجعة المشرف'}</b><span>${RA?'اعتمده أو رجّعه من الشريط فوق.':'ما تقدر تعدّل حتى يرجع لك.'}</span></div></div>`:''}
+  ${(o.ver||[]).length?`<div class="card" style="background:var(--bg);box-shadow:none"><b class="h3">سجل النسخ</b>${o.ver.map(x=>`<div class="row" style="gap:6px;font-size:12.5px;margin-top:6px"><b>${x[0]}</b><span class="muted">${x[1]} · ${x[2]}</span></div>`).join('')}</div>`:`<div class="card" style="background:var(--bg);box-shadow:none"><b class="h3">سجل النسخ</b><p class="muted" style="margin-top:4px;font-size:12.5px">تنحفظ نسخة كل ما ينشر، وتقدر ترجع لها.</p></div>`}</aside>`}
+const v36Seg=(k,opts,cur,ed)=>`<div class="seg" style="flex-wrap:wrap">${opts.map(x=>`<button data-act="v36Set" data-arg="${k}|${x}" aria-pressed="${String(cur)===String(x)}" ${ed?'':'disabled'}>${x}</button>`).join('')}</div>`;
+
+/* unit summary editor */
+function v36SumPg(role){const RA=v35RA(role),s=v36Obj('sum'),ed=v36Edit(role,'sum',s),i=B().u;
+  if(s.body==null)s.body='In this unit you learned the key ideas step by step.\n\n• Plan before you start.\n• One main idea per paragraph.\n• Finish with a short conclusion.';
+  if(S.drafts.v36st==null)S.drafts.v36st=s.t;if(S.drafts.v36sb==null)S.drafts.v36sb=s.body;
+  const hasT=s.ty!=='ملف PDF',hasP=s.ty!=='نص شرح';
+  const center=`<div class="stack" style="gap:14px">${RA&&s.st==='بانتظار المراجعة'?v36Rev('sum',s):''}${v36Notes(s)}
+    <section class="card col" style="gap:12px">
+      ${ed?npField({id:'v36st',label:'عنوان الملخص',max:80}):`<h2 class="h2">${esc(s.t)}</h2>`}
+      <div class="npf"><div class="lbl">شكل الملخص</div>${v36Seg('ty',['نص شرح','ملف PDF','نص + PDF'],s.ty,ed)}</div>
+      ${hasT?(ed?npField({id:'v36sb',label:'نص الملخص',area:1,h:200,max:3000,ph:'اكتب أهم النقاط اللي تعلمها الطالب في الوحدة'}):`<div class="en" style="white-space:pre-line;text-align:right;line-height:1.8">${esc(s.body)}</div>`):''}
+      ${hasP?(s.pdf?`<div class="row" style="gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px">${ibox('read','club50','club',38)}<div style="flex:1"><b class="en">${esc(s.pdf)}</b><div class="muted" style="font-size:12px">ملف PDF · 320 KB</div></div>${ed?`<button class="btn s sm" data-act="v36Pdf">استبدل</button><button class="mv" style="width:30px;height:30px" data-act="v36PdfX" aria-label="احذف">${I('x',15)}</button>`:''}</div>`
+        :`<div class="ct-empty">${I('read',20,'var(--faint)')}<span>ما فيه ملف PDF.</span>${ed?`<button class="btn s sm" data-act="v36Pdf">${I('plus',13)}ارفع ملف PDF</button>`:''}</div>`):''}
+    </section></div>`;
+  const side=v36Side('إعدادات الملخص',`<div class="npf"><div class="lbl">مكانه في الوحدة</div>${v36Seg('pos',['قبل الاختبار القصير','بعد الاختبار القصير'],s.pos||'قبل الاختبار القصير',ed)}</div>
+    <div class="npf"><div class="lbl">يظهر للطالب</div>${v36Seg('show',['دائمًا','بعد ما يخلّص دروس الوحدة'],s.show||'بعد ما يخلّص دروس الوحدة',ed)}</div>
+    ${ed?'':`<div class="alert info" style="padding:12px">${I('lock',18,'var(--blue)')}<div><b>للقراءة فقط</b><span>${v36Can(role,'sum')?'بانتظار المراجعة.':'هذي الوحدة مو مسندة لك.'}</span></div></div>`}`,s,role);
+  return v35Shell(role)('المحتوى',`${v36Top(role,'sum',v36SaveBtn(role,'sum',s),s.st)}<div class="cstudio v36s">${center}${side}</div>`)}
+
+/* unit quiz + final exam editor (same editor) */
+function v36QuizPg(role,kind){const RA=v35RA(role),z=v36Obj(kind),ed=v36Edit(role,kind,z),w=V36(),fin=kind==='fin';
+  if(S.drafts.v36qt==null)S.drafts.v36qt=z.t;
+  const skills=[...new Set(z.qs.map(q=>q.sk))],needs=z.qs.some(q=>q.ty==='كتابة'||q.ty==='تسجيل');
+  const qcard=(q,k)=>`<div class="v36q"><span class="ct-lnum num">${k+1}</span><div style="flex:1;min-width:0">
+      <div class="row wrapx" style="gap:6px">${pill(q.ty,'n',false)}${pill(q.sk,'n',false)}</div>
+      ${w.qe===k&&ed?`<div class="row" style="gap:8px;margin-top:8px;align-items:flex-end"><div style="flex:1">${npField({id:'v36qq',label:'نص السؤال',max:300})}</div><button class="btn p sm" data-act="v36QSave" data-arg="${k}">احفظ</button></div>`
+        :`<b class="en" style="display:block;text-align:right;font-size:14.5px;margin-top:6px">${esc(q.t)}</b>`}
+      ${q.ch?`<div class="v36ch">${q.ch.map((c,n)=>`<span class="${n===q.a?'ok':''}">${n===q.a?'✓ ':''}${c}</span>`).join('')}</div>`:q.ty==='صح وخطأ'?`<div class="v36ch"><span class="${q.a===0?'ok':''}">${q.a===0?'✓ ':''}صح</span><span class="${q.a===1?'ok':''}">${q.a===1?'✓ ':''}خطأ</span></div>`:(q.ty==='كتابة'||q.ty==='تسجيل')?`<div class="muted" style="font-size:12px;margin-top:6px">يصححه المدرب</div>`:''}
+    </div>${ed?`<div class="cbacts"><button class="btn s sm" data-act="v36QEd" data-arg="${k}">عدّل</button><div class="col" style="gap:3px"><button class="mv" style="width:26px;height:24px" data-act="v36QMv" data-arg="${k}|-1" ${k===0?'disabled':''} aria-label="فوق">${I('up',13)}</button><button class="mv" style="width:26px;height:24px" data-act="v36QMv" data-arg="${k}|1" ${k===z.qs.length-1?'disabled':''} aria-label="تحت">${I('chev',13)}</button></div><button class="mv" style="width:30px;height:30px" data-act="v36QDel" data-arg="${k}" aria-label="احذف">${I('x',15)}</button></div>`:''}</div>`;
+  const inBank=new Set(z.qs.map(q=>q.t)),bank=QB.map((r,n)=>[r,n]).filter(([r])=>!inBank.has(r[0])).slice(0,8);
+  const adder=ed?`<div class="row wrapx" style="gap:8px"><button class="btn s" data-act="v36Bank" aria-pressed="${w.bank}">${I('task',15)}أضف من بنك الأسئلة</button><button class="btn s" data-act="v36New" aria-pressed="${w.add}">${I('plus',15)}اكتب سؤال جديد</button></div>
+    ${w.bank?`<section class="card col" style="gap:6px"><b class="h3">بنك الأسئلة</b>${bank.map(([r,n])=>`<div class="row" style="gap:8px;border-top:1px solid var(--line);padding-top:6px"><div style="flex:1;min-width:0"><span class="en" style="display:block;text-align:right;font-size:13.5px">${esc(r[0])}</span><span class="muted" style="font-size:11.5px">${r[1]} · ${r[2]} · ${r[3]}</span></div><button class="btn s sm" data-act="v36BAdd" data-arg="${n}">${I('plus',13)}أضف</button></div>`).join('')||'<span class="muted">كل أسئلة البنك مضافة.</span>'}</section>`:''}
+    ${w.add?`<section class="card col" style="gap:10px"><b class="h3">سؤال جديد</b><div class="npf"><div class="lbl">نوع السؤال</div>${v36Seg('nty',['اختيار','صح وخطأ','إكمال','كتابة'],w.nty,true)}</div>${npField({id:'v36nq',label:'نص السؤال',max:300,ph:'اكتب السؤال'})}<button class="btn p" data-act="v36NAdd" style="align-self:flex-start">أضف السؤال</button></section>`:''}`:'';
+  const center=`<div class="stack" style="gap:14px">${RA&&z.st==='بانتظار المراجعة'?v36Rev(kind,z):''}${v36Notes(z)}
+    <section class="card col" style="gap:10px">${ed?npField({id:'v36qt',label:fin?'اسم الاختبار النهائي':'اسم الاختبار',max:80}):`<h2 class="h2">${esc(z.t)}</h2>`}
+      <div class="row wrapx" style="gap:14px;font-size:12.5px"><span class="row" style="gap:5px">${I('task',15,'var(--blue)')}<b class="num">${z.qs.length}</b> سؤال</span><span class="row" style="gap:5px">${I('clock',15,'var(--sky600)')}${z.time==='بدون وقت'?'بدون وقت':'<b class="num">'+z.time+'</b> دقيقة'}</span>${skills.map(x=>pill(x,'n',false)).join('')}${needs?pill('يحتاج تصحيح مدرب','warn',false):pill('يتصحح تلقائي','ok',false)}</div></section>
+    <div class="col" style="gap:10px">${z.qs.map(qcard).join('')||`<div class="ct-empty">${I('task',20,'var(--faint)')}<span>ما فيه أسئلة بعد.</span></div>`}</div>${adder}</div>`;
+  const side=v36Side(fin?'إعدادات الاختبار النهائي':'إعدادات الاختبار',`
+    <div class="npf"><div class="lbl">عدد المحاولات</div>${v36Seg('att',['1','2','3','بدون حد'],z.att,ed)}</div>
+    <div class="npf"><div class="lbl">الوقت (دقيقة)</div>${v36Seg('time',fin?['60','90','120','بدون وقت']:['10','20','30','بدون وقت'],z.time,ed)}</div>
+    <div class="npf"><div class="lbl">درجة النجاح ٪</div>${v36Seg('pass',['50','60','70','80'],z.pass,ed)}</div>
+    ${fin?`<button class="opt" data-act="v36Set" data-arg="cert|${z.cert?'0':'1'}" aria-pressed="${!!z.cert}" ${ed?'':'disabled'}>${npCk(!!z.cert)}<div style="flex:1"><b style="font-size:14px">شرط للشهادة</b><div class="muted" style="font-size:12px">ما تطلع الشهادة إلا لو نجح فيه</div></div></button>
+      <div class="alert info" style="padding:12px">${I('lock',18,'var(--blue)')}<div><b>متى يفتح</b><span>بعد ما يخلّص الطالب كل وحدات البرنامج. يكتبه المشرف أو المدير.</span></div></div>`:''}
+    ${ed?'':`<div class="alert info" style="padding:12px">${I('lock',18,'var(--blue)')}<div><b>للقراءة فقط</b><span>${fin?'الاختبار النهائي يكتبه المشرف أو المدير.':v36Can(role,kind)?'بانتظار المراجعة.':'هذي الوحدة مو مسندة لك.'}</span></div></div>`}`,z,role);
+  const acts=`<button class="btn s sm" data-act="v36Try" ${z.qs.length?'':'disabled'}>${I('play',15)}جرّبه كطالب</button>${v36SaveBtn(role,kind,z)}`;
+  return v35Shell(role)('المحتوى',`${v36Top(role,kind,acts,z.st)}<div class="cstudio v36s">${center}${side}</div>`)}
+
+function v36Open(kind,i){const b=B(),v=V35();if(i!=null)b.u=+i;v.view=kind;v.ret=false;Object.assign(V36(),{bank:false,add:false,qe:null});['v36st','v36sb','v36qt','v36qq','v36nq'].forEach(k=>delete S.drafts[k]);render();window.scrollTo(0,0)}
+const v36Ver=(o,who)=>{const k=(o.ver||[]).length+1;(o.ver=o.ver||[]).unshift(['النسخة '+k,'منشور · اليوم',who])};
+function v36Apply(kind,o){if(kind==='sum'){if(S.drafts.v36st!=null)o.t=S.drafts.v36st||o.t;if(S.drafts.v36sb!=null)o.body=S.drafts.v36sb}
+  else{if(S.drafts.v36qt!=null)o.t=S.drafts.v36qt||o.t;o.q=o.qs.length;if(kind==='fin')o.blocks[0][1]=o.t}}
+const v36Name=(kind,o)=>kind==='sum'?'ملخص الوحدة '+(B().u+1):o.t;
+
+Object.assign(XPACT,{
+  v36Go:(a)=>{if(!a)return;const [k,j]=a.split('|');if(k==='les'){B().l=+j;B().menu=false;v36Open('lesson')}else v36Open(k)},
+  v35Sum:(i)=>v36Open('sum',i),
+  v35Quiz:(i)=>v36Open('quiz',i),
+  v35Fin:()=>v36Open('fin'),
+  v36Set:(a)=>{const [k,x]=a.split('|'),kind=V35().view;if(k==='nty'){V36().nty=x;render();return}const o=v36Obj(kind);if(k==='cert')o.cert=x==='1';else o[k]=x;if(k==='ty'&&x!=='نص شرح'&&!o.pdf&&false)o.pdf='';render()},
+  v36Pdf:()=>{const o=v36Obj('sum');o.pdf='unit-'+(B().u+1)+'-summary.pdf';toast('انرفع الملف');render()},
+  v36PdfX:()=>{delete v36Obj('sum').pdf;render()},
+  v36Bank:()=>{const w=V36();w.bank=!w.bank;w.add=false;render()},
+  v36New:()=>{const w=V36();w.add=!w.add;w.bank=false;render()},
+  v36BAdd:(n)=>{const o=v36Obj(V35().view);o.qs.push(v36FromBank(QB[+n]));o.q=o.qs.length;toast('انضاف السؤال');render()},
+  v36NAdd:()=>{const t=(S.drafts.v36nq||'').trim();if(!t){toast('اكتب نص السؤال أول');return}const w=V36(),o=v36Obj(V35().view);o.qs.push({t,sk:'عام',ty:w.nty,ch:w.nty==='اختيار'?['الخيار الأول','الخيار الثاني','الخيار الثالث']:null,a:0});o.q=o.qs.length;S.drafts.v36nq='';toast('انضاف السؤال');render()},
+  v36QEd:(k)=>{const w=V36(),o=v36Obj(V35().view);w.qe=w.qe===+k?null:+k;S.drafts.v36qq=o.qs[+k].t;render()},
+  v36QSave:(k)=>{const o=v36Obj(V35().view),t=(S.drafts.v36qq||'').trim();if(t)o.qs[+k].t=t;V36().qe=null;render()},
+  v36QMv:(a)=>{const [k,d]=a.split('|').map(Number),o=v36Obj(V35().view),j=k+d;if(j<0||j>=o.qs.length)return;[o.qs[k],o.qs[j]]=[o.qs[j],o.qs[k]];render()},
+  v36QDel:(k)=>{const o=v36Obj(V35().view);o.qs.splice(+k,1);o.q=o.qs.length;V36().qe=null;toast('انحذف السؤال');render()},
+  v36Try:()=>toast('يفتح الاختبار كأنك طالب. المحاولة ما تنحسب'),
+  v36Draft:(kind)=>{const o=v36Obj(kind);v36Apply(kind,o);if(o.st!=='رجع بملاحظات')o.st='مسودة';toast('انحفظت المسودة');render()},
+  v36Save:(kind)=>{const o=v36Obj(kind),hash=location.hash||'',RA=!hash.startsWith('#t-'),who=v35Who(),name=v36Name(kind,o);v36Apply(kind,o);
+    if(kind!=='sum'&&!o.qs.length){toast('أضف سؤال واحد على الأقل');return}
+    if(kind==='sum'&&o.ty!=='نص شرح'&&!o.pdf){toast('ارفع ملف PDF أو غيّر شكل الملخص');return}
+    if(RA){o.st='منشور';o.note='';v36Ver(o,who);audit(who,'نشر "'+name+'"');toast('انتشر للطلاب وانحفظت نسخة')}
+    else{o.st='بانتظار المراجعة';o.by=ME;o.note='';v33Notify('a',ME+' أرسلت "'+name+'" للمراجعة','a-builder');v33Notify('x',ME+' أرسلت "'+name+'" للمراجعة','x-builder');toast('انرسل للمراجعة. يطلع للمشرف والمدير في الشجرة')}
+    render()},
+  v36Ap:(kind)=>{const o=v36Obj(kind),who=v35Who(),name=v36Name(kind,o);v36Apply(kind,o);o.st='منشور';o.note='';v36Ver(o,who+' اعتمد');audit(who,'اعتمد ونشر "'+name+'"');v33Notify('t',who+' اعتمد "'+name+'"','t-content');toast('انعتمد ونشر للطلاب');V35().view='tree';render();window.scrollTo(0,0)},
+  v36Ret:(kind)=>{const note=(S.drafts.v35note||'').trim();if(!note){toast('اكتب ملاحظتك للمدرب أول');return}const o=v36Obj(kind),who=v35Who(),name=v36Name(kind,o);o.st='رجع بملاحظات';o.note=note+' ('+who+')';
+    audit(who,'رجّع "'+name+'" بملاحظات');v33Notify('t',who+' رجّع "'+name+'" بملاحظات','t-content');S.drafts.v35note='';V35().ret=false;toast('رجع للمدرب مع ملاحظاتك');V35().view='tree';render();window.scrollTo(0,0)}
+});
+/* supervisor sidebar: content distribution now lives in each unit's تخصيص */
+{const k=ANAV.findIndex(x=>x[0]==='a-assign');if(k>=0)ANAV.splice(k,1);SGROUPS.a.forEach(g=>{g[1]=g[1].filter(x=>x!=='a-assign')});
+  AROUTES['a-assign']=()=>{const v=V35();if(v.view!=='tree'&&v.view!=='progs')v.view='tree';return v35Page('a')}}
+if(typeof document!=='undefined'&&document.head&&!document.getElementById('v36css'))document.head.insertAdjacentHTML('beforeend',`<style id="v36css">
+.cstudio.v36s{grid-template-columns:minmax(0,1fr) 300px}
+@media (max-width:1180px){.cstudio.v36s{grid-template-columns:minmax(0,1fr) 270px}}
+@media (max-width:899px){.cstudio.v36s{grid-template-columns:minmax(0,1fr)}}
+.v36top{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px;box-shadow:var(--shadow)}
+.v36nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.v36bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:10px}
+.v36kind{display:inline-flex;gap:5px;align-items:center;background:var(--kc);color:#fff;border-radius:8px;padding:3px 10px;font-size:12px;font-weight:700}
+.v36nm{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute);font-weight:500;margin:0 4px;font-size:12px}
+.v36q{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);display:flex;gap:10px;align-items:flex-start}
+.v36ch{display:flex;flex-direction:column;gap:4px;margin-top:8px}.v36ch span{border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px}.v36ch span.ok{border-color:var(--ok);background:var(--ok50);font-weight:600}
 </style>`);
 
 render();
