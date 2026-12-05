@@ -1430,7 +1430,7 @@ function aToday(){
     <div><span class="pill" style="background:rgba(255,255,255,.15);color:#fff">الأربعاء 2 ديسمبر · الجودة الأكاديمية</span>
       <h2 style="font-size:24px;margin-top:8px">صباح الخير، د. هند</h2>
       <p class="dbsub">لديك ${left} عناصر بانتظار المراجعة والاعتماد و${running} دفعات جارية بمتوسط حضور 85٪.</p></div>
-    <div class="row wrapx" style="gap:8px"><button class="btn sky sm" data-act="newCohort">${I('plus',16,'var(--navy)',2)}افتح دفعة جديدة</button><button class="btn ghost sm" data-go="a-review">${I('check',15,'#fff',2)}المراجعة (${left})</button></div>
+    <div class="row wrapx" style="gap:8px"><button class="btn sky sm" data-act="newCohort">${I('plus',16,'var(--navy)',2)}افتح دفعة جديدة</button><button class="btn ghost sm" data-go="a-builder">${I('check',15,'#fff',2)}المراجعة (${left})</button></div>
   </div>
   <div class="g4" style="margin-bottom:20px">${k.map(([r,t,v,ic,bg,fg,sp,sub])=>`<button class="card kpic" ${r.startsWith('aStu:')?`data-act="aStu" data-arg="${r.slice(5)}"`:`data-go="${r}"`}><div class="row">${ibox(ic,bg,fg,40)}<span class="sp"></span>${spark(sp,'var(--'+fg+')')}</div><div><div class="kval num">${v}</div><span class="muted">${t}</span></div><div class="kfoot"><span class="pill n" style="font-size:11px">${sub}</span>${I('next',15,'var(--faint)')}</div></button>`).join('')}</div>
   <div class="grid"><div class="stack">
@@ -2388,7 +2388,7 @@ function xPCard(p,R){const m=XPMD(p[0]),st=xStage(p),rs=R.filter(r=>r.pid===p[0]
     :st==='موقوف'?`<button class="btn s sm" data-act="xProgToggle" data-arg="${p[0]}">فعّل التسجيل</button>`
     :st==='بانتظار المراجعة'?`<button class="btn s sm" data-act="rqGo" data-arg="${(XRQ.find(r=>r.pid===p[0]&&r.st!=='done')||{}).id||''}">عند المشرف</button>`
     :st==='جاهز للنشر'?`<button class="btn p sm" data-act="xProgToggle" data-arg="${p[0]}">انشر</button>`
-    :`<button class="btn s sm" data-go="x-content">تابع المحتوى</button>`;
+    :`<button class="btn s sm" data-go="x-builder">تابع المحتوى</button>`;
   const STEPS=['المراجعة','المحتوى','أول دفعة','النشر'],at=st==='مسودة'||st==='بانتظار المراجعة'?0:st==='يبني المحتوى'?1:2;
   return `<article class="xpc${st==='موقوف'?' off':''}" data-act="xpOpen" data-arg="${p[0]}">
     <div class="xpcov" data-act="v37PC" data-arg="${p[0]}" style="cursor:pointer;--c1:${m.c1};--c2:${m.c2}" title="شوف دفعات البرنامج"><div class="row" style="gap:6px">${pill(st,XSTGK[st]||'n')}<span class="sp"></span>${m.rating?`<span class="xprate">${I('star',12,'#FFD66B',2)} ${m.rating}</span>`:''}</div>
@@ -2484,7 +2484,7 @@ function xProg(){
   const now=run.reduce((a,r)=>a+r.en,0)+self.reduce((a,r)=>a+r.en,0),seats=up.reduce((a,r)=>a+r.cap,0),fill=up.reduce((a,r)=>a+r.en,0),occ=seats?Math.round(fill/seats*100):null;
   const rev=rs.filter(r=>!r.self&&r.st!=='مكتملة').reduce((a,r)=>a+r.en,0)*m.price;
   const A=xActions(R).filter(a=>a.pid===id),pc=PCS()[id]||{units:[],les:{},assign:{}},rv=XPRV[id]||[];
-  const primary=st==='منشور'?`<button class="btn p sm" data-act="xOpenCoh">${I('plus',15,'#fff',2)}افتح دفعة</button>`:st==='موقوف'?`<button class="btn p sm" data-act="xProgToggle" data-arg="${id}">فعّل التسجيل</button>`:st==='بانتظار المراجعة'?`<button class="btn s sm" data-act="rqGo" data-arg="${(XRQ.find(r=>r.pid===id&&r.st!=='done')||{}).id||''}">${I('clock',15)}عند المشرف · تابع</button>`:st==='جاهز للنشر'?`<button class="btn p sm" data-act="xProgToggle" data-arg="${id}">انشر</button>`:`<button class="btn p sm" data-go="x-content">تابع المحتوى</button>`;
+  const primary=st==='منشور'?`<button class="btn p sm" data-act="xOpenCoh">${I('plus',15,'#fff',2)}افتح دفعة</button>`:st==='موقوف'?`<button class="btn p sm" data-act="xProgToggle" data-arg="${id}">فعّل التسجيل</button>`:st==='بانتظار المراجعة'?`<button class="btn s sm" data-act="rqGo" data-arg="${(XRQ.find(r=>r.pid===id&&r.st!=='done')||{}).id||''}">${I('clock',15)}عند المشرف · تابع</button>`:st==='جاهز للنشر'?`<button class="btn p sm" data-act="xProgToggle" data-arg="${id}">انشر</button>`:`<button class="btn p sm" data-go="x-builder">تابع المحتوى</button>`;
   const hero=`<a class="xpback" data-go="x-programs" href="#x-programs">${I('prev',14)} البرامج والدفعات</a>
   <section class="xph" style="--c1:${m.c1};--c2:${m.c2}"><div class="xphl"><div class="row" style="gap:8px;flex-wrap:wrap">${pill(st,XSTGK[st]||'n')}${m.rating?`<span class="xprate">${I('star',12,'#FFD66B',2)} ${m.rating} · ${rv.length?'تقييمات موثقة':''}</span>`:''}</div>
     <b class="en">${esc(m.code)}</b><h2>${p[1]}</h2><span class="xphm">${m.cat} · ${p[2]} · ${p[3].join(' / ')}</span></div>
@@ -2513,7 +2513,7 @@ function xProg(){
   if(tab==='coh'){const view=x.cv||'cards';body=`<div class="row" style="gap:10px;margin-bottom:14px"><b class="h3" style="flex:1">${rs.length} دفعات · ${run.length} جارية · ${up.length} قادمة</b><div class="seg">${[['cards','كروت'],['list','جدول'],['tl','خط زمني']].map(([k,t])=>`<button data-act="xcView" data-arg="${k}" aria-pressed="${view===k}">${t}</button>`).join('')}</div>${live?`<button class="btn p sm" data-act="xOpenCoh">${I('plus',15,'#fff',2)}افتح دفعة</button>`:''}</div>${rs.length?(view==='tl'?xCohTimeline(rs):view==='list'?xCohTable(rs):v37Cards(rs,'x')):`<div class="card xpempty">${I('cal',24,'var(--faint)')}<b>ما فيه دفعات</b><span>${live?'افتح أول دفعة عشان يقدر الطلاب يسجلون.':'تقدر تفتح دفعات بعد ما يكتمل المحتوى.'}</span></div>`}`}
   if(tab==='cnt'){const rvw=XCONT.filter(r=>r[1]===XPLBL[id]&&r[6]==='بانتظار مراجعة');
     body=`<div class="xpks">${kpi(pc.units.length,'وحدات','بأسماء المحاور')}${kpi(Object.values(pc.les||{}).reduce((a,l)=>a+(l?l.length:0),0),'دروس جاهزة','')}${kpi(m.content+'٪','جاهزية المحتوى',m.content>=100?'مكتمل':'لازم 100٪ قبل النشر')}${kpi(rvw.length,'بانتظار مراجعة','عند المشرف الأكاديمي')}</div>
-    <section class="card" style="padding:0"><header class="row" style="padding:14px 16px;border-bottom:1px solid var(--line)"><b class="h3" style="flex:1">الوحدات</b><button class="btn s sm" data-go="x-content">${I('build',15)}المحتوى والمراجعة</button></header>
+    <section class="card" style="padding:0"><header class="row" style="padding:14px 16px;border-bottom:1px solid var(--line)"><b class="h3" style="flex:1">الوحدات</b><button class="btn s sm" data-go="x-builder">${I('build',15)}المحتوى والمراجعة</button></header>
       ${pc.units.length?pc.units.map((u,i)=>{const n=(pc.les[i]||[]).length,tr=(pc.assign||{})[i];return `<div class="xpunit"><span class="xpun num">${i+1}</span><div style="flex:1;min-width:0"><b class="en" style="direction:ltr;text-align:right;display:block">${esc(u)}</b><span>${n?n+' دروس':'ما فيه دروس بعد'}${tr?' · يبنيها '+tr:''}</span></div>${n?pill(n+' دروس','ok',false):pill('فاضية','warn',false)}</div>`}).join('')
       :`<div class="xpempty">${I('build',22,'var(--faint)')}<b>ما فيه وحدات بعد</b><span>${st==='يبني المحتوى'?'تمت الموافقة. '+(XPMD(id).owner||'د. هند')+' تبدأ تبني الوحدات في منشئ المحتوى.':'تنشأ الوحدات أول ما ينحفظ البرنامج.'}</span></div>`}</section>
     ${rvw.length?`<section class="card" style="margin-top:16px"><b class="h3">بانتظار مراجعة</b><div class="col" style="gap:8px;margin-top:10px">${rvw.map(r=>`<div class="xpunit" style="padding:8px 0"><div style="flex:1"><b class="en" style="display:block;direction:ltr;text-align:right">${r[0]}</b><span>${r[2]} · من ${r[3]} · ${r[5]}</span></div>${pill('عند '+r[4],'info',false)}</div>`).join('')}</div></section>`:''}`}
@@ -5199,9 +5199,9 @@ function v34Dash(sh,cur,title,links){
     <p class="muted" style="max-width:440px">نجهّزها بعد ما تكتمل باقي الصفحات. إلى ذاك الوقت تقدر توصل لشغلك اليومي من هنا:</p>
     <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px">${links.map(([r,t,ic])=>`<button class="btn s" data-go="${r}">${I(ic,16)}${t}</button>`).join('')}</div>
   </section>`)}
-Object.assign(XROUTES,{'x-today':()=>v34Dash(xshell,'x-today','نظرة عامة',[['x-programs','البرامج والدفعات','book'],['x-content','المراجعة','check'],['x-live','الجلسات المباشرة','live'],['x-money','المدفوعات','money']])});
+Object.assign(XROUTES,{'x-today':()=>v34Dash(xshell,'x-today','نظرة عامة',[['x-programs','البرامج والدفعات','book'],['x-builder','المحتوى','book'],['x-live','الجلسات المباشرة','live'],['x-money','المدفوعات','money']])});
 Object.assign(TROUTES,{'t-today':()=>v34Dash(tshell,'t-today','اليوم',[['t-cohorts','دفعاتي','users'],['t-sessions','الجلسات','cal'],['t-marking','التصحيح','edit'],['t-content','المحتوى','book']])});
-Object.assign(AROUTES,{'a-today':()=>v34Dash(tshell,'a-today','اليوم',[['a-progs','البرامج','task'],['a-cohorts','الدفعات','users'],['a-review','المراجعة','check'],['a-grades','الدرجات','task']])});
+Object.assign(AROUTES,{'a-today':()=>v34Dash(tshell,'a-today','اليوم',[['a-progs','البرامج','task'],['a-cohorts','الدفعات','users'],['a-builder','المحتوى','book'],['a-grades','الدرجات','task']])});
 
 
 /* ---------- v35: one content page — tree like the current system, review built in ---------- */
@@ -5630,6 +5630,9 @@ if(typeof document!=='undefined'&&document.head&&!document.getElementById('v37cs
 .v37k{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:0 7px;margin-bottom:3px}.v37k.b{background:var(--blue50);color:var(--blue)}.v37k.s{background:#fff;color:var(--club)}.v37k.q{background:#fff;color:var(--warn)}
 .v37as{border-color:#E2D3F7}.v37aq{border-color:#F6DDB8}
 </style>`);
+
+/* v37.1 tidy: old review links go to the content tree */
+XROUTES['x-content']=()=>{const v=V35();v.f='تحتاج مراجعة';if(v.view!=='progs')v.view='tree';v.role='x';return v35Page('x')};
 
 render();
 })();
