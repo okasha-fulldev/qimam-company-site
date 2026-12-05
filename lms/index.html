@@ -1083,7 +1083,7 @@ function sideInner(rk,groups,cur,cnt,me,dark,mob){
   const brand=dark?'قمم · الإدارة':'منصة قمم';
   return `<div class="shead"><button class="logo" data-go="${groups[0][1][0][0]}" title="${brand}">${logo}<span>${brand}</span></button>
     ${mob?`<button class="scolbtn" data-act="mobNav" aria-label="إغلاق القائمة">${I('x',19)}</button>`:`<button class="scolbtn" data-act="sideCol" aria-label="${S.sideCol?'توسيع القائمة':'طي القائمة'}" title="${S.sideCol?'توسيع القائمة':'طي القائمة'}">${I('panel',18)}</button>`}</div>
-  ${groups.map(([g,items])=>`${g?`<div class="sgrp">${g}</div>`:''}${items.map(([r,t,ic])=>r?`<button class="nv" data-go="${r}" title="${t}" ${isAct(r)?'aria-current="page"':''}>${I(ic,18)}<span class="ntxt">${t}</span>${cnt[r]?`<span class="cnt num">${cnt[r]}</span>`:''}</button>`:`<button class="nv off" data-act="soon" data-arg="${t}" title="${t}">${I(ic,18)}<span class="ntxt">${t}</span></button>`).join('')}`).join('')}
+  ${groups.map(([g,items])=>`${g?`<div class="sgrp">${g}</div>`:''}${items.map(([r,t,ic])=>r?`<button class="nv" data-go="${r}" title="${t}" ${isAct(r)?'aria-current="page"':''}>${I(ic,18)}<span class="ntxt">${t}</span>${v34Soon(r)?'<small class="soonb">قريبًا</small>':cnt[r]?`<span class="cnt num">${cnt[r]}</span>`:''}</button>`:`<button class="nv off" data-act="soon" data-arg="${t}" title="${t}">${I(ic,18)}<span class="ntxt">${t}</span></button>`).join('')}`).join('')}
   <div class="sfoot">${rolePop(rk)}
     <button class="sprof" data-act="rolePop" aria-expanded="${!!S.rolePop}" title="تبديل الدور · ${me[0]}">
       <span class="av" style="width:36px;height:36px;font-size:14px;background:${dark?'var(--navy2)':'var(--accbg)'};color:${dark?'var(--sky)':'var(--acc)'}">${me[2]}</span>
@@ -5194,6 +5194,21 @@ Object.assign(XPACT,{v33Restore:(arg)=>{const [id,n]=arg.split('|'),L=XVER[id]||
   if(v.snap){p[1]=v.snap.name;p[3]=v.snap.modes.slice();const m=XPMD(id);m.price=v.snap.price;m.ch=v.snap.ch.slice();const pc=PCS()[id]=PCS()[id]||{units:[],les:{},assign:{},usets:{},lsets:{}};pc.desc=v.snap.desc;pc.units=v.snap.units.slice()}
   v33Ver(id,who,'رجّع للنسخة '+n);(XPLOG[id]=XPLOG[id]||[]).unshift([xFd(TODAY),who,'رجّع للنسخة '+n]);audit(who,'رجّع برنامج "'+p[1]+'" للنسخة '+n);
   v33Notify(SUPR?'x':'a',who+' رجّع "'+p[1]+'" للنسخة '+n,SUPR?'x-programs':'a-progs');toast('رجع البرنامج للنسخة '+n+' وانحفظت كنسخة جديدة');render()}});
+
+
+/* ---------- v34: dashboards (x-today, t-today, a-today) are coming soon ---------- */
+function v34Soon(r){return r==='x-today'||r==='t-today'||r==='a-today'}
+function v34Dash(sh,cur,title,links){
+  return sh(cur,title,`<section class="card col" style="align-items:center;text-align:center;padding:44px 20px;gap:10px;max-width:640px;margin:16px auto">
+    <span class="ibox" style="width:76px;height:76px;border-radius:50%;background:var(--sky50);color:var(--blue)">${I('home',36,'currentColor',2)}</span>
+    <span class="pill" style="background:var(--soft);color:var(--mute)">قريبًا</span>
+    <b class="h2">لوحة اليوم قريبًا</b>
+    <p class="muted" style="max-width:440px">نجهّزها بعد ما تكتمل باقي الصفحات. إلى ذاك الوقت تقدر توصل لشغلك اليومي من هنا:</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px">${links.map(([r,t,ic])=>`<button class="btn s" data-go="${r}">${I(ic,16)}${t}</button>`).join('')}</div>
+  </section>`)}
+Object.assign(XROUTES,{'x-today':()=>v34Dash(xshell,'x-today','نظرة عامة',[['x-programs','البرامج والدفعات','book'],['x-content','المراجعة','check'],['x-live','الجلسات المباشرة','live'],['x-money','المدفوعات','money']])});
+Object.assign(TROUTES,{'t-today':()=>v34Dash(tshell,'t-today','اليوم',[['t-cohorts','دفعاتي','users'],['t-sessions','الجلسات','cal'],['t-marking','التصحيح','edit'],['t-content','المحتوى','book']])});
+Object.assign(AROUTES,{'a-today':()=>v34Dash(tshell,'a-today','اليوم',[['a-progs','البرامج','task'],['a-cohorts','الدفعات','users'],['a-review','المراجعة','check'],['a-grades','الدرجات','task']])});
 
 render();
 })();
