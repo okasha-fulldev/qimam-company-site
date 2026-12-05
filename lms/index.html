@@ -1980,7 +1980,7 @@ function xRoles(){
   </div>
   <div class="card" style="padding:0"><div style="padding:14px 16px 8px;border-bottom:1px solid var(--line)" class="row"><b class="h2" style="flex:1">مصفوفة الصلاحيات</b><span class="muted" style="font-size:12px">اضغط على أي خانة لتعديل الصلاحية فورًا</span></div><div class="tblw"><table class="tbl" style="min-width:760px"><thead><tr><th>الصلاحية</th>${PROLES.map(r=>`<th style="text-align:center">${r}</th>`).join('')}</tr></thead><tbody>
   ${PERMS.map((p,i)=>`<tr><td><b>${p}</b></td>${PROLES.map(r=>{const v=P0[r][i];return `<td style="text-align:center">${v==='L'?`<span class="att n" title="قاعدة أمان مقفلة">${I('lock',14,'var(--faint)')}</span>`:`<button class="att ${v?'ok':'n'}" data-act="xPerm" data-arg="${r}|${i}" aria-pressed="${!!v}" aria-label="${p} · ${r}" style="cursor:pointer">${v?'✓':'–'}</button>`}</td>`}).join('')}</tr>`).join('')}</tbody></table></div></div>
-  <div class="g2" style="margin-top:14px"><div class="card" style="border-inline-start:3px solid var(--blue)"><b class="h3">مبدأ الأربع عيون</b><p class="muted" style="margin-top:4px;font-size:13px">محتوى المدربين يعتمده المشرف قبل ما يوصل للطلاب. واللي يكتبه المشرف أو يعدّله ينشر مباشرة وتنحفظ منه نسخة.</p></div><div class="card" style="border-inline-start:3px solid var(--ok)"><b class="h3">حوكمة مدير النظام</b><p class="muted" style="margin-top:4px;font-size:13px">كل الصلاحيات مفعّلة، مع اشتراط موافقة ثانية للاسترداد فوق 5,000 ر.س، وسجل العمليات لا يمكن إيقافه.</p></div></div>`,`<button class="btn s sm" data-go="x-audit">${I('read',15)}سجل العمليات</button>`);
+  <div class="g2" style="margin-top:14px"><div class="card" style="border-inline-start:3px solid var(--blue)"><b class="h3">مبدأ الأربع عيون</b><p class="muted" style="margin-top:4px;font-size:13px">محتوى المدربين يعتمده المشرف أو المدير قبل ما يوصل للطلاب. واللي يكتبه المشرف أو المدير أو يعدّله ينشر مباشرة وتنحفظ منه نسخة.</p></div><div class="card" style="border-inline-start:3px solid var(--ok)"><b class="h3">حوكمة مدير النظام</b><p class="muted" style="margin-top:4px;font-size:13px">كل الصلاحيات مفعّلة، مع اشتراط موافقة ثانية للاسترداد فوق 5,000 ر.س، وسجل العمليات لا يمكن إيقافه.</p></div></div>`,`<button class="btn s sm" data-go="x-audit">${I('read',15)}سجل العمليات</button>`);
 }
 
 const PAY=[['p1','ريم العتيبي','IELTS · دفعة 15','قسط 1 من 2','1,663','مدفوع','ok','مدى'],['p2','ريم العتيبي','IELTS · دفعة 15','قسط 2 من 2','1,663','مستحق 15 ديسمبر','warn','مدى'],['p3','شركة المثال','عقد التدريب 2026','فاتورة 3','9,800','مستحقة 15 ديسمبر','warn','تحويل بنكي'],['p4','فهد الدوسري','كتابة الإيميلات','دفعة وحدة','903','مدفوع','ok','Apple Pay'],['p5','سلمان الحربي','IELTS · دفعة 16','دفعة وحدة','3,325','طلب استرداد','err','بطاقة ائتمانية'],['p6','بدر القحطاني','المحادثة · دفعة 3','قسط 2 من 2','1,200','متأخر 6 أيام','err','تمارا']];
@@ -2501,7 +2501,7 @@ function xProg(){
   const kpi=(v,t,sub)=>`<div class="xpk"><b class="num">${v}</b><span>${t}</span>${sub?`<small>${sub}</small>`:''}</div>`;
   let body='';
   if(tab==='ov'){
-    const STEPS=[['المراجعة','اعتماد أكاديمي من المشرف وتجاري من الإدارة'],['المحتوى',m.content+'٪ جاهز'],['أول دفعة','تواريخ ومدرب ومقاعد'],['النشر','تطلع الصفحة في '+m.ch.map(k=>XCHN[k]).join(' و')]],at=live?4:st==='مسودة'||st==='بانتظار المراجعة'?0:st==='يبني المحتوى'?1:2;
+    const STEPS=[['الحفظ','ينحفظ مباشرة وتنحفظ منه نسخة'],['المحتوى',m.content+'٪ جاهز'],['أول دفعة','تواريخ ومدرب ومقاعد'],['النشر','تطلع الصفحة في '+m.ch.map(k=>XCHN[k]).join(' و')]],at=live?4:st==='مسودة'||st==='بانتظار المراجعة'?0:st==='يبني المحتوى'?1:2;
     body=`${live?`<div class="xpks">${kpi(now,'طالب حاليًا',run.length+' دفعات جارية'+(self.length?' + ذاتي':''))}${kpi(up.length,'دفعات قادمة',up[0]?'أقربها '+xFd(up[0].s):'—')}${kpi(occ==null?'—':occ+'٪','إشغال القادمة',seats?fill+' من '+seats+' مقعد':'')}${kpi(npSar(rev),'إيراد الدفعات الحالية والقادمة','تقديري حسب السعر')}${kpi(ex.done+'٪','نسبة الإكمال','آخر 4 دفعات')}</div>`
       :`<section class="card xplife"><b class="h3">مسار البرنامج قبل النشر</b><ol class="xpsteps big">${STEPS.map(([t,d],i)=>`<li class="${i<at?'done':i===at?'now':''}"><span>${i<at?I('check',13,'currentColor',3):i+1}</span><b>${t}</b><small>${d}</small></li>`).join('')}</ol></section>`}
     <div class="xpov"><div class="col" style="gap:16px;min-width:0">
@@ -2522,7 +2522,7 @@ function xProg(){
     body=`<div class="xpks">${kpi(pc.units.length,'وحدات','بأسماء المحاور')}${kpi(Object.values(pc.les||{}).reduce((a,l)=>a+(l?l.length:0),0),'دروس جاهزة','')}${kpi(m.content+'٪','جاهزية المحتوى',m.content>=100?'مكتمل':'لازم 100٪ قبل النشر')}${kpi(rvw.length,'بانتظار مراجعة','عند المشرف الأكاديمي')}</div>
     <section class="card" style="padding:0"><header class="row" style="padding:14px 16px;border-bottom:1px solid var(--line)"><b class="h3" style="flex:1">الوحدات</b><button class="btn s sm" data-go="x-content">${I('build',15)}المحتوى والمراجعة</button></header>
       ${pc.units.length?pc.units.map((u,i)=>{const n=(pc.les[i]||[]).length,tr=(pc.assign||{})[i];return `<div class="xpunit"><span class="xpun num">${i+1}</span><div style="flex:1;min-width:0"><b class="en" style="direction:ltr;text-align:right;display:block">${esc(u)}</b><span>${n?n+' دروس':'ما فيه دروس بعد'}${tr?' · يبنيها '+tr:''}</span></div>${n?pill(n+' دروس','ok',false):pill('فاضية','warn',false)}</div>`}).join('')
-      :`<div class="xpempty">${I('build',22,'var(--faint)')}<b>ما فيه وحدات بعد</b><span>${st==='يبني المحتوى'?'تمت الموافقة. '+(XPMD(id).owner||'د. هند')+' تبدأ تبني الوحدات في منشئ المحتوى.':'تنشأ الوحدات بعد موافقة المشرف.'}</span></div>`}</section>
+      :`<div class="xpempty">${I('build',22,'var(--faint)')}<b>ما فيه وحدات بعد</b><span>${st==='يبني المحتوى'?'تمت الموافقة. '+(XPMD(id).owner||'د. هند')+' تبدأ تبني الوحدات في منشئ المحتوى.':'تنشأ الوحدات أول ما ينحفظ البرنامج.'}</span></div>`}</section>
     ${rvw.length?`<section class="card" style="margin-top:16px"><b class="h3">بانتظار مراجعة</b><div class="col" style="gap:8px;margin-top:10px">${rvw.map(r=>`<div class="xpunit" style="padding:8px 0"><div style="flex:1"><b class="en" style="display:block;direction:ltr;text-align:right">${r[0]}</b><span>${r[2]} · من ${r[3]} · ${r[5]}</span></div>${pill('عند '+r[4],'info',false)}</div>`).join('')}</div></section>`:''}`}
   if(tab==='page'){const rows=[[0,'الهوية',[['الاسم',p[1]],['الرابط','<span class="en" style="direction:ltr;unicode-bidi:isolate">qimam.sa/programs/'+ex.slug+'</span>'],['التصنيف',m.cat+' · '+p[2]]]],[1,'الحقائق',[['الأنماط',p[3].join('، ')]]],[4,'التسعير والدفع',[['السعر',m.price?npSar(m.price)+' شامل الضريبة':'—'],['التقسيط',ex.inst?ex.inst+' أقساط عبر قمم':'بدون'],['حجز المقعد',ex.seat?npSar(ex.seat):'بدون']]],[5,'الثقة والتواصل',[['الأسئلة الشائعة',ex.faq+' أسئلة'],['آراء الطلاب',rv.length?'ظاهرة · '+rv.length+' آراء':'مخفية لين أول دفعة']]]];
     body=`<div class="xpov"><div class="col" style="gap:16px;min-width:0">${rows.map(([s,t,L])=>`<section class="card"><header class="row" style="margin-bottom:8px"><b class="h3" style="flex:1">${t}</b><button class="btn g sm" data-act="xpEdit" data-arg="${id}|${s}">${I('edit',14)}عدّل</button></header><div class="xpinfo">${L.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div></section>`).join('')}
@@ -2531,7 +2531,7 @@ function xProg(){
       <section class="card"><b class="h3">حالة التسجيل والأرشفة</b><p class="muted" style="font-size:13px;margin:6px 0 10px">${st==='منشور'?'التسجيل مفتوح ويظهر في كتالوج الطالب والجهة. لو أوقفته تبقى الصفحة وتطلع "التسجيل مغلق"، والدفعات الجارية تكمل عادي.':st==='موقوف'?'التسجيل موقوف. الدفعات الجارية تكمل عادي.':st==='مؤرشف'?'البرنامج مؤرشف ولا يظهر للطلاب الجدد، وتبقى سجلات وشهادات الخريجين محفوظة.':'البرنامج لسا ما انتشر.'}</p><div class="row wrapx" style="gap:8px">${live?`<button class="btn s sm" data-act="xProgToggle" data-arg="${id}">${st==='منشور'?'أوقف التسجيل':'فعّل التسجيل'}</button><button class="btn g sm" style="color:var(--err)" data-act="xpArch" data-arg="${id}">أرشفة البرنامج</button>`:st==='مؤرشف'?`<button class="btn s sm" data-act="xProgToggle" data-arg="${id}">إعادة تفعيل</button>`:''}</div></section></div></div>`}
   if(tab==='stu'){const L=XSTU.filter(s=>s[2].some(([c])=>c.startsWith(XPLBL[id])));
     body=`<section class="card" style="padding:0"><div class="tblw"><table class="tbl"><thead><tr><th>الطالب</th><th>الفرع</th><th>الدفعة</th><th>التقدم</th><th>الدفع</th></tr></thead><tbody>${L.map(s=>{const c=s[2].find(([c])=>c.startsWith(XPLBL[id]));return `<tr class="click" data-act="xDr" data-arg="stu|${s[0]}"><td><b>${s[0]}</b>${s[6]?' '+pill('جهة','info',false):''}</td><td>${s[1]}</td><td>${c[0]} ${modeP(c[1])}</td><td class="num">${s[3]}</td><td>${pill(s[4],/متأخر|مستحق/.test(s[4])?'warn':/استرداد/.test(s[4])?'err':'ok',false)}</td></tr>`}).join('')}</tbody></table></div>${!L.length?'<p class="muted" style="padding:16px">ما فيه طلاب.</p>':''}</section><p class="muted" style="margin-top:10px;font-size:12.5px">يعرض ${L.length} من ${p[5]} طالب في النموذج. اضغط على الطالب تشوف تفاصيله.</p>`}
-  if(tab==='log'){const L=xProgLog(p);body=`<section class="card">${L.length?L.map(([t,w,d])=>`<div class="xplog"><b>${w}</b><span>${d}</span><small>${t}</small></div>`).join(''):'<p class="muted">ما فيه عمليات.</p>'}</section>`}
+  if(tab==='log'){const L=xProgLog(p);body=v33VerSec(id)+`<section class="card"><b class="h3" style="display:block;margin-bottom:6px">السجل</b>${L.length?L.map(([t,w,d])=>`<div class="xplog"><b>${w}</b><span>${d}</span><small>${t}</small></div>`).join(''):'<p class="muted">ما فيه عمليات.</p>'}</section>`}
   return xshell('x-programs',p[1],`${hero}${tabs}${body}`);
 }
 const XPLOG={ielts:[['1 ديسمبر','د. هند','اعتمدت وحدة Writing Task 2'],['24 نوفمبر','م. عمر','رفع سعر الحضوري إلى 2,800 ر.س للدفعات الجديدة'],['10 نوفمبر','م. عمر','أضاف البرنامج لعقود الجهات']],biz:[['28 نوفمبر','م. عمر','فتح دفعة 5 (عن بُعد)']],mail:[['15 نوفمبر','أ. خالد','حدّث درس Following up politely']],found:[['8 نوفمبر','د. هند','فتحت المستوى 2 · دفعة 7']],step:[['20 نوفمبر','م. عمر','وافق على البرنامج'],['18 نوفمبر','م. عمر','أنشأ البرنامج']]};
@@ -3498,7 +3498,7 @@ const npPrices=(n)=>{const L=[];if(n.live){if(n.live==='عن بُعد')L.push(['
 const npVat=(p,n)=>n.vatIncl?{net:p/(1+NPVAT),vat:p-p/(1+NPVAT),tot:p}:{net:p,vat:p*NPVAT,tot:p*(1+NPVAT)};
 function npInst(n,total){if(!n.instOn)return [];const c=+n.instCnt,a=Math.floor(total/c);return Array.from({length:c},(_,i)=>[i?'بعد '+i+(i===1?' شهر':i===2?' شهرين':' شهور'):'عند التسجيل',i?a:total-a*(c-1)])}
 function npMissing(i){
-  const n=NP(),m=[];if(i===4&&n.role==='a')return m;
+  const n=NP(),m=[];
   if(i===0){
     if(!npD('npn'))m.push('اسم البرنامج');
     if(npD('npn').length>70)m.push('الاسم أطول من 70 حرف');
@@ -3550,30 +3550,30 @@ function npWarn(n){const W=[],P=npPrices(n),hi=Math.max(...P.map(p=>npVat(p[1],n
   if(!n.waOn)W.push([5,'زر واتساب مطفي','الصفحة بتكون بدون طريقة استفسار سريعة.']);
   return W}
 function npStep6(n){
-  const name=npD('npn'),miss=NPSTEPS.slice(0,6).map((s,i)=>[i,s[0],npMissing(i)]).filter(x=>x[2].length),W=npWarn(n).filter(w=>!(n.role==='a'&&w[0]===4)),nm=miss.reduce((a,x)=>a+x[2].length,0),ready=6-miss.length;
+  const name=npD('npn'),miss=NPSTEPS.slice(0,6).map((s,i)=>[i,s[0],npMissing(i)]).filter(x=>x[2].length),W=npWarn(n),nm=miss.reduce((a,x)=>a+x[2].length,0),ready=6-miss.length;
   const acc=npAccSel(n),P=npPrices(n),c=npCalc(n);
   const row=(k,v)=>`<div class="nprv"><span>${k}</span><b>${v}</b></div>`;
   const card=(i,rows)=>{const m=npMissing(i);return `<div class="nprc"><header><span class="npdot${m.length?' miss':' done'}">${m.length?'!':I('check',13,'currentColor',2.6)}</span><b>${NPSTEPS[i][0]}</b>${m.length?pill('ناقص '+m.length,'warn',false):''}<span class="sp"></span><button class="btn g sm" data-act="npGo" data-arg="${i}">${I('edit',14)}عدّل</button></header>${rows.map(r=>row(r[0],r[1])).join('')}</div>`};
   const pubs=[n.pub.inst?'موقع المعهد':'',n.pub.comp?'موقع الشركة':'',n.pub.corp?'عقود الجهات':''].filter(Boolean);
   return npSec('check','جاهزية البرنامج',ready===6?'كل الخطوات مكتملة.':'باقي '+nm+' أشياء لازم تنحل قبل الإرسال.',`
     <div class="nprdy"><div class="npring" style="--p:${Math.round(ready/6*100)}"><b class="num">${ready}/6</b><span>خطوات</span></div><div class="col" style="gap:8px;flex:1;min-width:0">
-      ${miss.length?miss.map(([i,t,m])=>`<div class="npiss bad"><span>${I('warn',16)}</span><div style="flex:1"><b>${t}</b><span>${m.join('، ')}</span></div><button class="btn s sm" data-act="npGo" data-arg="${i}">روح لها</button></div>`).join(''):`<div class="npiss ok"><span>${I('check',16,'currentColor',2.5)}</span><div style="flex:1"><b>البيانات الإلزامية مكتملة</b><span>${n.editId?'تقدر تحفظ التعديلات.':n.role==='a'?'تقدر ترسله للإدارة.':'تقدر ترسله للمشرف.'}</span></div></div>`}
+      ${miss.length?miss.map(([i,t,m])=>`<div class="npiss bad"><span>${I('warn',16)}</span><div style="flex:1"><b>${t}</b><span>${m.join('، ')}</span></div><button class="btn s sm" data-act="npGo" data-arg="${i}">روح لها</button></div>`).join(''):`<div class="npiss ok"><span>${I('check',16,'currentColor',2.5)}</span><div style="flex:1"><b>البيانات الإلزامية مكتملة</b><span>${n.editId?'تقدر تحفظ التعديلات.':'تقدر تنشئه وتنشره.'}</span></div></div>`}
       ${W.length?`<b style="font-size:12.5px;color:var(--text2);margin-top:4px">اقتراحات (ما تمنع الإرسال)</b>`+W.map(([i,t,d])=>`<div class="npiss tip"><span>${I('help',16)}</span><div style="flex:1"><b>${t}</b><span>${d}</span></div><button class="btn g sm" data-act="npGo" data-arg="${i}">عدّل</button></div>`).join(''):''}
     </div></div>`)
   +npSec('book','الملخص','كل خطوة في كرت. اضغط عدّل وترجع لها، وبعدها كمّل للمراجعة.',`<div class="nprcs">
-    ${card(0,[['الاسم',esc(name)||'—'],['الرابط','<span style="direction:ltr;unicode-bidi:isolate">qimam.sa/programs/'+npSlug()+'</span>'],['التصنيف',n.track+' / '+n.cat+' · '+n.type],['يظهر في',n.role==='a'&&!n.editId?'تحددها الإدارة':pubs.join(' + ')||'—']])}
+    ${card(0,[['الاسم',esc(name)||'—'],['الرابط','<span style="direction:ltr;unicode-bidi:isolate">qimam.sa/programs/'+npSlug()+'</span>'],['التصنيف',n.track+' / '+n.cat+' · '+n.type],['يظهر في',pubs.join(' + ')||'—']])}
     ${card(1,[['التقديم',npDeliv(n)],['المدة',npFacts(n).map(f=>f[1]).slice(0,2).join(' · ')],['الجلسات',c.live?npH(+n.liveH)+' ساعة · الجلسة '+(npLensOk(n).map(xLenTxt).join(' أو ')||'—'):'ذاتي · '+n.accessDays+' يوم'],['الشهادة',n.cert==='بدون شهادة'?'بدون':n.cert+(acc.length?' · '+acc.map(a=>a[1]).join(' + '):'')]])}
     ${card(2,[['المخرجات',n.outcomes.length+' مخرجات'],['الفئة المستهدفة',n.audience.length+' فئات'],['المحاور',n.modules.length+' محاور · '+npH(c.total)+' ساعة'],['الشروط',(npAutoIn(n).length+n.reqIn.length)+' التحاق · '+(npAutoDur(n).length+n.reqDur.length)+' دراسة']])}
     ${card(3,[['التقييم',n.grade+': '+[['q','اختبارات'],['t','مهام'],['f','نهائي']].filter(([k])=>n.w[k]).map(([k,t])=>t+' '+n.w[k]+'٪').join(' + ')],['النجاح',n.pass+'٪'+(c.live?' · الحضور '+n.att+'٪':'')],['يبني المحتوى',n.owner],['المدربين',n.trainers.length+' معتمدين · '+(n.trainer||'—')+' في الصفحة']])}
-    ${n.role==='a'?card(4,[['السعر والدفع',n.editId?'تعدّلها الإدارة':'تحددها الإدارة'+(+n.sug?' · سعرك المقترح '+npSar(+n.sug):'')]]):card(4,[['السعر',P.map(([m,p])=>(P.length>1?m+' ':'')+npSar(npVat(p,n).tot)).join(' · ')+(n.vatIncl?'':' + ض')],['الدفع الكامل',+n.fullDisc?'خصم '+n.fullDisc+'٪':'بدون خصم'],['التقسيط',n.instOn?n.instCnt+' أقساط عبر قمم':'بدون'],['حجز المقعد',n.seatOn?npSar(+n.seatFee)+' · يكمّل قبل '+n.seatDays+' أيام':'بدون']])}
+    ${false?card(4,[['السعر والدفع',n.editId?'تعدّلها الإدارة':'تحددها الإدارة'+(+n.sug?' · سعرك المقترح '+npSar(+n.sug):'')]]):card(4,[['السعر',P.map(([m,p])=>(P.length>1?m+' ':'')+npSar(npVat(p,n).tot)).join(' · ')+(n.vatIncl?'':' + ض')],['الدفع الكامل',+n.fullDisc?'خصم '+n.fullDisc+'٪':'بدون خصم'],['التقسيط',n.instOn?n.instCnt+' أقساط عبر قمم':'بدون'],['حجز المقعد',n.seatOn?npSar(+n.seatFee)+' · يكمّل قبل '+n.seatDays+' أيام':'بدون']])}
     ${card(5,[['الأسئلة',npFaqAll(n).filter(f=>f[2]).length+' تلقائية + '+n.faqs.length+' مخصصة'],['آراء الطلاب',n.testiOn?n.testiCnt+' آراء · '+n.testiMin+' نجوم وفوق':'مخفية'],['واتساب',n.waOn?'ظاهر':'مطفي']])}
   </div>`)
   +(n.editId?npEditSec(n):0?npSec('send','حفظ التعديلات','التعديلات تنطبق على الدفعات الجديدة. الدفعات المفتوحة والجارية تبقى على جدولها وسعرها.',`<button class="opt" data-act="npTog" data-arg="confirm" aria-pressed="${!!n.confirm}">${npCk(n.confirm)}<div style="flex:1"><b style="font-size:14px">راجعت التعديلات</b><div class="muted" style="font-size:12px">لازم تأكد قبل الحفظ.</div></div></button>
-    <div class="npexplain"><span>${(()=>{const c=npEditDiff(n);return c.length?'بيتغير: '+c.join('، ')+'.':'ما غيّرت شي للحين.'})()}</span></div>`):n.role==='a'?npSendSup(n):npSec('send','الإرسال للموافقة','البرنامج ما ينشر مباشرة. يروح للمشرف الأكاديمي يوافق عليه أول.',`
-    ${npField({id:'np_note',label:'ملاحظة للمشرف',max:300,area:1,h:64,ph:'اختياري: أي شي تبي المشرف ينتبه له…'})}
-    <button class="opt" data-act="npTog" data-arg="confirm" aria-pressed="${!!n.confirm}">${npCk(n.confirm)}<div style="flex:1"><b style="font-size:14px">راجعت الأسعار والاعتماد وبيانات الصفحة</b><div class="muted" style="font-size:12px">لازم تأكد قبل الإرسال.</div></div></button>
-    <div class="npf"><div class="lbl">وش يصير بعد الإرسال</div><ol class="nptl">
-      <li><b>المشرف الأكاديمي يراجعه</b><span>يوافق أو يرجعه لك بملاحظات. يوصلك تنبيه بالحالتين.</span></li>
+    <div class="npexplain"><span>${(()=>{const c=npEditDiff(n);return c.length?'بيتغير: '+c.join('، ')+'.':'ما غيّرت شي للحين.'})()}</span></div>`):npSec('send','الحفظ والنشر','ينحفظ مباشرة بدون اعتماد، وتنحفظ منه أول نسخة تقدر ترجع لها. ويوصل '+(n.role==='a'?'م. عمر':'د. هند')+' إشعار للعلم.',`
+    ${npField({id:'np_note',label:'ملاحظة مع الإشعار',max:300,area:1,h:64,ph:'اختياري: تظهر مع الإشعار اللي يوصل '+(n.role==='a'?'م. عمر':'د. هند')+'…'})}
+    <button class="opt" data-act="npTog" data-arg="confirm" aria-pressed="${!!n.confirm}">${npCk(n.confirm)}<div style="flex:1"><b style="font-size:14px">راجعت الأسعار والاعتماد وبيانات الصفحة</b><div class="muted" style="font-size:12px">لازم تأكد قبل النشر.</div></div></button>
+    <div class="npf"><div class="lbl">وش يصير بعد الحفظ</div><ol class="nptl">
+      <li><b>ينحفظ مباشرة</b><span>بدون اعتماد. تنحفظ النسخة 1 في سجل البرنامج، ويوصل ${n.role==='a'?'م. عمر':'د. هند'} إشعار للعلم.</span></li>
       <li><b>${n.owner} يبني المحتوى</b><span>تنشأ ${n.modules.length} وحدات في منشئ المحتوى بأسماء المحاور.</span></li>
       <li><b>تفتح أول دفعة</b><span>تحدد التواريخ${npNeedsBranch(n)?' والفرع':''} والمقاعد من البرامج والدفعات.</span></li>
       <li><b>تنشر الصفحة</b><span>تطلع في ${pubs.join(' و')||'القنوات المختارة'} لما يكتمل المحتوى وتكون فيه دفعة مفتوحة.</span></li>
@@ -3602,7 +3602,7 @@ const XRQ=[
     facts:[['طريقة التقديم','عن بُعد + ذاتي'],['الساعات','18 ساعة مباشرة + 10 ذاتي'],['طول الجلسة','ساعة ونص (12 جلسة)'],['المستوى','فوق المتوسط (B2) فأعلى'],['الشهادة','شهادة إتمام · قمم + NELC']],
     outcomes:['يكتب مقال أكاديمي منظم بمراجع','يلخّص ويعيد صياغة بدون انتحال','يبني حجة مقنعة بالأدلة'],modules:[['بنية المقال الأكاديمي',6,3],['المصادر والتوثيق',6,4],['الحجة والنقد',6,3]],grade:{q:20,t:50,f:30,pass:65,att:80},trainers:['أ. سارة'],
     checks:[[true,'الساعات موزعة على المحاور بالضبط'],[true,'3 مخرجات تعلّم'],[true,'نسب التقييم مجموعها 100٪']],note:'لطلاب الماجستير والمبتعثين. أقترح السعر 1,600 ر.س بدون تقسيط لأنه قصير.'}}];
-const XRLOG=[['1 ديسمبر','د. هند','اعتمد','Writing Task 2 · وحدة جديدة','IELTS'],['28 نوفمبر','م. عمر','اعتمد تجاريًا','التحضير لاختبار STEP','السعر 1,200 ر.س'],['20 نوفمبر','د. هند','اعتمد أكاديميًا','التحضير لاختبار STEP','']];
+const XRLOG=[['1 ديسمبر','د. هند','اعتمد','Writing Task 2 · وحدة جديدة','IELTS'],['28 نوفمبر','م. عمر','حدّد السعر','التحضير لاختبار STEP','السعر 1,200 ر.س'],['20 نوفمبر','د. هند','أنشأ البرنامج','التحضير لاختبار STEP','']];
 const rqName=(x)=>x.kind==='prog'?(XPROG.find(p=>p[0]===x.pid)||[])[1]:XPMD(x.pid).code+' · '+x.t;
 const rqWait=(w)=>w===0?'اليوم':w===1?'أمس':w===2?'يومين':w+' أيام';
 const rqDays=(s)=>({'اليوم':0,'أمس':1,'يومين':2}[s]??(parseInt(s)||0));
@@ -3678,13 +3678,13 @@ const rqSupItems=()=>{const A=S.acs,b5=B5();
   .concat(rqGradeAll().filter(s=>!b5.gst[s.id]).map(s=>({id:'gr_'+s.id,kind:'grade',t:s.coh,sub:'كشف درجات · '+s.rows.length+' طلاب',by:s.by,wait:s.when,late:s.when.includes('يومين'),ref:s})))
   .sort((a,b)=>rqDays(b.wait)-rqDays(a.wait))};
 function aReview2(){const A=S.acs,f=A.rf||'الكل',q=(S.drafts.arvq||'').trim(),all=rqSupItems(),b5=B5();
-  const FK={'الدرجات':['grade'],'البرامج':['prog','back'],'التعديلات':['edit'],'المحتوى':['content']};
+  const FK={'الدرجات':['grade'],'المحتوى':['content']};
   const list=all.filter(i=>(f==='الكل'||(FK[f]||[]).includes(i.kind))&&(!q||(i.t+' '+i.sub+' '+i.by).toLowerCase().includes(q.toLowerCase())));
   const gDone=rqGradeAll().filter(s=>b5.gst[s.id]).map(s=>['اليوم','د. هند',b5.gst[s.id]==='ok'?'اعتمد الدرجات':'رجّع الدرجات',s.coh,s.by]);
   const done=gDone.concat(REV.filter(r=>A.reviewed[r.id]).map(r=>['اليوم','د. هند',A.reviewed[r.id]==='ok'?'اعتمد':'رجّعه بملاحظات',r.t,r.prog])).concat(XRLOG.filter(l=>l[1]==='د. هند'));
   const nProg=all.filter(i=>i.kind==='prog'||i.kind==='edit'||i.kind==='back').length,nCont=all.filter(i=>i.kind==='content').length,nGr=all.filter(i=>i.kind==='grade').length;
   const kpi=(v,t,sub,ic,arg,tone)=>`<button class="xkpi" data-act="rqF" data-arg="${arg}">${ibox(ic,tone+'50',tone,40)}<div><b class="num">${v}</b><span>${t}</span><small>${sub}</small></div></button>`;
-  const top=`<div class="xkpis">${kpi(all.length,'بانتظار قرارك',all.length?'أقدمها '+(all[0]||{}).wait:'كل الطلبات منجزة','check','الكل','blue')}${kpi(nGr,'كشوف درجات',nGr?'بانتظار الاعتماد للشهادات':'لا توجد كشوف معلقة','cert','الدرجات','ok')}${kpi(nProg,'برامج وتعديلات','بوابة الاعتماد الأكاديمي','book','البرامج','sky')}${kpi(nCont,'محتوى تعليمي','دروس واختبارات المدربين','task','المحتوى',nCont?'warn':'ok')}</div>
+  const top=`<div class="xkpis">${kpi(all.length,'بانتظار قرارك',all.length?'أقدمها '+(all[0]||{}).wait:'كل الطلبات منجزة','check','الكل','blue')}${kpi(nGr,'كشوف درجات',nGr?'بانتظار الاعتماد للشهادات':'لا توجد كشوف معلقة','cert','الدرجات','ok')}${kpi(nCont,'محتوى تعليمي','دروس واختبارات المدربين','task','المحتوى',nCont?'warn':'ok')}</div>
     <div class="xptool" style="margin-bottom:14px"><div class="chips">${['الكل','الدرجات','البرامج','التعديلات','المحتوى'].map(x=>`<button class="chip" data-act="rqF" data-arg="${x}" aria-pressed="${f===x}">${x} <span class="num">${x==='الكل'?all.length:all.filter(i=>(FK[x]||[]).includes(i.kind)).length}</span></button>`).join('')}</div><span class="sp"></span><div class="xpsearch">${I('search',16,'var(--faint)')}<input id="arvq" value="${esc(q)}" placeholder="ابحث عن برنامج أو دفعة أو مدرب…" aria-label="بحث"></div></div>`;
   const hist=`<section class="card" style="margin-top:16px"><div class="row" style="margin-bottom:8px"><b class="h3" style="flex:1">آخر قراراتك</b><button class="btn g sm" data-go="a-certs">${I('cert',14)}الشهادات المستحقة</button></div><div class="col">${done.slice(0,6).map(l=>`<div class="row" style="gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px"><span class="muted num" style="width:80px">${l[0]}</span>${pill(l[2],/رجّع|رفض/.test(l[2])?'warn':'ok',false)}<b style="flex:1">${l[3]}</b><span class="muted">${l[4]}</span></div>`).join('')}</div></section>`;
   const hBtn=`<button class="btn s sm" data-go="a-certs">${I('cert',15)}الشهادات</button><button class="btn s sm" data-go="a-eval">${I('task',15)}التقييم</button>`;
@@ -3723,7 +3723,7 @@ function xContent2(){const x=X(),tab=x.rt||'me',b=B3(),mine=rqMine(),site=XCONT.
   const kpi=(v,t,sub)=>`<div class="xpk"><b class="num">${v}</b><span>${t}</span>${sub?`<small>${sub}</small>`:''}</div>`,back=XRQ.filter(q=>q.st==='back').length;
   const pidOf=(name)=>{const p=XPROG.find(q=>q[0]===name||XPMD(q[0]).code===name||q[1].includes(name));return p?p[0]:null};
   const supAll=sup.map(q=>({t:rqName(q),k:q.kind==='prog'?'برنامج جديد':'تعديل برنامج',p:XPMD(q.pid).code,pid:q.pid,by:q.by,w:rqWait(q.wait),late:q.wait>=2,id:q.id})).concat(supC.map(r=>({t:r[0],k:r[2],p:r[1],pid:pidOf(r[1]),by:r[3],w:r[5],late:rqDays(r[5])>=2,c:r[0]})));
-  const T=[['me','عليك',mine.length+site.length],['sup','عند المشرف',supAll.length],['cnt','كل المحتوى'],['log','القرارات']];
+  const T=[['me','عليك',mine.length+site.length],['sup','محتوى المدربين',supAll.length],['cnt','كل المحتوى'],['log','القرارات']];
   let body='';
   if(tab==='me'){const items=mine.map(q=>({id:q.id,t:rqName(q),sub:q.gate==='co'?'بانتظار التسعير':'رجع من المشرف بملاحظات',w:rqWait(q.wait),warn:q.gate==='ac',ref:q})).concat(site.map(r=>({id:'c:'+r[0],t:r[0],sub:'صفحة · من '+r[3],w:r[5],row:r})));
     if(!items.length)body=`<div class="xpempty">${I('check',22,'var(--ok)')}<b>ما عليك شي</b><span>كل اللي يحتاج اعتمادك خلص.</span></div>`;
@@ -3737,9 +3737,9 @@ function xContent2(){const x=X(),tab=x.rt||'me',b=B3(),mine=rqMine(),site=XCONT.
     body=`<div class="chips" style="margin-bottom:12px">${['الكل','بانتظار مراجعة','رجع بملاحظات','منشور'].map(v=>`<button class="chip" data-act="ctF" data-arg="${v}" aria-pressed="${f===v}">${v}</button>`).join('')}</div>
     <div class="card" style="padding:0"><div class="tblw"><table class="tbl"><thead><tr><th>العنصر</th><th>البرنامج</th><th>النوع</th><th>من</th><th>المراجع</th><th>ينتظر</th><th>الحالة</th><th></th></tr></thead><tbody>${rows.map(r=>{const pid=pidOf(r[1]);return `<tr><td><b>${r[0]}</b></td><td>${pid?`<button class="btn g sm" data-act="xpOpen" data-arg="${pid}" style="padding:0;color:var(--blue)">${r[1]}</button>`:r[1]}</td><td class="muted">${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td class="num">${r[5]}</td><td>${pill(r[6],r[6]==='منشور'?'ok':r[6]==='رجع بملاحظات'?'n':'warn',false)}</td><td>${r[6]==='بانتظار مراجعة'?(r[4]==='م. عمر'?`<button class="btn p sm" data-act="ctApprove" data-arg="${r[0]}">اعتمد</button>`:b.reminded[r[0]]?pill('ذكّرناه','info',false):`<button class="btn s sm" data-act="ctRemind" data-arg="${r[0]}">ذكّر المراجع</button>`):''}</td></tr>`}).join('')}</tbody></table></div></div>`}
   if(tab==='log')body=`<section class="card"><b class="h3">آخر القرارات</b><div class="col" style="margin-top:8px">${XRLOG.map(l=>`<div class="row" style="gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px"><span class="muted num" style="width:80px">${l[0]}</span><b style="width:60px">${l[1]}</b>${pill(l[2],/رجّع|رفض/.test(l[2])?'warn':'ok',false)}<span style="flex:1">${l[3]}</span><span class="muted">${l[4]}</span></div>`).join('')}</div></section>`;
-  return xshell('x-content','المراجعة والاعتماد',`<div class="xpks" style="margin-bottom:14px">${kpi(mine.length+site.length,'عليك','تسعير وصفحات وملاحظات')}${kpi(supAll.length,'عند المشرف',supAll.filter(r=>r.late).length?supAll.filter(r=>r.late).length+' متأخرة':'كلها بالوقت')}${kpi(back,'رجعت بملاحظات','')}${kpi(XRLOG.length,'قرارات هالشهر','')}</div>
+  return xshell('x-content','المراجعة والاعتماد',`<div class="xpks" style="margin-bottom:14px">${kpi(mine.length+site.length,'عليك','صفحات الموقع')}${kpi(supAll.length,'محتوى المدربين',supAll.filter(r=>r.late).length?supAll.filter(r=>r.late).length+' متأخرة':'كلها بالوقت')}${kpi(back,'رجعت بملاحظات','')}${kpi(XRLOG.length,'قرارات هالشهر','')}</div>
     <div class="tabs xptabs" role="tablist" style="margin-bottom:14px">${T.map(([k,t,n])=>`<button role="tab" data-act="rqTab" data-arg="${k}" aria-selected="${tab===k}">${t}${n!=null?` <span class="num muted">${n}</span>`:''}</button>`).join('')}</div>${body}
-    <div class="card" style="margin-top:14px"><b class="h3">قاعدة الاعتماد</b><p class="muted" style="margin-top:4px">كل برنامج يمر على اعتمادين: أكاديمي من المشرف (الساعات والمحاور والتقييم والمدربين) وتجاري من الإدارة (السعر والدفع والظهور). اللي ينشئ البرنامج يوقّع جزئه، والثاني يراجع. المحتوى يعتمده المشرف، وصفحات الموقع والنادي يعتمدها مدير النظام.</p></div>`);}
+    <div class="card" style="margin-top:14px"><b class="h3">قاعدة الصلاحيات</b><p class="muted" style="margin-top:4px">المدير والمشرف الأكاديمي بنفس الصلاحية في البرامج والدفعات والمحتوى والأسعار، وأي تعديل منهم ينطبق مباشرة. بدل الاعتماد: كل حفظ يسوي نسخة تقدر ترجع لها، ويوصل الطرف الثاني إشعار للعلم. اللي يحتاج اعتماد هو محتوى المدربين واختباراتهم ودرجاتهم، ويعتمده المشرف أو المدير. الأدوار والاسترجاع والإعدادات للمدير بس.</p></div>`);}
 function xpfInput(el){const x=XRQ.find(q=>q.id===(X().rsel||(rqMine()[0]||{}).id)),f=x?xpfOf(x):null;if(!f)return;f[el.id.slice(4)]=Math.max(0,+el.value||0);render()}
 const rqNotesOf=(x)=>{const L=[];Object.keys(RQSEC).forEach((k,i)=>{const t=(S.drafts['rq_'+x.id+'_'+k]||'').trim();if(t)L.push([RQSEC[k],t,[1,2,3,3,4][i]])});const g=(S.drafts['rq_'+x.id]||'').trim();if(g)L.push(['',g,null]);return L};
 const rqClear=(x)=>{Object.keys(S.drafts).filter(k=>k.startsWith('rq_'+x.id)).forEach(k=>delete S.drafts[k])};
@@ -3836,7 +3836,7 @@ function npStep0(n){
       <div class="npf"><div class="lbl">نقطة التركيز</div><div class="seg">${['يمين','وسط','يسار'].map(x=>`<button data-act="npSet" data-arg="focus|${x}" aria-pressed="${n.focus===x}">${x}</button>`).join('')}</div><div class="hint">الجزء اللي يبقى ظاهر لما تتقص الصورة في البطاقة والجوال.</div></div>
       ${npField({id:'np_alt',label:'وصف الصورة',req:true,where:'قارئ الشاشة',ph:'مثال: طالب يذاكر على لابتوب مع سماعات',err:!npD('np_alt')?'مطلوب.':''})}`
     :`<div class="npdrop">${ibox('down','card','blue',46)}<div style="flex:1"><b style="font-size:14px">ارفع صورة الغلاف <span style="color:var(--err)">*</span></b><div class="muted" style="font-size:12.5px">JPG أو WebP · 1600×900 على الأقل · أقل من 3 MB. تتقص تلقائي للبطاقة والجوال.</div></div><button class="btn p sm" data-act="npImgUp">اختر صورة</button></div>`}`)
-  +(NP().role==='a'?npLocked('build','النشر والظهور','قنوات النشر والظهور تحددها الإدارة وقت التسعير.'):npSec('build','النشر والظهور','وين يطلع البرنامج بعد ما يعتمده المشرف وتنفتح أول دفعة.',`
+  +(false?npLocked('build','النشر والظهور','قنوات النشر والظهور تحددها الإدارة وقت التسعير.'):npSec('build','النشر والظهور','وين يطلع البرنامج بعد ما يكتمل محتواه وتنفتح أول دفعة.',`
     <div class="npf"><div class="lbl">قنوات النشر <span class="req">*</span></div><div class="col" style="gap:8px">${[['inst','موقع المعهد','للأفراد: يطلع في قائمة البرامج ويقدرون يسجلون ويدفعون.'],['comp','موقع الشركة','في صفحة المسار اللي اخترته، للتعريف بالبرنامج.'],['corp','متاح للجهات','يقدر مدير النظام يضيفه لعقود الجهات ويفتح لهم دفعة خاصة.']].map(([k,t,d])=>`<button class="opt" data-act="npPub" data-arg="${k}" aria-pressed="${!!n.pub[k]}">${npCk(n.pub[k])}<div style="flex:1"><b style="font-size:14px">${t}</b><div class="muted" style="font-size:12px">${d}</div></div></button>`).join('')}</div></div>
     <div class="npf"><div class="lbl">الظهور في القوائم</div><div class="seg">${['القوائم','رابط مباشر بس'].map(x=>`<button data-act="npSet" data-arg="vis|${x}" aria-pressed="${n.vis===x}">${x}</button>`).join('')}</div><div class="hint">${n.vis==='القوائم'?'يطلع في قوائم البرامج والبحث.':'ما يطلع في القوائم. يوصله اللي معه الرابط، مثل برنامج خاص بجهة.'}</div></div>
     <div class="npauto">${I('check',15,'var(--ok)',2.4)}<span>رابط الصفحة يتولد تلقائي: <b dir="ltr">qimam.sa/programs/${npSlug()}</b></span></div>
@@ -3965,7 +3965,7 @@ function npPreview(n){
 }
 
 function xNewProg(){
-  const n=NP(),st=n.step,name=npD('npn');if(n.role==='a'&&!n.editId){n.price=+n.sug||0;n.instOn=false;n.seatOn=false}
+  const n=NP(),st=n.step,name=npD('npn');
   const seg=(k,o)=>`<div class="seg" style="margin-top:6px;flex-wrap:wrap">${o.map(x=>`<button data-act="npSet" data-arg="${k}|${x}" aria-pressed="${String(n[k])===String(x)}">${x}</button>`).join('')}</div>`;
   const plain=(t,sub,inner,ic='task')=>npSec(ic,t,sub,`<div class="col" style="gap:18px">${inner}</div>`);
   let body='';
@@ -3973,7 +3973,7 @@ function xNewProg(){
   if(st===1)body=npStep1(n);
   if(st===2)body=npStep2(n);
   if(st===3)body=npStep3(n);
-  if(st===4)body=n.role==='a'?npStep4Sup(n):npStep4(n);
+  if(st===4)body=npStep4(n);
   if(st===5)body=npStep5(n);
   if(st===6)body=npStep6(n);
 
@@ -3995,8 +3995,8 @@ function xNewProg(){
     </div>
   </div>`;
 
-  const nav=`<nav class="npnav" aria-label="خطوات إنشاء البرنامج">${NPSTEPS.map(([t,d],i)=>{const m=npMissing(i),done=n.seen[i]&&!m.length&&i!==st,miss=n.seen[i]&&m.length&&i!==st;return `<button class="npst" data-act="npGo" data-arg="${i}" aria-current="${i===st}"><span class="npdot${done?' done':miss?' miss':''}">${done?I('check',14,'currentColor',2.6):miss?'!':i+1}</span><span style="min-width:0;flex:1"><span class="npt">${t}</span><span class="npdd">${miss?'ناقص: '+m[0]:(n.role==='a'&&i===4?'تعبّيها الإدارة':d)}</span></span></button>`}).join('')}</nav>`;
-  const bar=`<div class="npbar">${st?`<button class="btn s" data-act="npStep" data-arg="-1">رجوع</button>`:`<button class="btn g" data-go="${n.role==='a'?'a-progs':'x-programs'}">إلغاء</button>`}${curMiss.length?`<span class="pill warn" style="font-size:11.5px">باقي ${curMiss.length} في هذه الخطوة</span>`:`<span class="pill ok" style="font-size:11.5px">${I('check',12,'currentColor',2.6)}الخطوة مكتملة</span>`}<span class="sp"></span>${st<6?`<button class="btn p" data-act="npStep" data-arg="1">التالي: ${NPSTEPS[st+1][0]} ${I('next',16,'#fff',2)}</button>`:(n.editId?`<button class="btn p" data-act="npSave">${I('check',18,'#fff',2)}احفظ التعديلات</button>`:`<button class="btn p" data-act="npCreate">${I('check',18,'#fff',2)}${n.role==='a'?'أنشئ البرنامج وأرسله للإدارة':'أنشئ البرنامج وأرسله للمشرف'}</button>`)}</div>`;
+  const nav=`<nav class="npnav" aria-label="خطوات إنشاء البرنامج">${NPSTEPS.map(([t,d],i)=>{const m=npMissing(i),done=n.seen[i]&&!m.length&&i!==st,miss=n.seen[i]&&m.length&&i!==st;return `<button class="npst" data-act="npGo" data-arg="${i}" aria-current="${i===st}"><span class="npdot${done?' done':miss?' miss':''}">${done?I('check',14,'currentColor',2.6):miss?'!':i+1}</span><span style="min-width:0;flex:1"><span class="npt">${t}</span><span class="npdd">${miss?'ناقص: '+m[0]:d}</span></span></button>`}).join('')}</nav>`;
+  const bar=`<div class="npbar">${st?`<button class="btn s" data-act="npStep" data-arg="-1">رجوع</button>`:`<button class="btn g" data-go="${n.role==='a'?'a-progs':'x-programs'}">إلغاء</button>`}${curMiss.length?`<span class="pill warn" style="font-size:11.5px">باقي ${curMiss.length} في هذه الخطوة</span>`:`<span class="pill ok" style="font-size:11.5px">${I('check',12,'currentColor',2.6)}الخطوة مكتملة</span>`}<span class="sp"></span>${st<6?`<button class="btn p" data-act="npStep" data-arg="1">التالي: ${NPSTEPS[st+1][0]} ${I('next',16,'#fff',2)}</button>`:(n.editId?`<button class="btn p" data-act="npSave">${I('check',18,'#fff',2)}احفظ التعديلات</button>`:`<button class="btn p" data-act="npCreate">${I('check',18,'#fff',2)}أنشئ البرنامج وانشره</button>`)}</div>`;
   return (n.role==='a'?tshell.bind(null,'a-progs'):xshell.bind(null,'x-programs'))(n.editId?'تعديل: '+(XPROG.find(p=>p[0]===n.editId)||[])[1]:'إنشاء برنامج جديد',`${topBar}<div class="npw ${n.focusMode?'npfocus':''}">${nav}<div style="min-width:0">${body}${bar}</div>${n.focusMode?'':npPreview(n)}</div>`);
 }
 
@@ -4011,23 +4011,23 @@ function npInput(el){
 const NPACT={
   npSave:()=>{const n=NP(),id=n.editId,p=XPROG.find(x=>x[0]===id);if(!p)return;const miss=NPSTEPS.map((s,i)=>npMissing(i)).flat();if(miss.length){toast('باقي: '+miss[0]);return}if(!n.confirm){toast('أكّد إنك راجعت التعديلات أول');return}
     const C=npEditDiff(n);if(!C.length){toast('ما فيه تغييرات');return}
-    const SUP=n.role==='a',who=SUP?'د. هند':'م. عمر',g=XGATE[id]||{ac:'ok'},AD=npAcDiff(n),hold=!SUP&&g.ac==='ok'&&AD.D.length>0;
+    const SUP=n.role==='a',who=SUP?'د. هند':'م. عمر',g=XGATE[id]||{ac:'ok'},AD=npAcDiff(n),hold=false;
     if(hold&&!npD('np_why')){toast('اكتب سبب التعديل للمشرف');return}
     const m=XPMD(id),ex=XPEXD(id),pc=PCS()[id]=PCS()[id]||{units:[],les:{},assign:{},usets:{},lsets:{}},done=hold?C.filter(c=>!npIsAc(c)):C;
     p[1]=esc(npD('npn'));pc.desc=npD('npd');
-    if(!SUP){m.price=npVat(+n.price,n).tot;ex.inst=n.instOn?+n.instCnt:0;ex.seat=n.seatOn?+n.seatFee:0;m.ch=['inst','comp','corp'].filter(k=>n.pub[k])}
+    if(1){m.price=npVat(+n.price,n).tot;ex.inst=n.instOn?+n.instCnt:0;ex.seat=n.seatOn?+n.seatFee:0;m.ch=['inst','comp','corp'].filter(k=>n.pub[k])}
     if(!hold){if(npMK(npModes(n))!==npMK(p[3]))p[3]=npModes(n);const secs=npNeedsBranch(n)?Object.keys(n.branches).filter(k=>n.branches[k]).map(k=>k.replace('فرع ','')):['الطلاب','الطالبات'];
       if(XPDEF[id])Object.assign(XPDEF[id],{h:npHasLive(n)?+n.liveH:0,lens:npLensOk(n).length?npLensOk(n):XPDEF[id].lens,tr:n.trainers.slice(),lang:n.lang,secs});
       else Object.assign(pc,{liveH:npHasLive(n)?+n.liveH:0,slens:npLensOk(n),trainers:n.trainers.slice(),lang:n.lang,secs});
       pc.units=n.modules.map(x=>x.t);pc.selfH=+n.selfH;pc.grade=Object.assign({pass:n.pass,att:n.att},n.w)}
     else{XRQ.unshift({id:'qe'+XRQ.length,kind:'edit',pid:id,t:AD.D.map(d=>d[0]).join('، '),gate:'ac',by:'م. عمر',wait:0,st:'open',why:esc(npD('np_why')),diff:AD.D,apply:AD.A});
       (XPLOG[id]=XPLOG[id]||[]).unshift([xFd(TODAY),who,'أرسل للمشرف تعديل: '+AD.D.map(d=>d[0]).join('، ')]);XRLOG.unshift([xFd(TODAY),who,'أرسل تعديل للمشرف',p[1],AD.D.length+' بنود'])}
-    if(done.length){(XPLOG[id]=XPLOG[id]||[]).unshift([xFd(TODAY),who,'عدّل: '+done.join('، ')]);audit(who,'عدّل برنامج "'+p[1]+'": '+done.join('، '))}
+    if(done.length){(XPLOG[id]=XPLOG[id]||[]).unshift([xFd(TODAY),who,'عدّل: '+done.join('، ')]);audit(who,'عدّل برنامج "'+p[1]+'": '+done.join('، '));v33Ver(id,who,'عدّل: '+done.join('، '));v33Notify(SUP?'x':'a',who+' عدّل "'+p[1]+'": '+done.join('، '),SUP?'x-programs':'a-progs')}
     const open=xCohRows().filter(r=>r.pid===id&&!r.self&&['التسجيل مفتوح','ممتلئة','جارية'].includes(r.st)).length;
     const rb=XRQ.find(q=>q.pid===id&&q.st==='back'&&q.kind==='prog'&&q.gate===(SUP?'co':'ac'));if(rb){rb.st='open';rb.wait=0;rb.notes=null;XGATE[id][rb.gate]='wait';XRLOG.unshift([xFd(TODAY),who,'عدّله وأرسله مرة ثانية',p[1],''])}
     XRQ.filter(q=>q.pid===id&&q.kind==='prog'&&q.st==='open').forEach(q=>q.snap=npSnap(n));
     npClearNP();if(SUP)go('a-progs');else{const x=X();x.pid=id;x.ptab='ov';go('x-prog')}window.scrollTo(0,0);
-    toast(hold?(done.length?'انحفظ: '+done.join('، ')+'. ':'')+'التعديل الأكاديمي راح للمشرف يعتمده':'انحفظت التعديلات'+(SUP?' وانطبقت مباشرة':'')+(rb?' ورجع البرنامج '+(SUP?'للإدارة':'للمشرف'):'')+(open?'. الـ'+open+' دفعات المفتوحة باقية على جدولها وسعرها':''))},
+    toast(hold?(done.length?'انحفظ: '+done.join('، ')+'. ':'')+'التعديل الأكاديمي راح للمشرف يعتمده':'انحفظت التعديلات وانطبقت مباشرة. وصل '+(SUP?'م. عمر':'د. هند')+' إشعار'+(rb?' ورجع البرنامج '+(SUP?'للإدارة':'للمشرف'):'')+(open?'. الـ'+open+' دفعات المفتوحة باقية على جدولها وسعرها':''))},
   npFocus:()=>{NP().focusMode=!NP().focusMode;render()},
   npLen:(L)=>{const n=NP(),v=+L,i=n.slens.indexOf(v);if(i>=0)n.slens.splice(i,1);else n.slens.push(v);render()},
   npTrQ:(t)=>{const n=NP(),i=n.trainers.indexOf(t);if(i>=0){n.trainers.splice(i,1);if(n.trainer===t)n.trainer=n.trainers[0]||''}else{n.trainers.push(t);if(!n.trainer)n.trainer=t}render()},
@@ -4067,10 +4067,10 @@ const NPACT={
   npSaveDraft:()=>{audit(NP().role==='a'?'د. هند':'م. عمر','حفظ مسودة برنامج "'+(esc(npD('npn'))||'بدون اسم')+'"');toast('انحفظت المسودة. تلقاها في البرامج والدفعات')},
   npCreate:()=>{const n=NP(),miss=NPSTEPS.map((s,i)=>npMissing(i)).flat();if(miss.length){toast('باقي: '+miss[0]);return}if(!n.confirm){toast('أكّد إنك راجعت الأسعار والاعتماد أول');return}
     const name=npD('npn'),id='np'+XPROG.length,mods=npModes(n),units=n.modules.map(m=>m.t),slug=npSlug();
-    XPROG.push([id,esc(name),n.type,mods,0,0,'يبنى محتواه']);XCOH[id]=[];PCS()[id]={units,les:{},assign:{},usets:{},lsets:{},liveH:npHasLive(n)?+n.liveH:0,slens:npLensOk(n),trainers:n.trainers.slice(),lang:n.lang,secs:npNeedsBranch(n)?Object.keys(n.branches).filter(k=>n.branches[k]).map(k=>k.replace('فرع ','')):['الطلاب','الطالبات'],nsess:npHasLive(n)?Math.round(n.liveH*60/(npLensOk(n)[0]||90)):0,slen:(npLensOk(n)[0]||90)+' د',selfH:n.selfH,hours:npCalc(n).total,plan:npModPlan(n).map((p,i)=>({unit:i,from:p.from,to:p.to})),grade:Object.assign({pass:n.pass,att:n.att},n.w),prices:npPrices(n).map(([m,p])=>[m,npVat(p,n).tot]),fullDisc:+n.fullDisc,inst:n.instOn?{cnt:n.instCnt}:null,faqs:npFaqAll(n).map(f=>[f[0],f[1]]),testi:n.testiOn?{min:n.testiMin,cnt:n.testiCnt}:null,wa:n.waOn?npWaTxt(n):null,seat:n.seatOn?{fee:+n.seatFee,days:+n.seatDays}:null};NPSLUGS.push(slug);if(n.role==='a'){npCreateSup(n,id,esc(name));return}XGATE[id]={ac:'wait',co:'ok',src:'admin'};XRQ.unshift({id:'qn'+XRQ.length,kind:'prog',pid:id,gate:'ac',by:'م. عمر',wait:0,st:'open',snap:npSnap(n)});
-    audit('م. عمر','أنشأ برنامج "'+esc(name)+'" وأرسله للمشرف الأكاديمي (qimam.sa/programs/'+slug+' · '+units.length+' محاور)'+(npD('np_note')?': '+esc(npD('np_note')):''));
+    XPROG.push([id,esc(name),n.type,mods,0,0,'يبنى محتواه']);XCOH[id]=[];PCS()[id]={units,les:{},assign:{},usets:{},lsets:{},liveH:npHasLive(n)?+n.liveH:0,slens:npLensOk(n),trainers:n.trainers.slice(),lang:n.lang,secs:npNeedsBranch(n)?Object.keys(n.branches).filter(k=>n.branches[k]).map(k=>k.replace('فرع ','')):['الطلاب','الطالبات'],nsess:npHasLive(n)?Math.round(n.liveH*60/(npLensOk(n)[0]||90)):0,slen:(npLensOk(n)[0]||90)+' د',selfH:n.selfH,hours:npCalc(n).total,plan:npModPlan(n).map((p,i)=>({unit:i,from:p.from,to:p.to})),grade:Object.assign({pass:n.pass,att:n.att},n.w),prices:npPrices(n).map(([m,p])=>[m,npVat(p,n).tot]),fullDisc:+n.fullDisc,inst:n.instOn?{cnt:n.instCnt}:null,faqs:npFaqAll(n).map(f=>[f[0],f[1]]),testi:n.testiOn?{min:n.testiMin,cnt:n.testiCnt}:null,wa:n.waOn?npWaTxt(n):null,seat:n.seatOn?{fee:+n.seatFee,days:+n.seatDays}:null};NPSLUGS.push(slug);const ME=n.role==='a'?'د. هند':'م. عمر';XGATE[id]={ac:'ok',co:'ok',src:n.role==='a'?'sup':'admin'};(XPLOG[id]=XPLOG[id]||[]).unshift([xFd(TODAY),ME,'أنشأ البرنامج']);v33Ver(id,ME,'أنشأ البرنامج');v33Notify(n.role==='a'?'x':'a',ME+' أنشأ برنامج "'+esc(name)+'"'+(npD('np_note')?' · '+esc(npD('np_note')):''),n.role==='a'?'x-programs':'a-progs');
+    audit(ME,'أنشأ برنامج "'+esc(name)+'" (qimam.sa/programs/'+slug+' · '+units.length+' محاور)'+(npD('np_note')?': '+esc(npD('np_note')):''));
     S.np=null;Object.keys(S.drafts).filter(k=>/^np/.test(k)).forEach(k=>delete S.drafts[k]);
-    go('x-programs');toast('انرسل البرنامج للمشرف الأكاديمي. بعد موافقته يوصل '+n.owner+' تنبيه يبدأ يبني المحتوى')}
+    go(n.role==='a'?'a-progs':'x-programs');window.scrollTo(0,0);toast('انحفظ البرنامج. '+n.owner+' يقدر يبدأ يبني المحتوى الحين، ووصل '+(n.role==='a'?'م. عمر':'د. هند')+' إشعار')}
 };
 
 const B4ACT={
@@ -5121,7 +5121,7 @@ function npSendSup(n){
       <li><b>${n.owner} يبدأ يبني المحتوى الحين</b><span>${n.modules.length} وحدات بأسماء المحاور، بدون ما ينتظر التسعير.</span></li>
       <li><b>تفتح أول دفعة وتنشر الصفحة</b><span>بعد التسعير واكتمال المحتوى.</span></li>
     </ol></div>`)}
-function npEditSec(n){const SUP=n.role==='a',C=npEditDiff(n),AD=npAcDiff(n),g=XGATE[n.editId]||{ac:'ok'},hold=!SUP&&g.ac==='ok'&&AD.D.length>0,now=hold?C.filter(c=>!npIsAc(c)):C;
+function npEditSec(n){const SUP=n.role==='a',C=npEditDiff(n),AD=npAcDiff(n),g=XGATE[n.editId]||{ac:'ok'},hold=false,now=hold?C.filter(c=>!npIsAc(c)):C;
   const ck=`<button class="opt" data-act="npTog" data-arg="confirm" aria-pressed="${!!n.confirm}">${npCk(n.confirm)}<div style="flex:1"><b style="font-size:14px">راجعت التعديلات</b><div class="muted" style="font-size:12px">لازم تأكد قبل الحفظ.</div></div></button>`;
   if(!C.length)return npSec('send','حفظ التعديلات','ما غيّرت شي للحين.',ck);
   const sub=SUP?'أنت المشرف: تعديلاتك الأكاديمية تنطبق مباشرة بدون مراجعة ثانية.':hold?'البرنامج معتمد أكاديميًا، فأي تعديل على الساعات والمحاور والمدربين يروح للمشرف يعتمده.':'التعديلات تنطبق على الدفعات الجديدة.';
@@ -5139,7 +5139,7 @@ const apInfo=(p)=>{const id=p[0],g=XGATE[id]||{ac:'ok',co:'ok'},q=XRQ.find(r=>r.
 function aProgs(){const A=S.acs,f=A.apf||'الكل',q=(S.drafts.apq||'').trim(),R=xCohRows(),L=XPROG.map(p=>[p,apInfo(p)]);
   const match=(p)=>!q||(p[1]+' '+XPMD(p[0]).code+' '+XPMD(p[0]).cat).toLowerCase().includes(q.toLowerCase());
   const list=L.filter(([p,i])=>(f==='الكل'||(f==='تحتاجك'&&i.need)||(f==='أنشأتها'&&i.mine)||(f===xStage(p)))&&match(p));
-  const gp=(i)=>{const g=i.g,ac=g.ac==='ok'?pill('أكاديمي ✓','ok',false):g.ac==='back'?pill('أكاديمي: رجع لم. عمر','warn',false):pill('أكاديمي: عندك','info',false),co=g.co==='ok'?pill('تجاري ✓','ok',false):g.co==='back'?pill('تجاري: رجع لك','warn',false):pill('تجاري: عند الإدارة','n',false);return `<div class="row" style="gap:4px;flex-wrap:wrap;margin-top:6px">${ac}${co}</div>`};
+  const gp=(i)=>'';
   const btn=(p,i)=>{const st=xStage(p);if(i.acq)return `<button class="btn p sm" data-act="openRev" data-arg="${i.acq.id}">راجعه</button>`;if(i.e.length)return `<button class="btn p sm" data-act="openRev" data-arg="${i.e[0].id}">راجع التعديل</button>`;if(i.cob)return `<button class="btn p sm" data-act="openRev" data-arg="${i.cob.id}">شوف ملاحظات الإدارة</button>`;
     return `<button class="btn s sm" data-act="apEdit" data-arg="${i.id}">${I('edit',14)}عدّل</button>${st!=='بانتظار المراجعة'&&st!=='موقوف'&&st!=='مؤرشف'?`<button class="btn g sm" data-act="apBuild" data-arg="${i.id}">المحتوى</button>`:''}${st==='منشور'?`<button class="btn g sm" data-act="apCoh" data-arg="${i.id}">${I('plus',13)}دفعة</button>`:''}<button class="btn g sm" data-act="apDup" data-arg="${i.id}">نسخ</button>`};
   const kpi=(v,t,sub,c)=>`<div class="xpk"${c?` style="border-color:${c}"`:''}><b class="num">${v}</b><span>${t}</span>${sub?`<small>${sub}</small>`:''}</div>`,need=L.filter(([,i])=>i.need).length;
@@ -5178,6 +5178,22 @@ Object.assign(XPACT,{
 Object.assign(AROUTES,{'a-progs':aProgs,'a-coh':()=>xCoh(true),'a-newcoh':()=>{if(!X().nc||X().nc.role!=='a'){X().nc=null;NC().role='a'}return xNewCoh()},'a-newprog':()=>{if(!S.np||S.np.role!=='a'){npClearNP();NP().role='a'}return xNewProg()}});
 Object.assign(XROUTES,{'x-newprog':()=>{if(S.np&&S.np.role==='a')npClearNP();return xNewProg()}});
 ANAV.push(['a-progs','البرامج','task']);SGROUPS.a[2][1].unshift('a-progs');
+
+
+/* ---------- v33: D14 equal power for admin + supervisor, versions & FYI notifications ---------- */
+XRQ.length=0;Object.keys(XGATE).forEach(k=>{XGATE[k].ac='ok';XGATE[k].co='ok'});
+const XVER={ielts:[{n:3,d:'24 نوفمبر',w:'م. عمر',t:'رفع سعر الحضوري إلى 2,800 ر.س للدفعات الجديدة',snap:null},{n:2,d:'10 نوفمبر',w:'م. عمر',t:'أضاف البرنامج لعقود الجهات',snap:null},{n:1,d:'1 أكتوبر',w:'د. هند',t:'أنشأ البرنامج',snap:null}]};
+function v33Snap(id){const p=XPROG.find(x=>x[0]===id);if(!p)return null;const m=XPMD(id),pc=PCS()[id]||{};return {name:p[1],modes:(p[3]||[]).slice(),price:m.price,ch:(m.ch||[]).slice(),desc:pc.desc||'',units:(pc.units||[]).slice()}}
+function v33Ver(id,who,t){const L=XVER[id]=XVER[id]||[];L.unshift({n:(L[0]?L[0].n:0)+1,d:xFd(TODAY),w:who,t:t,snap:v33Snap(id)})}
+function v33Notify(to,txt,go){const L=NFS[to];if(!L)return;L.unshift(['v'+Date.now(),'edit',txt,'الحين',go])}
+function v33VerSec(id){const L=XVER[id]||[];if(!L.length)return '';
+  return `<section class="card" style="margin-bottom:12px"><div class="row" style="gap:8px;align-items:center"><b class="h3" style="flex:1">النسخ</b><span class="muted" style="font-size:12px">كل حفظ يسوي نسخة. المدير والمشرف بنفس الصلاحية، وأي واحد يقدر يرجّع.</span></div>
+  <div class="col" style="gap:0;margin-top:6px">${L.map((v,i)=>`<div class="row" style="gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:center"><b class="num" style="width:64px">النسخة ${v.n}</b><span class="muted num" style="width:84px;font-size:12px">${v.d}</span><b style="width:64px;font-size:13px">${v.w}</b><span style="flex:1;font-size:13px">${v.t}</span>${i===0?pill('الحالية','ok',false):`<button class="btn g sm" data-act="v33Restore" data-arg="${id}|${v.n}">رجّع لهذي النسخة</button>`}</div>`).join('')}</div></section>`}
+Object.assign(XPACT,{v33Restore:(arg)=>{const [id,n]=arg.split('|'),L=XVER[id]||[],v=L.find(x=>x.n===+n),p=XPROG.find(x=>x[0]===id);if(!v||!p)return;
+  const SUPR=(location.hash||'').includes('a-'),who=SUPR?'د. هند':'م. عمر';
+  if(v.snap){p[1]=v.snap.name;p[3]=v.snap.modes.slice();const m=XPMD(id);m.price=v.snap.price;m.ch=v.snap.ch.slice();const pc=PCS()[id]=PCS()[id]||{units:[],les:{},assign:{},usets:{},lsets:{}};pc.desc=v.snap.desc;pc.units=v.snap.units.slice()}
+  v33Ver(id,who,'رجّع للنسخة '+n);(XPLOG[id]=XPLOG[id]||[]).unshift([xFd(TODAY),who,'رجّع للنسخة '+n]);audit(who,'رجّع برنامج "'+p[1]+'" للنسخة '+n);
+  v33Notify(SUPR?'x':'a',who+' رجّع "'+p[1]+'" للنسخة '+n,SUPR?'x-programs':'a-progs');toast('رجع البرنامج للنسخة '+n+' وانحفظت كنسخة جديدة');render()}});
 
 render();
 })();
