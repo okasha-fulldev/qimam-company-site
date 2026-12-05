@@ -1079,7 +1079,7 @@ function rolePop(rk){
   return `<div class="rpop" role="menu">${ROLES.map(([k,t,,ic])=>`<button data-act="role" data-arg="${k}" aria-current="${k===rkFull}">${I(ic,16)}<span style="flex:1;text-align:right">${t}</span>${SOONR(k)?'<span class="muted" style="font-size:11.5px">قريبًا</span>':''}${k===rkFull?I('check',14,'var(--blue)',2.5):''}</button>`).join('')}<div class="hr" style="margin:4px 0"></div><button data-go="roles">${I('swap',16)}شاشة اختيار الأدوار</button></div>`;
 }
 function sideInner(rk,groups,cur,cnt,me,dark,mob){
-  const isAct=(r)=>cur===r||(cur==='t-cohort'&&r==='t-cohorts')||(cur==='t-live'&&r==='t-sessions')||(cur==='a-csess'&&r==='a-cohorts')||(cur==='x-contract'&&r==='x-orgs')||(cur==='x-newprog'&&r==='x-programs')||(cur==='a-newprog'&&r==='a-progs');
+  const isAct=(r)=>cur===r||(cur==='t-cohort'&&r==='t-cohorts')||(cur==='t-live'&&r==='t-sessions')||(cur==='a-csess'&&r==='a-cohorts')||(cur==='x-contract'&&r==='x-orgs')||(cur==='x-newprog'&&r==='x-programs')||(cur==='a-newprog'&&r==='a-progs')||(cur==='a-review'&&r==='a-builder');
   const brand=dark?'قمم · الإدارة':'منصة قمم';
   return `<div class="shead"><button class="logo" data-go="${groups[0][1][0][0]}" title="${brand}">${logo}<span>${brand}</span></button>
     ${mob?`<button class="scolbtn" data-act="mobNav" aria-label="إغلاق القائمة">${I('x',19)}</button>`:`<button class="scolbtn" data-act="sideCol" aria-label="${S.sideCol?'توسيع القائمة':'طي القائمة'}" title="${S.sideCol?'توسيع القائمة':'طي القائمة'}">${I('panel',18)}</button>`}</div>
@@ -1095,7 +1095,7 @@ function sideInner(rk,groups,cur,cnt,me,dark,mob){
 function tshell(cur,title,inner,actions=''){
   const left=MARK.length-T().marked.length,qleft=QS.length-T().answered.length;
   const A=cur.startsWith('a-'),CL=cur.startsWith('c-'),OR=cur.startsWith('o-'),SU=cur.startsWith('s-'),rk=SU?'s':OR?'o':A?'a':CL?'c':'t',NV=A?ANAV:CL?CNAV:OR?ONAV:SU?SNAV:TNAV,me=SU?['أ. ريان','الدعم الفني','ر']:OR?['أ. ماجد','مسؤول الجهة · شركة المثال','م']:A?['د. هند','المشرف الأكاديمي','ه']:CL?['أ. منى','مدير النادي والمحتوى','م']:['أ. سارة','المدرب','س'];
-  const cnt=SU?{'s-tickets':TK.filter(t=>S.sp.st[t.id]!=='محلولة').length}:OR?{}:CL?{'c-members':CREQ.filter(r=>!S.cl.req[r[0]]).length}:A?{'a-review':rqSupItems().length}:{'t-marking':left,'t-questions':qleft};
+  const cnt=SU?{'s-tickets':TK.filter(t=>S.sp.st[t.id]!=='محلولة').length}:OR?{}:CL?{'c-members':CREQ.filter(r=>!S.cl.req[r[0]]).length}:A?{'a-builder':v35Pend(),'a-grades':v35GPend()}:{'t-marking':left,'t-questions':qleft,'t-content':v35Back()};
   const groups=groupNav(rk,NV),[acc,accbg]=RACC[rk];
   const short=(t)=>t.replace('أسئلة الذاتي','الأسئلة').replace('الأسئلة والتحديات','إنشاء').replace('لوحة الجهة','اللوحة').replace('سجّل موظفين','تسجيل').replace('العقد والفواتير','العقد').replace('حالة المنصة','الحالة').replace('المراجعة والاعتماد','المراجعة');
   return `<div class="staff ${S.sideCol?'colside':''}" style="--acc:${acc};--accbg:${accbg}">
@@ -1911,7 +1911,7 @@ const audit=(who,what)=>{X().log.unshift(['الحين',who,what])};
 function xshell(cur,title,inner,actions=''){
   const groups=XNAV.map(([g,,items])=>[g,items]);
   const me=['م. عمر','مدير النظام','ع'];
-  const cnt={'x-money':PAY.filter(r=>r[5]==='طلب استرداد'&&!(r[0]==='p5'&&(X().refund==='done'||X().refund==='no'))).length,'x-content':xMeCount()};
+  const cnt={'x-money':PAY.filter(r=>r[5]==='طلب استرداد'&&!(r[0]==='p5'&&(X().refund==='done'||X().refund==='no'))).length,'x-builder':v35Pend()};
   return `<div class="staff dc ${S.sideCol?'colside':''}">
   <aside class="side" aria-label="القائمة">${sideInner('x',groups,cur,cnt,me,true,false)}</aside>
   <div style="min-width:0">
@@ -2183,15 +2183,15 @@ function bSummary(bk){
   if(t==='quiz')return `${d.kind||'اختبار'} · ${d.n||10} أسئلة · ${d.time||'20 د'} · نجاح ${d.pass||60}٪`;
   return '';
 }
-function builder(role){
-  const b=B(),U=BP().units,les=curLes(),edit=canEdit(role,b.u),pid=BPID(),P0=BP();
+function builder(role){const RA=role==='a'||role==='x',R0=RA?'a':role;
+  const b=B(),U=BP().units,les=curLes(),edit=canEdit(R0,b.u),pid=BPID(),P0=BP();
   const missing=les.blocks.filter(x=>!x[2]),readyCnt=les.blocks.length-missing.length;
-  const route=role==='a'?'a-builder':'t-content';
-  if(!U.length)return tshell(route,'منشئ المحتوى',progBar(role)+emptyProg(role));
+  const route=RA?'a-builder':'t-content';
+  if(!U.length)return v35Shell(role)('المحتوى',progBar(R0)+emptyProg(R0));
   const totalLes=U.reduce((a,_,i)=>a+(P0.les[i]||[]).length,0);
   const pubLes=U.reduce((a,_,i)=>a+(P0.les[i]||[]).filter((_,j)=>(b.les[(pid==='ielts'?'':pid+':')+i+'-'+j]||{}).st==='منشور').length,0);
   const progPct=totalLes?Math.round(pubLes/totalLes*100):0;
-  const sendLabel=role==='a'?'انشر للطلاب':'أرسل للمراجعة';
+  const sendLabel=RA?'انشر للطلاب':'أرسل للمراجعة';
   const canSend=edit&&les.st!=='منشور'&&les.st!=='بانتظار المراجعة'&&!missing.length&&les.blocks.length>0;
   const stDot=(st)=>st==='منشور'?'ok':st==='رجع بملاحظات'?'warn':st==='بانتظار المراجعة'?'info':'n';
   const curName=(P0.les[b.u]||[])[b.l]||'درس جديد';
@@ -2199,9 +2199,9 @@ function builder(role){
 
   const topBar=`<div class="cbar">
     <div class="row wrapx" style="gap:10px">
-      <div class="chips" style="flex:1">${Object.keys(PCS()).filter(id=>role==='a'||Object.values(PCS()[id].assign).includes(ME)).map(id=>`<button class="chip" data-act="bdProg" data-arg="${id}" aria-pressed="${pid===id}">${PSHORT(id)}</button>`).join('')}</div>
+      <div class="chips" style="flex:1">${Object.keys(PCS()).filter(id=>RA||Object.values(PCS()[id].assign).includes(ME)).map(id=>`<button class="chip" data-act="bdProg" data-arg="${id}" aria-pressed="${pid===id}">${PSHORT(id)}</button>`).join('')}</div>
       ${finalPill()}
-      ${role==='a'?`<button class="btn s sm" data-go="a-assign">${I('users',15)}توزيع المحتوى</button>`:''}
+      ${RA?`<button class="btn s sm" data-go="a-assign">${I('users',15)}توزيع المحتوى</button>`:''}
       <button class="btn s sm" data-act="libOpen">${I('read',15)}مكتبة الملفات</button>
       <button class="btn s sm" data-act="bdPreview" ${les.blocks.length?'':'disabled'}>${I('play',15)}معاينة كطالب</button>
       ${edit&&les.st!=='منشور'&&les.st!=='بانتظار المراجعة'?`<button class="btn p sm" data-act="bdSend" data-arg="${role}" ${canSend?'':'disabled'}>${I('check',15,'#fff',2.5)}${sendLabel}</button>`:''}
@@ -2211,7 +2211,7 @@ function builder(role){
       <div class="bar" style="width:140px;height:7px"><span style="width:${progPct}%"></span></div>
       <b class="num" style="color:var(--blue)">${progPct}٪</b>
       <span class="sp"></span>
-      <span class="muted">${role==='a'?'محتوى المشرف يُنشر مباشرة مع حفظ نسخة':'تعدّل الوحدات المسندة لك وترسلها للمشرف'}</span>
+      <span class="muted">${RA?'اللي تكتبه ينشر مباشرة مع حفظ نسخة':'تعدّل الوحدات المسندة لك وترسلها للمشرف'}</span>
     </div>
   </div>`;
 
@@ -2221,7 +2221,7 @@ function builder(role){
       <span class="pill n num">${U.length} وحدات</span>
     </div>
     ${U.map((u,i)=>{
-      const open=b.u===i,ls=P0.les[i]||[],who=P0.assign[i],ce=canEdit(role,i);
+      const open=b.u===i,ls=P0.les[i]||[],who=P0.assign[i],ce=canEdit(R0,i);
       const uPub=ls.filter((_,j)=>(b.les[(pid==='ielts'?'':pid+':')+i+'-'+j]||{}).st==='منشور').length;
       return `<div class="cunit ${open?'open':''}">
         <button class="cuhd" data-act="bdU" data-arg="${i}">
@@ -2238,7 +2238,7 @@ function builder(role){
         }).join('')}${ce?`<button class="btn g sm" data-act="bdAddLesson" style="justify-content:flex-start;font-size:12.5px;margin-top:2px">${I('plus',14)}درس جديد</button>`:''}</div>`:''}
       </div>`;
     }).join('')}
-    ${role==='a'?`<button class="btn s sm full" data-act="bdAddUnit" style="margin-top:6px;border-style:dashed">${I('plus',14)}إضافة وحدة جديدة</button>`:''}
+    ${RA?`<button class="btn s sm full" data-act="bdAddUnit" style="margin-top:6px;border-style:dashed">${I('plus',14)}إضافة وحدة جديدة</button>`:''}
   </aside>`;
 
   const blocks=les.blocks.map((bk,i)=>{
@@ -2259,7 +2259,7 @@ function builder(role){
   }).join('');
 
   const canvas=`<div class="stack" style="gap:14px">
-    ${les.note?`<div class="alert warn">${I('msg',20,'var(--warn)')}<div><b>ملاحظات المراجعة</b><span>${les.note}</span></div></div>`:''}
+    ${RA&&les.st==='بانتظار المراجعة'?v35RevBar(les):''}${les.note?`<div class="alert warn">${I('msg',20,'var(--warn)')}<div><b>ملاحظات المراجعة</b><span>${les.note}</span></div></div>`:''}
     ${!edit?`<div class="alert info">${I('lock',20,'var(--blue)')}<div><b>للقراءة فقط</b><span>هذه الوحدة غير مسندة لك. الوحدات المسندة لك: ${Object.keys(P0.assign).filter(k=>P0.assign[k]===ME).map(k=>+k+1).join(' و')||'لا يوجد'}.</span></div></div>`:''}
     <div class="clhd">
       <div class="row wrapx" style="gap:8px">
@@ -2287,16 +2287,16 @@ function builder(role){
       <button style="flex:1" data-act="bdItab" data-arg="unit" aria-pressed="${itab==='unit'}">الوحدة والنسخ</button>
     </div>
     ${itab==='les'?`
-      ${lessonSets(role,edit)}
-      ${edit&&les.st!=='منشور'&&les.st!=='بانتظار المراجعة'&&missing.length?`<div class="alert warn" style="padding:12px">${I('warn',18,'var(--warn)')}<div><b>قبل ${role==='a'?'النشر':'الإرسال'} أكمل:</b>${missing.map(x=>`<span style="display:block">• ${BMISS[x[0]]}</span>`).join('')}</div></div>`:''}
-      ${les.st==='بانتظار المراجعة'?`<div class="alert info" style="padding:12px">${I('clock',18,'var(--blue)')}<div><b>بانتظار مراجعة ${role==='a'?'مشرف ثاني':'د. هند'}</b><span>لا يمكن التعديل حتى يعود.</span></div></div>`:''}
+      ${lessonSets(R0,edit)}
+      ${edit&&les.st!=='منشور'&&les.st!=='بانتظار المراجعة'&&missing.length?`<div class="alert warn" style="padding:12px">${I('warn',18,'var(--warn)')}<div><b>قبل ${RA?'النشر':'الإرسال'} أكمل:</b>${missing.map(x=>`<span style="display:block">• ${BMISS[x[0]]}</span>`).join('')}</div></div>`:''}
+      ${les.st==='بانتظار المراجعة'?`<div class="alert info" style="padding:12px">${I('clock',18,'var(--blue)')}<div><b>${RA?'ينتظر مراجعتك':'بانتظار مراجعة المشرف'}</b><span>${RA?'اعتمده أو رجّعه من الشريط فوق. وتقدر تعدّل عليه قبل ما تعتمد.':'لا يمكن التعديل حتى يعود.'}</span></div></div>`:''}
     `:`
-      ${unitSets(role)||`<div class="muted" style="font-size:13px">إعدادات فتح الوحدة وتوزيعها تظهر للمشرف الأكاديمي.</div>`}
+      ${unitSets(R0)||`<div class="muted" style="font-size:13px">إعدادات فتح الوحدة وتوزيعها تظهر للمشرف الأكاديمي.</div>`}
       ${verCard()||`<div class="card" style="background:var(--bg);box-shadow:none"><b class="h3">سجل النسخ</b><p class="muted" style="margin-top:4px;font-size:12.5px">تُحفظ نسخة تلقائياً عند كل نشر لتتمكن من الرجوع إليها.</p></div>`}
     `}
   </aside>`;
 
-  return tshell(route,'منشئ المحتوى',`${topBar}<div class="cstudio">${tree}${canvas}${inspector}</div>
+  return v35Shell(role)('المحتوى',`${v35Crumb(role)}${topBar}<div class="cstudio">${tree}${canvas}${inspector}</div>
     ${b.preview?`<div class="scrim" data-act="bdPreview"></div><aside class="drawer" role="dialog" aria-label="معاينة"><div class="row"><b class="h2" style="flex:1">معاينة كطالب</b><button class="iconbtn" data-act="bdPreview" aria-label="إغلاق">${I('x',20)}</button></div>
       <div class="dark"><span class="kick">${U[b.u]}</span><b class="en" style="display:block;text-align:right;font-size:20px">${curName}</b><span class="muted">${Math.max(4,les.blocks.length*3)} دقيقة · ${les.blocks.length} أنشطة</span></div>
       ${les.blocks.map((bk,i)=>actView(bk,i,'pv')).join('')}<p class="muted">المعاينة لا تحسب تقدماً للطالب.</p></aside>`:''}`);
@@ -2312,9 +2312,9 @@ const BDACT={
   bdMv:(v)=>{const[i,d]=v.split(',').map(Number),a=curLes().blocks;[a[i],a[i+d]]=[a[i+d],a[i]];render()},
   bdDel:(v)=>{curLes().blocks.splice(+v,1);render()},
   bdPreview:()=>{B().preview=!B().preview;render()},
-  bdSend:(v)=>{const l=curLes(),b=B(),name=(BP().les[b.u]||[])[b.l]||'درس جديد';if(v==='a'){l.st='منشور';l.note='';l.edited=false;l.bnotes={};const k=(l.ver||[]).length+1;(l.ver=l.ver||[]).unshift(['النسخة '+k,'منشور · اليوم','د. هند'+(l.scope?' · '+l.scope:'')]);audit('د. هند','نشر "'+name+'" مباشرة');toast('انتشر للطلاب مباشرة. محتوى المشرف ما يحتاج مراجعة ثانية');render();return}l.st='بانتظار المراجعة';l.note='';
+  bdSend:(v)=>{const l=curLes(),b=B(),name=(BP().les[b.u]||[])[b.l]||'درس جديد';if(v==='a'||v==='x'){const WHO=v==='x'?'م. عمر':'د. هند';l.st='منشور';l.note='';l.edited=false;l.bnotes={};const k=(l.ver||[]).length+1;(l.ver=l.ver||[]).unshift(['النسخة '+k,'منشور · اليوم',WHO+(l.scope?' · '+l.scope:'')]);audit(WHO,'نشر "'+name+'" مباشرة');toast('انتشر للطلاب مباشرة وانحفظت نسخة');render();return}l.st='بانتظار المراجعة';l.note='';l.by=ME;v33Notify('a',ME+' أرسلت "'+name+'" للمراجعة','a-builder');v33Notify('x',ME+' أرسلت "'+name+'" للمراجعة','x-builder');
     REV.unshift({id:'n'+Date.now(),t:name,kind:'درس · '+l.blocks.length+' أنشطة',prog:PSHORT(BPID()),by:v==='a'?'د. هند':'أ. سارة',wait:'الحين',outline:l.blocks.map(x=>x[1]),checks:[[true,'كل نشاط مكتمل'],[true,'المدة '+Math.max(4,l.blocks.length*3)+' د']]});
-    toast(v==='a'?'انرسل لمشرف ثاني يراجعه':'انرسل للمشرف الأكاديمي، ويطلع عنده في المراجعة')}
+    toast('انرسل للمراجعة. يطلع للمشرف والمدير في شجرة المحتوى');render()}
 };
 
 /* ---------- question bank (trainer) ---------- */
@@ -5209,6 +5209,192 @@ function v34Dash(sh,cur,title,links){
 Object.assign(XROUTES,{'x-today':()=>v34Dash(xshell,'x-today','نظرة عامة',[['x-programs','البرامج والدفعات','book'],['x-content','المراجعة','check'],['x-live','الجلسات المباشرة','live'],['x-money','المدفوعات','money']])});
 Object.assign(TROUTES,{'t-today':()=>v34Dash(tshell,'t-today','اليوم',[['t-cohorts','دفعاتي','users'],['t-sessions','الجلسات','cal'],['t-marking','التصحيح','edit'],['t-content','المحتوى','book']])});
 Object.assign(AROUTES,{'a-today':()=>v34Dash(tshell,'a-today','اليوم',[['a-progs','البرامج','task'],['a-cohorts','الدفعات','users'],['a-review','المراجعة','check'],['a-grades','الدرجات','task']])});
+
+
+/* ---------- v35: one content page — tree like the current system, review built in ---------- */
+const V35=()=>{if(!S.v35){S.v35={view:'progs',open:{3:true,4:true},f:'الكل',mode:'full',cust:null,ret:false,
+  sum:{ielts:{0:{t:'ملخص الوحدة الأولى',ty:'نص شرح',st:'منشور'},1:{t:'ملخص Listening',ty:'ملف PDF',st:'منشور'},3:{t:'ملخص Writing Task 2',ty:'نص شرح',st:'منشور'}},biz:{0:{t:'ملخص Introductions',ty:'نص شرح',st:'منشور'}}},
+  quiz:{ielts:{0:{t:'اختبار قصير · الوحدة 1',q:8,st:'منشور'},3:{t:'اختبار قصير · Writing Task 2',q:6,st:'منشور'},4:{t:'اختبار قصير · Writing Task 1',q:5,st:'بانتظار المراجعة',by:'أ. سارة'}},biz:{1:{t:'اختبار قصير · Meetings',q:6,st:'بانتظار المراجعة',by:'أ. نوف'}}},
+  cfg:{ielts:{3:{rel:'مع جلستها',col:'#00638C'},4:{rel:'مع جلستها',col:'#B45309'}}}};
+  const b=B();B4();
+  if((PCS().ielts.les[3]||[]).length>1&&!b.les['3-1'])b.les['3-1']={st:'بانتظار المراجعة',by:'أ. سارة',blocks:[['video','Discussion essay walkthrough',true],['read','Model answer: city vs. countryside',true],['mcq','Spot the thesis · 4 أسئلة',true]]};
+  if((PCS().ielts.les[4]||[]).length>2&&!b.les['4-2'])b.les['4-2']={st:'بانتظار المراجعة',by:'أ. سارة',blocks:[['video','Comparing two lines',true],['write','Write a comparison paragraph',true]]};
+  if((PCS().biz.les[1]||[]).length>1&&!b.les['biz:1-1'])b.les['biz:1-1']={st:'بانتظار المراجعة',by:'أ. نوف',blocks:[['video','Agreeing politely',true],['speak','Role-play: disagree in a meeting',true]]};
+}return S.v35};
+const v35K=(pid,i,j)=>(pid==='ielts'?'':pid+':')+i+'-'+j;
+const v35St=(pid,i,j)=>(B().les[v35K(pid,i,j)]||{}).st||'مسودة';
+const v35RA=(role)=>role==='a'||role==='x';
+const v35Can=(role,pid,i)=>v35RA(role)||(PCS()[pid].assign||{})[i]===ME;
+const v35Who=()=>(location.hash||'').startsWith('#x-')?'م. عمر':'د. هند';
+const v35Tone=(st)=>st==='منشور'?'ok':st==='رجع بملاحظات'?'warn':st==='بانتظار المراجعة'?'info':'n';
+const v35Lbl=(st,RA)=>st==='بانتظار المراجعة'?(RA?'ينتظر مراجعتك':'بانتظار المراجعة'):st;
+function v35PendP(pid){V35();const P=PCS()[pid],v=S.v35;let n=0;(P.units||[]).forEach((_,i)=>{(P.les[i]||[]).forEach((_,j)=>{if(v35St(pid,i,j)==='بانتظار المراجعة')n++});const q=(v.quiz[pid]||{})[i];if(q&&q.st==='بانتظار المراجعة')n++});return n}
+function v35Pend(){return Object.keys(PCS()).reduce((a,id)=>a+v35PendP(id),0)}
+function v35Back(){V35();let n=0;Object.keys(PCS()).forEach(pid=>{const P=PCS()[pid];(P.units||[]).forEach((_,i)=>{if((P.assign||{})[i]!==ME)return;(P.les[i]||[]).forEach((_,j)=>{if(v35St(pid,i,j)==='رجع بملاحظات')n++})})});return n}
+function v35GPend(){try{return rqGradeAll().filter(x=>!B5().gst[x.id]).length}catch(e){return 0}}
+function v35Shell(role){return role==='x'?xshell.bind(null,'x-builder'):tshell.bind(null,role==='a'?'a-builder':'t-content')}
+function v35Final(pid){const b=B();for(const k of Object.keys(b.les)){const own=pid==='ielts'?!k.includes(':'):k.startsWith(pid+':');if(!own)continue;const bk=(b.les[k].blocks||[]).find(x=>x[3]&&x[3].kind==='الاختبار النهائي');if(bk){const m=k.replace(pid+':','').split('-');return {t:bk[1],u:+m[0],l:+m[1],st:b.les[k].st}}}return null}
+
+/* level 1: programs (like the current "الدورات" list) */
+function v35Progs(role){const ids=Object.keys(PCS()).filter(id=>v35RA(role)||Object.values(PCS()[id].assign||{}).includes(ME)),RA=v35RA(role);
+  const rows=ids.map((id,n)=>{const P=PCS()[id],U=P.units||[],tot=U.reduce((a,_,i)=>a+(P.les[i]||[]).length,0),pub=U.reduce((a,_,i)=>a+(P.les[i]||[]).filter((_,j)=>v35St(id,i,j)==='منشور').length,0),pct=tot?Math.round(pub/tot*100):0,pd=v35PendP(id),mine=Object.keys(P.assign||{}).filter(k=>P.assign[k]===ME).length;
+    return `<button class="ct-prow" data-act="v35P" data-arg="${id}"><span class="ct-ord num">${n+1}</span>
+      <div style="min-width:0;text-align:right"><b style="display:block">${PMETA(id)[1]}</b><span class="muted" style="font-size:12px">${PSHORT(id)} · ${(PMETA(id)[3]||[]).join(' · ')||'—'}</span></div>
+      <span class="num">${U.length} وحدات</span><span class="num">${tot} درس</span>
+      <div class="col" style="gap:3px"><div class="bar" style="height:6px"><span style="width:${pct}%"></span></div><span class="muted num" style="font-size:11px">${pct}٪ منشور</span></div>
+      <span>${RA&&pd?pill(pd+' تنتظر مراجعتك','info',false):!RA&&mine?pill(mine+' وحدات لك','n',false):''}</span>
+      <span class="ct-go">افتح الشجرة ${I('prev',14)}</span></button>`}).join('');
+  return v35Shell(role)('المحتوى',`<p class="muted" style="margin:-4px 0 14px">${RA?'اختر البرنامج، بعدها تدخل على شجرة محتواه: الوحدات، ثم الدروس والملخص والاختبار القصير، ثم الاختبار النهائي. المراجعة داخل نفس الشجرة.':'هنا البرامج اللي لك فيها وحدات. افتح البرنامج وكمّل وحداتك، وأرسلها للمراجعة من نفس المكان.'}</p>
+    <section class="card" style="padding:0"><div class="ct-phd"><span>#</span><span>البرنامج</span><span>الوحدات</span><span>الدروس</span><span>النشر</span><span>الحالة</span><span></span></div>${rows||'<p class="muted" style="padding:20px">ما فيه برامج.</p>'}</section>`)}
+
+/* level 2: the tree */
+function v35Tree(role){const v=V35(),pid=BPID(),P=PCS()[pid],U=P.units||[],RA=v35RA(role),q=(S.drafts.v35q||'').trim().toLowerCase(),f=v.f,cfg=v.cfg[pid]=v.cfg[pid]||{};
+  const tot=U.reduce((a,_,i)=>a+(P.les[i]||[]).length,0),pub=U.reduce((a,_,i)=>a+(P.les[i]||[]).filter((_,j)=>v35St(pid,i,j)==='منشور').length,0),pd=v35PendP(pid),pct=tot?Math.round(pub/tot*100):0;
+  const backN=U.reduce((a,_,i)=>a+(P.les[i]||[]).filter((_,j)=>v35St(pid,i,j)==='رجع بملاحظات').length,0);
+  const lesOk=(i,j,name)=>{const st=v35St(pid,i,j);if(q&&!name.toLowerCase().includes(q))return false;if(f==='تحتاج مراجعة')return st==='بانتظار المراجعة';if(f==='رجع بملاحظات')return st==='رجع بملاحظات';if(f==='مسودات')return st==='مسودة';if(f==='وحداتي')return (P.assign||{})[i]===ME;return true};
+  const quizOk=(i)=>{const z=(v.quiz[pid]||{})[i];if(f==='تحتاج مراجعة')return !!(z&&z.st==='بانتظار المراجعة');if(f==='وحداتي')return (P.assign||{})[i]===ME;return f==='الكل'&&!q};
+  const chips=[['الكل',0],...(RA?[['تحتاج مراجعة',pd]]:[['وحداتي',Object.keys(P.assign||{}).filter(k=>P.assign[k]===ME).length]]),['رجع بملاحظات',backN],['مسودات',null]];
+  const kpi=(t,val,sub,tone)=>`<div class="ct-kpi"><span class="muted">${t}</span><b class="num" style="color:var(--${tone||'navy'})">${val}</b>${sub?`<small class="muted">${sub}</small>`:''}</div>`;
+  const head=`<section class="card ct-head"><div class="row wrapx" style="gap:6px">${(PMETA(pid)[3]||[]).map(m=>pill(m,'n',false)).join('')}<span class="sp"></span><button class="btn g sm" data-act="v35Home">${I('next',14)}كل البرامج</button></div>
+    <h2 class="h2" style="margin-top:8px">${PMETA(pid)[1]}</h2>
+    <div class="ct-kpis">${kpi('عدد الوحدات',U.length)}${kpi('إجمالي الدروس',tot)}${kpi('منشور',pct+'٪',pub+' من '+tot,'blue')}${kpi(RA?'تنتظر مراجعتك':'رجعت لك بملاحظات',RA?pd:v35Back(),RA?'دروس واختبارات من المدربين':'',RA&&pd?'sky600':'navy')}</div></section>`;
+  const tools=`<div class="row wrapx ct-tools"><input class="inp" id="v35q" placeholder="ابحث عن درس…" value="${esc(S.drafts.v35q||'')}" style="max-width:220px">
+    <div class="chips">${chips.map(([c,n])=>`<button class="chip" data-act="v35F" data-arg="${c}" aria-pressed="${f===c}">${c}${n?` <span class="num">${n}</span>`:''}</button>`).join('')}</div><span class="sp"></span>
+    <div class="seg"><button data-act="v35M" data-arg="full" aria-pressed="${v.mode==='full'}">مفصّل</button><button data-act="v35M" data-arg="compact" aria-pressed="${v.mode==='compact'}">مختصر</button></div>
+    <button class="btn g sm" data-act="v35All" data-arg="1">افتح الكل</button><button class="btn g sm" data-act="v35All" data-arg="0">سكّر الكل</button></div>`;
+  const units=U.map((u,i)=>{const ls=(P.les[i]||[]).map((n,j)=>[n,j]).filter(([n,j])=>lesOk(i,j,n)),c=cfg[i]||{},can=v35Can(role,pid,i),who=(P.assign||{})[i],sm=(v.sum[pid]||{})[i],qz=(v.quiz[pid]||{})[i],all=(P.les[i]||[]).length;
+    if(f!=='الكل'||q){if(!ls.length&&!quizOk(i))return ''}
+    const upub=(P.les[i]||[]).filter((_,j)=>v35St(pid,i,j)==='منشور').length,upd=(P.les[i]||[]).filter((_,j)=>v35St(pid,i,j)==='بانتظار المراجعة').length+(qz&&qz.st==='بانتظار المراجعة'?1:0);
+    const open=!!v.open[i]||(f!=='الكل'||!!q);
+    const lrow=([n,j])=>{const st=v35St(pid,i,j),L=B().les[v35K(pid,i,j)]||{},bl=L.blocks||[],ty=bl[0]?BTYPES[bl[0][0]][0]:'فارغ',pend=st==='بانتظار المراجعة';
+      return `<div class="ct-les ${pend&&RA?'pend':''}">${can?`<span class="ct-grip" title="رتّب بالأسهم">${I('drag',15)}</span>`:''}<span class="ct-lnum num">${j+1}</span>
+        <div style="flex:1;min-width:0"><b class="en" style="display:block;text-align:right;font-size:14px">${n}</b>${v.mode==='full'?`<div class="ct-meta"><span>النوع: ${ty}</span><span>المدة: ~${Math.max(4,bl.length*3)} د</span><span>الأنشطة: ${bl.length}</span>${L.by&&pend?`<span>من ${L.by}</span>`:''}</div>`:''}</div>
+        ${pill(v35Lbl(st,RA),v35Tone(st),false)}
+        ${can&&v.mode==='full'?`<div class="col" style="gap:2px"><button class="mv" style="width:22px;height:20px" data-act="v35LMv" data-arg="${i}|${j}|-1" ${j===0?'disabled':''} aria-label="فوق">${I('up',11)}</button><button class="mv" style="width:22px;height:20px" data-act="v35LMv" data-arg="${i}|${j}|1" ${j===all-1?'disabled':''} aria-label="تحت">${I('chev',11)}</button></div>`:''}
+        <button class="btn ${pend&&RA?'p':'s'} sm" data-act="v35Open" data-arg="${i}|${j}">${pend&&RA?'راجع':can?'افتح الدرس':'عرض'}</button></div>`};
+    const step=(cls,ic,t,no,inner)=>`<div class="ct-step ${cls}"><span class="ct-mark"><i></i></span><div style="flex:1;min-width:0"><div class="ct-shd"><b>${I(ic,15)}${t}</b><span class="ct-sno">الخطوة ${no}</span></div>${inner}</div></div>`;
+    const empty=(ic,t,act,lbl)=>`<div class="ct-empty">${I(ic,20,'var(--faint)')}<span>${t}</span>${can&&act?`<button class="btn s sm" data-act="${act}" data-arg="${i}">${I('plus',13)}${lbl}</button>`:''}</div>`;
+    const s1=ls.length?`<div class="col" style="gap:8px">${ls.map(lrow).join('')}</div>`:empty('read','ما فيه دروس في هذي الوحدة.','v35AddL','أضف أول درس');
+    const s2=sm?`<div class="ct-box sum"><div style="flex:1"><b>${sm.t}</b><div class="muted" style="font-size:12px">النوع: ${sm.ty}</div></div>${pill(sm.st,v35Tone(sm.st),false)}${can?`<button class="btn s sm" data-act="v35Sum" data-arg="${i}">${I('edit',13)}تعديل</button>`:''}</div>`:empty('read','ما انضاف ملخص لهذي الوحدة.','v35Sum','أضف ملخص الوحدة');
+    const qp=qz&&qz.st==='بانتظار المراجعة';
+    const s3=qz?`<div class="ct-box quiz ${qp&&RA?'pend':''}"><div style="flex:1"><b>${qz.t}</b><div class="muted" style="font-size:12px">${qz.q} أسئلة${qz.by&&qp?' · من '+qz.by:''}</div></div>${pill(v35Lbl(qz.st,RA),v35Tone(qz.st),false)}
+      ${qp&&RA?`<button class="btn p sm" data-act="v35QOk" data-arg="${i}">${I('check',13,'#fff',2.5)}اعتمد</button><button class="btn s sm" data-act="v35QRet" data-arg="${i}">رجّع</button>`:can?`<button class="btn s sm" data-act="v35Quiz" data-arg="${i}">تعديل الاختبار والأسئلة</button>`:''}</div>`:empty('task','ما فيه اختبار قصير لهذي الوحدة.','v35Quiz','أضف اختبار قصير');
+    const body=open?(v.mode==='compact'?`<div class="ct-body"><div class="col" style="gap:6px">${ls.map(lrow).join('')||'<span class="muted">ما فيه دروس.</span>'}</div></div>`:
+      `<div class="ct-body"><span class="ct-track"></span>${step('s1','read','الدروس التعليمية','الأولى',s1)}${c.sum===false?'':step('s2','read','ملخص الوحدة','الثانية',s2)}${c.quiz===false?'':step('s3','task','الاختبار القصير للوحدة','الثالثة',s3)}</div>`):'';
+    return `<div class="ct-unit ${can?'':'ro'}" style="--ucol:${c.col||'var(--blue)'}"><div class="ct-uhd">
+      <button class="ct-tog" data-act="v35Tog" data-arg="${i}" aria-label="${open?'سكّر':'افتح'}">${I(open?'up':'chev',15)}</button>
+      ${RA?`<div class="col" style="gap:2px"><button class="mv" style="width:20px;height:18px" data-act="v35UMv" data-arg="${i}|-1" ${i===0?'disabled':''} aria-label="فوق">${I('up',10)}</button><button class="mv" style="width:20px;height:18px" data-act="v35UMv" data-arg="${i}|1" ${i===U.length-1?'disabled':''} aria-label="تحت">${I('chev',10)}</button></div>`:''}
+      <span class="ct-unum num">${can?i+1:I('lock',13)}</span>
+      <div style="flex:1;min-width:0"><b class="en" style="display:block;text-align:right;font-size:15px">${u}</b>
+        <div class="ct-meta"><span>${all} دروس</span><span>${sm?'فيه ملخص':'بدون ملخص'}</span><span>${qz?'فيه اختبار':'بدون اختبار'}</span><span>المدرب: ${who||'المشرف'}</span><span>تفتح: ${c.rel||'مفتوحة'}</span></div>
+        <div class="row" style="gap:6px;margin-top:6px"><div class="bar" style="width:120px;height:5px"><span style="width:${all?Math.round(upub/all*100):0}%"></span></div><span class="muted num" style="font-size:11px">${upub}/${all} منشور</span>${RA&&upd?pill(upd+' تنتظر مراجعتك','info',false):''}</div></div>
+      ${can?`<button class="btn p sm" data-act="v35AddL" data-arg="${i}">${I('plus',13,'#fff')}إضافة درس</button><button class="btn s sm" data-act="v35Cust" data-arg="${i}">${I('tool',13)}تخصيص</button>`:pill('للقراءة','n',false)}
+    </div>${body}</div>`}).join('');
+  const fin=v35Final(pid);
+  const finCard=`<section class="card ct-final"><div class="row wrapx" style="gap:10px">${ibox('cert','warn50','warn',40)}<div style="flex:1"><b class="h3">الاختبار النهائي للبرنامج</b><div class="muted" style="font-size:12.5px">${fin?fin.t+' · '+fin.st:'ما انضاف اختبار نهائي.'} ${RA?'':'· يكتبه المشرف أو المدير'}</div></div>
+    ${fin?`<button class="btn s sm" data-act="v35Open" data-arg="${fin.u}|${fin.l}">${RA?'تعديل الاختبار النهائي':'عرض'}</button>`:RA?`<button class="btn p sm" data-act="v35Fin">${I('plus',13,'#fff')}إضافة اختبار نهائي</button>`:''}</div></section>`;
+  const panel=`<section class="card ct-panel"><div class="row wrapx" style="gap:10px"><div style="flex:1"><b class="h3">شجرة محتوى البرنامج</b><div class="muted" style="font-size:12.5px">البرنامج ← الوحدة ← (الدروس + ملخص الوحدة + اختبار قصير) ← الاختبار النهائي</div></div>
+    ${RA?`<button class="btn p sm" data-act="v35AddU">${I('plus',14,'#fff')}إضافة وحدة جديدة</button>`:''}</div>
+    <div class="col" style="gap:14px;margin-top:14px">${units||`<div class="ct-empty">${I('search',20,'var(--faint)')}<span>ما فيه نتائج لهذا الفلتر.</span></div>`}</div></section>`;
+  return v35Shell(role)('المحتوى',`<div class="ct-crumb"><button data-act="v35Home">المحتوى</button><span>‹</span><b>${PMETA(pid)[1]}</b></div>${head}${tools}${panel}${finCard}${v35CustDrawer(role)}`)}
+
+function v35CustDrawer(role){const v=V35();if(v.cust==null)return '';const pid=BPID(),i=v.cust,c=(v.cfg[pid]=v.cfg[pid]||{})[i]=(v.cfg[pid][i]||{}),RA=v35RA(role),P=PCS()[pid];
+  const tg=(k,t,sub)=>`<button class="opt" data-act="v35CSet" data-arg="${k}|${c[k]===false?'on':'off'}" aria-pressed="${c[k]!==false}">${npCk(c[k]!==false)}<div style="flex:1"><b style="font-size:14px">${t}</b><div class="muted" style="font-size:12px">${sub}</div></div></button>`;
+  return `<div class="scrim" data-act="v35CustX"></div><aside class="drawer" role="dialog" aria-label="تخصيص الوحدة"><div class="row"><b class="h2" style="flex:1">تخصيص الوحدة ${i+1}</b><button class="iconbtn" data-act="v35CustX" aria-label="إغلاق">${I('x',20)}</button></div>
+    <p class="en muted" style="text-align:right">${P.units[i]}</p>
+    <div class="npf"><div class="lbl">خطوات الوحدة</div>${tg('sum','ملخص الوحدة','الخطوة الثانية في الشجرة')}${tg('quiz','اختبار قصير','الخطوة الثالثة. لو المدرب كتبه يروح للمراجعة')}</div>
+    <div class="npf"><div class="lbl">متى تفتح للطالب</div><div class="seg">${['مفتوحة','مع جلستها','بعد الوحدة السابقة'].map(x=>`<button data-act="v35CSet" data-arg="rel|${x}" aria-pressed="${(c.rel||'مفتوحة')===x}">${x}</button>`).join('')}</div></div>
+    <div class="npf"><div class="lbl">لون الوحدة في الشجرة</div><div class="row" style="gap:8px">${['#00638C','#00B5F1','#15803D','#B45309','#5B3296','#C0261D'].map(x=>`<button class="ct-sw" style="background:${x}" data-act="v35CSet" data-arg="col|${x}" aria-pressed="${(c.col||'#00638C')===x}" aria-label="لون"></button>`).join('')}</div></div>
+    ${RA?`<div class="npf"><div class="lbl">المدرب المسؤول عن الوحدة</div><div class="chips">${['المشرف','أ. سارة','أ. نوف','أ. خالد','أ. منيرة'].map(x=>`<button class="chip" data-act="v35CSet" data-arg="who|${x}" aria-pressed="${((P.assign||{})[i]||'المشرف')===x}">${x}</button>`).join('')}</div><div class="hint">المدرب يعدّل وحدته بس، ويرسلها للمراجعة.</div></div>`:''}
+    <button class="btn p full" data-act="v35CustX">تم</button></aside>`}
+
+/* level 3: review bar on top of the lesson studio */
+function v35RevBar(les){const v=V35();return `<div class="ct-rev"><div class="row wrapx" style="gap:10px">${ibox('check','sky50','blue',38)}<div style="flex:1;min-width:0"><b>ينتظر مراجعتك</b><div class="muted" style="font-size:12.5px">أرسله ${les.by||'المدرب'}. تقدر تعدّل على الأنشطة تحت قبل ما تعتمد، والملاحظات تظهر للمدرب على النشاط نفسه.</div></div>
+  <button class="btn p" data-act="v35Ap">${I('check',16,'#fff',2.5)}اعتمد وانشر</button><button class="btn s" data-act="v35RetT">رجّع بملاحظات</button></div>
+  ${v.ret?`<div class="row" style="gap:8px;margin-top:10px;align-items:flex-end"><div style="flex:1">${npField({id:'v35note',label:'ملاحظتك للمدرب',max:300,area:1,h:60,ph:'وش يحتاج يتعدل؟'})}</div><button class="btn p" data-act="v35Ret">أرسل الملاحظات</button></div>`:''}</div>`}
+function v35Crumb(role){const pid=BPID(),b=B(),P=PCS()[pid];return `<div class="ct-crumb"><button data-act="v35Home">المحتوى</button><span>‹</span><button data-act="v35BackT">${PMETA(pid)[1]}</button><span>‹</span><span class="en">الوحدة ${b.u+1}: ${(P.units||[])[b.u]||''}</span><span>‹</span><b class="en">${(P.les[b.u]||[])[b.l]||'درس جديد'}</b><span class="sp"></span><button class="btn g sm" data-act="v35BackT">${I('next',14)}ارجع للشجرة</button></div>`}
+function v35Page(role){const v=V35();if(v.role!==role){v.role=role;v.view='progs'}if(v.view==='lesson')return builder(role)+blockEditor(v35RA(role)?'a':role)+mediaLib();if(v.view==='tree'&&PCS()[BPID()])return v35Tree(role);return v35Progs(role)}
+
+/* reviews next to their source: cohort page + cohort sessions */
+function v35Inj(h,ban){return ban?h.replace('<main class="sbody">','<main class="sbody">'+ban):h}
+function v35CohBan(isSup){try{const r=xCohOf();if(!r)return '';const m=XPMD(r.pid),G=rqGradeAll().filter(x=>!B5().gst[x.id]&&x.coh.includes(r.name)&&x.coh.includes(m.code)),A=(B6().alog||[]).filter(l=>l[1]==='بانتظار المشرف'&&String(l[0]).includes(r.name));
+  if(!G.length&&!A.length)return '';
+  return `<section class="ct-rev" style="margin-bottom:14px">${G.map(g=>`<div class="row wrapx" style="gap:10px">${ibox('task','sky50','blue',36)}<div style="flex:1"><b>دفتر درجات ينتظر اعتمادك</b><div class="muted" style="font-size:12.5px">رفعه ${g.by} · ${g.rows.length} طلاب · ${g.rows.filter(x=>x[3]==='ناجح').length} ناجح</div></div>${isSup?`<button class="btn s sm" data-act="v35GSee" data-arg="${g.id}">شوف الدفتر</button>`:''}<button class="btn p sm" data-act="v35GOk" data-arg="${g.id}">${I('check',14,'#fff',2.5)}اعتمد الدرجات</button></div>`).join('')}
+    ${A.length?`<div class="row wrapx" style="gap:10px;margin-top:${G.length?10:0}px">${ibox('flag','warn50','warn',36)}<div style="flex:1"><b>${A.length} تعديلات حضور بعد يومين تنتظرك</b><div class="muted" style="font-size:12.5px">${A.map(l=>l[0]).join(' · ')}</div></div><button class="btn p sm" data-act="v35AttOk">اعتمدها</button></div>`:''}</section>`}catch(e){return ''}}
+function v35AttBan(){const A=(B6().alog||[]).filter(l=>l[1]==='بانتظار المشرف');if(!A.length)return '';
+  return `<section class="ct-rev" style="margin-bottom:14px"><div class="row" style="gap:10px">${ibox('flag','warn50','warn',36)}<div style="flex:1"><b>تعديلات حضور تنتظر اعتمادك</b><div class="muted" style="font-size:12.5px">المدرب عدّلها بعد مرور يومين على الجلسة.</div></div><button class="btn p sm" data-act="v35AttOk">اعتمد الكل</button></div>
+    <div class="col" style="gap:4px;margin-top:8px">${A.map((l,k)=>`<div class="row" style="gap:8px;font-size:13px;padding:6px 0;border-top:1px solid var(--line)"><span style="flex:1">${l[0]}</span><button class="btn s sm" data-act="v35AttNo" data-arg="${k}">رفض</button></div>`).join('')}</div></section>`}
+
+Object.assign(XPACT,{
+  v35P:(id)=>{V35();B().prog=id;S.v35.view='tree';{const P=PCS()[id]||{units:[]},o={};(P.units||[]).forEach((_,i)=>{const q=(S.v35.quiz[id]||{})[i];if((P.les[i]||[]).some((_,j)=>v35St(id,i,j)==='بانتظار المراجعة')||(q&&q.st==='بانتظار المراجعة'))o[i]=true});if(!Object.keys(o).length&&(P.units||[]).length)o[0]=true;S.v35.open=o}S.v35.f='الكل';S.drafts.v35q='';render();window.scrollTo(0,0)},
+  v35Home:()=>{V35().view='progs';render();window.scrollTo(0,0)},
+  v35BackT:()=>{V35().view='tree';render();window.scrollTo(0,0)},
+  v35Tog:(i)=>{const o=V35().open;o[i]=!o[i];render()},
+  v35All:(x)=>{const v=V35(),U=(PCS()[BPID()].units||[]);v.open={};if(x==='1')U.forEach((_,i)=>v.open[i]=true);render()},
+  v35F:(x)=>{V35().f=x;render()},
+  v35M:(x)=>{V35().mode=x;render()},
+  v35Open:(a)=>{const [i,j]=a.split('|').map(Number),b=B();b.u=i;b.l=j;b.menu=false;V35().view='lesson';V35().ret=false;render();window.scrollTo(0,0)},
+  v35AddL:(i)=>{const b=B(),P=PCS()[BPID()];b.u=+i;(P.les[+i]=P.les[+i]||[]).push('New lesson '+P.les[+i].length);b.l=P.les[+i].length-1;V35().view='lesson';V35().open[+i]=true;toast('انضاف درس جديد. أضف أنشطته');render()},
+  v35AddU:()=>{const P=PCS()[BPID()];P.units.push('New unit '+(P.units.length+1));V35().open[P.units.length-1]=true;toast('انضافت وحدة جديدة في آخر الشجرة');render()},
+  v35UMv:(a)=>{const [i,d]=a.split('|').map(Number),j=i+d,pid=BPID(),P=PCS()[pid],b=B(),v=V35();if(j<0||j>=P.units.length)return;
+    const sw=(o)=>{if(!o)return;const t=o[i];o[i]=o[j];o[j]=t;if(o[i]===undefined)delete o[i];if(o[j]===undefined)delete o[j]};
+    [P.units[i],P.units[j]]=[P.units[j],P.units[i]];sw(P.les);sw(P.assign);sw(v.sum[pid]);sw(v.quiz[pid]);sw(v.cfg[pid]);sw(v.open);
+    const pre=pid==='ielts'?'':pid+':',tmp={};Object.keys(b.les).forEach(k=>{if(!k.startsWith(pre)||(pid==='ielts'&&k.includes(':')))return;const [u,l]=k.slice(pre.length).split('-').map(Number);if(u===i||u===j){tmp[pre+(u===i?j:i)+'-'+l]=b.les[k];delete b.les[k]}});Object.assign(b.les,tmp);
+    toast('تغيّر ترتيب الوحدات');render()},
+  v35LMv:(a)=>{const [i,j,d]=a.split('|').map(Number),k2=j+d,pid=BPID(),P=PCS()[pid],L=P.les[i],b=B();if(!L||k2<0||k2>=L.length)return;
+    [L[j],L[k2]]=[L[k2],L[j]];const ka=v35K(pid,i,j),kb=v35K(pid,i,k2),ta=b.les[ka],tb=b.les[kb];delete b.les[ka];delete b.les[kb];if(tb)b.les[ka]=tb;if(ta)b.les[kb]=ta;render()},
+  v35Cust:(i)=>{V35().cust=+i;render()},
+  v35CustX:()=>{V35().cust=null;render()},
+  v35CSet:(a)=>{const [k,x]=a.split('|'),v=V35(),pid=BPID(),i=v.cust,c=(v.cfg[pid]=v.cfg[pid]||{})[i]=(v.cfg[pid][i]||{});
+    if(k==='sum'||k==='quiz')c[k]=x==='on';else if(k==='who'){const P=PCS()[pid];if(x==='المشرف')delete P.assign[i];else P.assign[i]=x}else c[k]=x;render()},
+  v35Sum:(i)=>{const v=V35(),pid=BPID(),o=(v.sum[pid]=v.sum[pid]||{});if(o[i]){toast('يفتح محرر الملخص (نص أو ملف PDF)');return}const RA=!(location.hash||'').startsWith('#t-');o[i]={t:'ملخص الوحدة '+(+i+1),ty:'نص شرح',st:RA?'منشور':'مسودة'};toast('انضاف ملخص الوحدة');render()},
+  v35Quiz:(i)=>{const v=V35(),pid=BPID(),o=(v.quiz[pid]=v.quiz[pid]||{});if(o[i]){toast('يفتح محرر الاختبار وبنك الأسئلة');return}const RA=!(location.hash||'').startsWith('#t-');
+    o[i]={t:'اختبار قصير · الوحدة '+(+i+1),q:5,st:RA?'منشور':'بانتظار المراجعة',by:RA?null:ME};if(!RA){v33Notify('a',ME+' أرسل اختبار الوحدة '+(+i+1)+' للمراجعة','a-builder');v33Notify('x',ME+' أرسل اختبار الوحدة '+(+i+1)+' للمراجعة','x-builder')}
+    toast(RA?'انضاف الاختبار القصير ونشر':'انضاف الاختبار وراح للمراجعة');render()},
+  v35QOk:(i)=>{const z=V35().quiz[BPID()][i];z.st='منشور';audit(v35Who(),'اعتمد '+z.t);v33Notify('t',v35Who()+' اعتمد '+z.t,'t-content');toast('انعتمد الاختبار ونشر');render()},
+  v35QRet:(i)=>{const z=V35().quiz[BPID()][i];z.st='رجع بملاحظات';audit(v35Who(),'رجّع '+z.t);v33Notify('t',v35Who()+' رجّع '+z.t+' بملاحظات','t-content');toast('رجع الاختبار للمدرب');render()},
+  v35Fin:()=>{toast('يفتح محرر الاختبار النهائي من بنك الأسئلة')},
+  v35RetT:()=>{const v=V35();v.ret=!v.ret;render()},
+  v35Ap:()=>{const l=curLes(),b=B(),name=(BP().les[b.u]||[])[b.l]||'درس',who=v35Who();l.st='منشور';l.note='';l.bnotes={};const k=(l.ver||[]).length+1;(l.ver=l.ver||[]).unshift(['النسخة '+k,'منشور · اليوم',who+' اعتمد']);
+    audit(who,'اعتمد ونشر "'+name+'"');v33Notify('t',who+' اعتمد درسك "'+name+'"','t-content');toast('انعتمد ونشر للطلاب');V35().view='tree';render();window.scrollTo(0,0)},
+  v35Ret:()=>{const note=(S.drafts.v35note||'').trim();if(!note){toast('اكتب ملاحظتك للمدرب أول');return}const l=curLes(),b=B(),name=(BP().les[b.u]||[])[b.l]||'درس',who=v35Who();l.st='رجع بملاحظات';l.note=note+' ('+who+')';
+    audit(who,'رجّع "'+name+'" بملاحظات');v33Notify('t',who+' رجّع "'+name+'" بملاحظات','t-content');S.drafts.v35note='';V35().ret=false;toast('رجع للمدرب مع ملاحظاتك');V35().view='tree';render();window.scrollTo(0,0)},
+  v35GOk:(id)=>{B5().gst[id]='ok';audit(v35Who(),'اعتمد دفتر الدرجات');v33Notify('t',v35Who()+' اعتمد الدرجات','t-grades');toast('انعتمدت الدرجات. الناجحين صاروا مؤهلين للشهادة');render()},
+  v35GSee:(id)=>{B5().gsel=id;go('a-grades')},
+  v35AttOk:()=>{(B6().alog||[]).forEach(l=>{if(l[1]==='بانتظار المشرف')l[1]='اعتمده المشرف'});toast('انعتمدت تعديلات الحضور');render()},
+  v35AttNo:(k)=>{const A=(B6().alog||[]).filter(l=>l[1]==='بانتظار المشرف');if(A[+k])A[+k][1]='رفضه المشرف';toast('انرفض التعديل ورجع الحضور مثل ما كان');render()}
+});
+Object.assign(AROUTES,{'a-builder':()=>v35Page('a'),'a-review':()=>{const v=V35();v.f='تحتاج مراجعة';if(v.view==='lesson')v.view='tree';return v35Page('a')},'a-grades':aGrades});
+Object.assign(TROUTES,{'t-content':()=>v35Page('t')});
+Object.assign(XROUTES,{'x-builder':()=>v35Page('x')});
+{const _ac=AROUTES['a-coh'],_xc=XROUTES['x-coh'],_cs=AROUTES['a-csess'];if(_ac)AROUTES['a-coh']=()=>v35Inj(_ac(),v35CohBan(true));if(_xc)XROUTES['x-coh']=()=>v35Inj(_xc(),v35CohBan(false));if(_cs)AROUTES['a-csess']=()=>v35Inj(_cs(),v35AttBan())}
+/* sidebars: review pages folded into المحتوى, grades sit with cohorts */
+{const k=ANAV.findIndex(x=>x[0]==='a-review');if(k>=0)ANAV.splice(k,1);const bd=ANAV.find(x=>x[0]==='a-builder');if(bd)bd[1]='المحتوى';if(!ANAV.some(x=>x[0]==='a-grades'))ANAV.push(['a-grades','الدرجات','task']);
+  SGROUPS.a[0][0]='المتابعة';SGROUPS.a[0][1]=SGROUPS.a[0][1].filter(x=>x!=='a-review');if(!SGROUPS.a[1][1].includes('a-grades'))SGROUPS.a[1][1].splice(1,0,'a-grades');
+  XNAV[1][2][1]=['x-builder','المحتوى','book']}
+if(typeof document!=='undefined'&&document.head&&!document.getElementById('v35css'))document.head.insertAdjacentHTML('beforeend',`<style id="v35css">
+.ct-crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;margin-bottom:12px;color:var(--mute)}.ct-crumb button{background:none;border:0;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;padding:0}.ct-crumb b{color:var(--navy)}
+.ct-head{margin-bottom:12px}.ct-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.ct-kpi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:var(--bg)}.ct-kpi span{font-size:12px}.ct-kpi b{font-size:22px}
+.ct-tools{gap:8px;margin-bottom:12px;align-items:center}
+.ct-panel{margin-bottom:12px}.ct-unit{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;box-shadow:var(--shadow);border-inline-start:4px solid var(--ucol)}.ct-unit.ro{opacity:.75}
+.ct-uhd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ct-tog{width:32px;height:32px;border-radius:9px;border:1px solid var(--line2);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--mute)}
+.ct-unum{width:36px;height:36px;border-radius:11px;background:var(--blue50);color:var(--ucol);display:grid;place-items:center;font-weight:800}
+.ct-meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--mute);margin-top:2px}
+.ct-body{position:relative;padding:16px 14px 16px 14px;display:flex;flex-direction:column;gap:18px}.ct-track{position:absolute;top:28px;bottom:28px;inset-inline-start:27px;width:2px;background:var(--line)}
+.ct-step{position:relative;display:flex;gap:14px}.ct-mark{width:28px;height:28px;border-radius:50%;border:2px solid var(--blue);background:var(--card);display:grid;place-items:center;flex:none;z-index:1}.ct-mark i{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.ct-step.s2 .ct-mark{border-color:var(--club)}.ct-step.s2 .ct-mark i{background:var(--club)}.ct-step.s3 .ct-mark{border-color:var(--warn)}.ct-step.s3 .ct-mark i{background:var(--warn)}
+.ct-shd{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}.ct-shd b{display:flex;align-items:center;gap:6px;font-size:13.5px}.ct-sno{font-size:11px;background:var(--soft);color:var(--mute);border-radius:6px;padding:1px 7px;font-weight:600}
+.ct-les{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);flex-wrap:wrap}.ct-les.pend{border-color:var(--sky);background:var(--sky50)}
+.ct-grip{color:var(--faint)}.ct-lnum{width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--text2)}
+.ct-box{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px 12px;flex-wrap:wrap}.ct-box.sum{background:var(--club50);border:1px solid #E2D3F7}.ct-box.quiz{background:var(--warn50);border:1px solid #F6DDB8}.ct-box.pend{outline:2px solid var(--sky)}
+.ct-empty{border:1.5px dashed var(--line2);border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mute);font-size:12.5px;background:var(--bg)}
+.ct-final{margin-bottom:12px}.ct-rev{border:1.5px solid var(--sky);background:var(--sky50);border-radius:14px;padding:12px 14px}
+.ct-sw{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line2);cursor:pointer}.ct-sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--navy)}
+.ct-phd,.ct-prow{display:grid;grid-template-columns:36px minmax(0,2fr) 80px 70px 120px minmax(0,1.2fr) 120px;gap:12px;align-items:center;padding:10px 14px}.ct-phd{font-size:12px;color:var(--mute);font-weight:700;border-bottom:1px solid var(--line)}
+.ct-prow{width:100%;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;cursor:pointer;text-align:right}.ct-prow:hover{background:var(--bg)}.ct-ord{width:28px;height:28px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-weight:700}.ct-go{color:var(--blue);font-weight:600;font-size:13px;display:flex;align-items:center;gap:4px;justify-content:flex-end}
+@media(max-width:900px){.ct-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-phd{display:none}.ct-prow{grid-template-columns:36px minmax(0,1fr);}.ct-prow>*:nth-child(n+3){grid-column:2}.ct-track{display:none}}
+</style>`);
 
 render();
 })();
